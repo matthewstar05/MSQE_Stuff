@@ -1,0 +1,5 @@
+"Measure","No_ChatGPT_Mean","ChatGPT_Mean","Difference","t_statistic","p_value","Cohens_d","Significant","Effect_Size"
+"Total Errors",11.26,6.95,-4.31,3.524,6e-04,0.597,"Yes","Medium"
+"Error Rate",0.0262,0.0161,-0.0101,3.795,2e-04,0.641,"Yes","Medium"
+"Spelling Errors",9.03,5.51,-3.52,3.428,8e-04,0.559,"Yes","Medium"
+"Grammar Errors",0.78,0.45,-0.33,1.742,0.0837,0.293,"No","Small"

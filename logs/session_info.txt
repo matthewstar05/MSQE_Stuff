@@ -1,0 +1,9 @@
+Completed: 2026-11-18 15:43:27 PST
+R: R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin23
+OS: macOS Golden Gate 27.0.1
+haven: 2.5.5
+dplyr: 1.2.1
+fixest: 0.14.2
+readxl: 1.5.0
+knitr: 1.51
