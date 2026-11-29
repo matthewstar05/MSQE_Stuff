@@ -14,12 +14,11 @@ Submit on Canvas:
 
 Also prepare one informed econometric question for the classmate's paper you are assigned to review.
 
-## Where the replication code and data live
+## Replication code and data
 
-The R replication is its own Git repository, nested under ECON 5560 and git-ignored by MSQE_Stuff:
-
-[`../../SS1-ECON5560-AppliedEconProj1/Replication-Project/llm-labor-signals-replication/`](../../SS1-ECON5560-AppliedEconProj1/Replication-Project/llm-labor-signals-replication/) (remote: `github.com/matthewstar05/llm-labor-signals-replication`)
+[`llm-labor-signals-replication/`](llm-labor-signals-replication/) is a git subtree of the private repo `github.com/matthewstar05/llm-labor-signals-replication` (remote `llm5021`).
 
 - `run_all.R` runs the pipeline. `R/02_tableA1_balance.R` builds Table A1 and `R/03_table1_ols.R` builds Table 1.
-- Results: `outputs/tables/tableA1_balance.md` and `outputs/tables/table1_ols.md`.
+- Results: `outputs/tables/tableA1_balance.md` and `outputs/tables/table1_ols.md`. Table 1 column (1) reproduces the paper: 0.222 (SE 0.117), N = 274.
 - The authors' original package (Stata code and `.dta` data) is in `original_package/`. The paper PDF is in `paper/`.
+- Sync with the private repo only when asked: `git llm5021-pull` / `git llm5021-push`.

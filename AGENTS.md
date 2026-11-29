@@ -23,6 +23,7 @@ The owner has given standing permission to commit and push. **Do not ask for con
 - Never commit secrets (API keys, tokens, `.env`, credentials), LaTeX build byproducts (`*.aux`, `*.log`, `*.out`, `*.toc`, `*.synctex.gz`), scratch or temp files, or any file over 50 MB. Ask the user before committing files like these.
 - Leave files you didn't touch alone, even when they show up as modified or untracked. They may belong to another agent's work in progress.
 - **ECON 5560 team repo:** `SS1-ECON5560-AppliedEconProj1/ECON5560-Team3/` is a subtree of the separate, public `team3` repository. Committing it inside MSQE_Stuff is fine. **Never** run `git team3-push` (`git subtree push ... team3 main`) or push to the `team3` remote unless the user asks for it in that prompt. Never put Canvas pages or course materials into the Team3 repo.
+- **ECON 5021 replication repo:** `SS1-ECON5021-AdvEconometrics1/Replication_Project/llm-labor-signals-replication/` is a subtree of the separate, private `llm5021` repository. Committing it inside MSQE_Stuff is fine. **Never** run `git llm5021-push` or push to the `llm5021` remote unless the user asks for it in that prompt.
 
 ## Repo conventions
 
