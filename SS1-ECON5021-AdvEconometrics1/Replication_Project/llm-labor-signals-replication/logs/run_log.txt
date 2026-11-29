@@ -1,0 +1,59 @@
+
+===== R/01_build_experiment1.R =====
+Merged: 274 evaluations x 237 applicants -> 274 rows, 137 applicants
+Saved data/derived/experiment1_analysis.rds (274 rows, 42 columns)
+Rebuild check: 42/42 shared variables match the authors' final data
+
+===== R/02_tableA1_balance.R =====
+Applicant-level sample: 137 (control 72, ChatGPT 65)
+[tableA1_vs_published] 88/88 published cells reproduced at printed precision -> outputs/checks/tableA1_vs_published.csv
+
+===== R/03_table1_ols.R =====
+# Table 1: Effect of ChatGPT on Cover Letter, columns (1)-(6) (replication)
+
+Outcome: recruiter score standardized by the control group. Controls: CV score, GPA, MSc, age, gender.
+Fixed effects: recruiter x firm and school. Standard errors clustered by applicant in parentheses.
+* p<0.10, ** p<0.05, *** p<0.01.
+
+|                      | (1) Overall score | (2) Layout | (3) Introduction | (4) Experience | (5) Motivation | (6) Closing |
+|:---------------------|:-----------------:|:----------:|:----------------:|:--------------:|:--------------:|:-----------:|
+|ChatGPT treatment     |      0.222*       |   0.161    |     0.253**      |     0.075      |     0.150      |   0.281**   |
+|                      |      (0.117)      |  (0.145)   |     (0.119)      |    (0.112)     |    (0.115)     |   (0.113)   |
+|Control group mean    |       0.000       |   0.000    |      0.000       |     0.000      |     0.000      |    0.000    |
+|Observations          |        274        |    274     |       274        |      274       |      274       |     274     |
+|Applicants (clusters) |        137        |    137     |       137        |      137       |      137       |     137     | 
+
+[table1_vs_published] 18/18 published cells reproduced at printed precision -> outputs/checks/table1_vs_published.csv
+Published 'Control Group Mean' row vs. own-outcome and next-column control means:
+ column published_control_mean own_outcome_control_mean
+      1                  0.000                    0.000
+      2                  0.000                    0.000
+      3                  0.000                    0.000
+      4                  0.000                    0.000
+      5                  0.000                    0.000
+      6                  2.799                    0.000
+      7                  0.278                    2.799
+ next_column_outcome_control_mean
+                            0.000
+                            0.000
+                            0.000
+                            0.000
+                            0.000
+                            2.799
+                            0.278
+
+===== SUMMARY =====
+table1_vs_published.csv       18/ 18 cells match
+tableA1_vs_published.csv      88/ 88 cells match
+experiment1_rebuild           42/ 42 variables match
+Elapsed: 1.2 seconds
+
+Completed: 2026-11-18 15:43:27 PST
+R: R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin23
+OS: macOS Golden Gate 27.0.1
+haven: 2.5.5
+dplyr: 1.2.1
+fixest: 0.14.2
+readxl: 1.5.0
+knitr: 1.51

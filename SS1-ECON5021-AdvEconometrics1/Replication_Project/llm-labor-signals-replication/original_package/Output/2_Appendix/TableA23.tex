@@ -1,0 +1,35 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{8}{c}}
+\hline\hline
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}&\multicolumn{1}{c}{(6)}&\multicolumn{1}{c}{(7)}&\multicolumn{1}{c}{(8)}\\
+            &\multicolumn{1}{c}{total\_CL\_std}&\multicolumn{1}{c}{layout\_CL\_std}&\multicolumn{1}{c}{intro\_CL\_std}&\multicolumn{1}{c}{exp\_CL\_std}&\multicolumn{1}{c}{motiv\_CL\_std}&\multicolumn{1}{c}{closing\_CL\_std}&\multicolumn{1}{c}{LH\_interview}&\multicolumn{1}{c}{highchance}\\
+\hline
+main        &                     &                     &                     &                     &                     &                     &                     &                     \\
+Partial     &       -0.13         &       -0.17         &       -0.13         &       -0.07         &       -0.13         &       -0.12         &       -0.20         &       -0.25         \\
+            &      (0.11)         &      (0.12)         &      (0.12)         &      (0.11)         &      (0.12)         &      (0.11)         &      (0.20)         &      (0.20)         \\
+[1em]
+Full        &        0.05         &        0.07         &        0.13         &        0.07         &        0.11         &        0.09         &        0.12         &        0.19         \\
+            &      (0.11)         &      (0.12)         &      (0.11)         &      (0.12)         &      (0.12)         &      (0.11)         &      (0.20)         &      (0.20)         \\
+[1em]
+CL\_written\_GPT&       -0.05         &        0.04         &        0.02         &       -0.01         &       -0.02         &       -0.06         &       -0.14         &       -0.18         \\
+            &      (0.09)         &      (0.10)         &      (0.10)         &      (0.09)         &      (0.09)         &      (0.09)         &      (0.18)         &      (0.19)         \\
+[1em]
+part\_clGPT  &        0.12         &        0.21         &        0.10         &        0.03         &        0.13         &        0.09         &        0.24         &        0.31         \\
+            &      (0.13)         &      (0.14)         &      (0.14)         &      (0.12)         &      (0.13)         &      (0.13)         &      (0.24)         &      (0.27)         \\
+[1em]
+full\_clGPT  &        0.05         &        0.07         &        0.04         &        0.02         &       -0.03         &        0.05         &       -0.11         &       -0.21         \\
+            &      (0.14)         &      (0.13)         &      (0.13)         &      (0.13)         &      (0.13)         &      (0.13)         &      (0.26)         &      (0.27)         \\
+\hline
+t-test Partial: ChatGPT vs. No&        0.47         &        0.02         &        0.25         &        0.76         &        0.29         &        0.77         &        0.42         &        0.50         \\
+t-test Full: ChatGPT vs. No&        0.96         &        0.30         &        0.57         &        0.90         &        0.59         &        0.93         &        0.26         &        0.06         \\
+t-test Partial vs. Full: No ChatGPT&        0.03         &        0.03         &        0.00         &        0.04         &        0.02         &        0.01         &        0.25         &        0.21         \\
+t-test Partial vs. Full: Yes ChatGPT&        0.22         &        0.38         &        0.05         &        0.17         &        0.42         &        0.07         &        0.86         &        0.68         \\
+Control Group Mean&        0.04         &        0.01         &        0.04         &        0.01         &        0.01         &        0.01         &        3.43         &        0.54         \\
+Control Group S.D.&        0.99         &        1.01         &        1.00         &        0.99         &        1.01         &        1.01         &        1.20         &        0.50         \\
+N           &     1175.00         &     1175.00         &     1175.00         &     1175.00         &     1175.00         &     1175.00         &     1175.00         &     1175.00         \\
+\hline\hline
+\multicolumn{9}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{9}{l}{\footnotesize \sym{*} \(p<0.10\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
+\end{tabular}
+}

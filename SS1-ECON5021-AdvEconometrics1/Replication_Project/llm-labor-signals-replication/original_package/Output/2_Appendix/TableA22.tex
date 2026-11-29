@@ -1,0 +1,35 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{2}{c}}
+\hline\hline
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
+            &\multicolumn{1}{c}{CVimpor}&\multicolumn{1}{c}{time\_std}\\
+\hline
+main        &                     &                     \\
+Partial     &        0.31         &        0.09         \\
+            &      (0.28)         &      (0.20)         \\
+[1em]
+Full        &        0.22         &        0.12         \\
+            &      (0.28)         &      (0.16)         \\
+[1em]
+CL\_written\_GPT&        0.51\sym{**} &        0.00         \\
+            &      (0.26)         &         (.)         \\
+[1em]
+part\_clGPT  &       -0.94\sym{***}&        0.12         \\
+            &      (0.30)         &      (0.27)         \\
+[1em]
+full\_clGPT  &       -0.67\sym{**} &       -0.18         \\
+            &      (0.30)         &      (0.19)         \\
+\hline
+t-test Partial: ChatGPT vs. No&        0.70         &        0.82         \\
+t-test Full: ChatGPT vs. No&        0.52         &        0.02         \\
+t-test Partial vs. Full: No ChatGPT&        0.85         &        0.40         \\
+t-test Partial vs. Full: Yes ChatGPT&        0.48         &        0.16         \\
+Control Group Mean&        4.29         &        0.00         \\
+Control Group S.D.&        1.60         &        1.00         \\
+N           &      669.00         &      669.00         \\
+\hline\hline
+\multicolumn{3}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{3}{l}{\footnotesize \sym{*} \(p<0.10\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
+\end{tabular}
+}
