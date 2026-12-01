@@ -1,0 +1,207 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs,enumitem,listings,xcolor,tikz}
+\usepackage[most]{tcolorbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=1.5pt,topsep=2pt,leftmargin=1.4em}
+\lstset{language=Python, basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true,
+  upquote=true, showstringspaces=false, commentstyle=\color{green!40!black}, keywordstyle=\color{blue!60!black}\bfseries,
+  stringstyle=\color{red!60!black}, frame=single, rulecolor=\color{gray!40}, backgroundcolor=\color{gray!5},
+  xleftmargin=2pt, xrightmargin=2pt, aboveskip=4pt, belowskip=4pt}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newtcolorbox{trap}[1][Watch out]{colback=red!4,colframe=red!50!black,fonttitle=\bfseries\small,title={#1},left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keyrule}[1][Key idea]{colback=blue!4,colframe=blue!45!black,fonttitle=\bfseries\small,title={#1},left=4pt,right=4pt,top=2pt,bottom=2pt}
+\title{\vspace{-2.5em}ECON 5015: Model Selection, Explained Simply\\\large The lecture ideas, then how to explain your homework code}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-4em}
+
+\section*{1. The problem: practice test vs.\ real test}
+You have several models that could predict $y$. Which one is best? Think of a student preparing for an exam.
+\begin{itemize}
+\item \textbf{Training data} is the practice test. The model gets to see the answers while it learns.
+\item \textbf{Test data} is the real exam: questions it has never seen. That score is what we care about.
+\item \textbf{Overfitting} is memorizing the practice test: a great practice score and a bad exam score, because the model learned the random noise as well as the real pattern.
+\end{itemize}
+The score is the \textbf{mean squared error}, the average squared miss: $\text{MSE}=\frac1n\sum_i\bigl(y_i-\hat f(x_i)\bigr)^2$. \textbf{Lower is better.}
+
+\begin{keyrule}
+Training MSE can never go up when you add a predictor (OLS could always give it a coefficient of 0). So training MSE, $R^2$ and log likelihood always prefer the biggest model, and can't be used alone to choose. We want the lowest \emph{test} MSE.
+\end{keyrule}
+
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\textbf{Bias--variance tradeoff.} Test MSE has three parts:
+\[\text{test MSE}=\underbrace{\text{variance}}_{\text{too jumpy}}+\underbrace{\text{bias}^2}_{\text{too simple}}+\underbrace{\mathrm{Var}(\varepsilon)}_{\text{pure luck}}\]
+\vspace{-0.8em}
+\begin{itemize}
+\item \textbf{Bias:} the model is too simple for the truth, like drawing a straight line through a curve. More data won't fix it.
+\item \textbf{Variance:} the fit would change a lot with a different training sample.
+\item \textbf{Irreducible error:} noise that even the true model can't predict.
+\end{itemize}
+
+\smallskip More flexible means less bias but more variance. That makes test MSE \textbf{U-shaped}, and we want the bottom of the U.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.88]
+\draw[->] (0,0)--(6.1,0) node[below left,font=\footnotesize,xshift=2pt,yshift=-1pt]{flexibility $\rightarrow$};
+\draw[->] (0,0)--(0,4.1) node[above,font=\footnotesize]{MSE};
+\draw[very thick,red!70!black,domain=0.45:5.6,samples=60] plot (\x,{0.22*(\x-2.8)^2+1.55});
+\draw[very thick,blue!60!black,domain=0.45:5.6,samples=60] plot (\x,{0.15+2.75*exp(-0.5*\x)});
+\draw[dashed] (2.8,0)--(2.8,1.55);
+\fill (2.8,1.55) circle (2pt);
+\node[red!70!black,font=\footnotesize] at (4.75,3.2) {test};
+\node[blue!60!black,font=\footnotesize] at (4.6,0.75) {training};
+\node[font=\footnotesize] at (2.8,2.05) {best};
+\node[font=\scriptsize,align=center] at (1.15,3.45) {too\\simple};
+\node[font=\scriptsize,align=center] at (5.2,1.75) {overfit};
+\end{tikzpicture}
+\end{minipage}
+
+\section*{2. Two ways to choose fairly}
+\textbf{Fix A: take the practice score and add a penalty for size.} You fit each model once, so it's fast.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Tool} & \textbf{Formula ($k$ = parameters, incl.\ intercept)} & \textbf{How to read it}\\\midrule
+AIC & $n\log(\text{MSE})+2k$ \quad(or $-2LL+2k$) & Smaller is better\\
+BIC & $n\log(\text{MSE})+k\log(n)$ \quad(or $-2LL+k\log n$) & Smaller is better; harsher than AIC once $n\ge 8$\\
+LR test & $n\log(\text{MSE}_{\text{simple}})-n\log(\text{MSE}_{\text{general}})\sim\chi^2$ & Small $p$: keep the bigger model. \textbf{Nested models only}\\\bottomrule
+\end{tabular}\end{center}
+The LR test's degrees of freedom are the number of extra parameters. The two versions of AIC/BIC differ by a constant, so they rank models the same way; just don't mix them.
+
+\textbf{Fix B: hide some data and test on it (cross-validation).} Slower, but it tests directly on unseen data.
+
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+\begin{itemize}
+\item \textbf{Validation set:} split once into train and test. Easy, but the answer depends on the split, and training on less data makes test MSE look too high.
+\item \textbf{LOOCV:} hide one row, fit on the other $n-1$, predict the hidden row; repeat for every row and average. Uses almost all the data and has no randomness, but needs $n$ fits.
+\item \textbf{$k$-fold:} cut into $k$ groups (usually 5 or 10); each takes one turn as the test set. The middle ground. If $k=n$, it \emph{is} LOOCV.
+\item \textbf{Panel data:} keep all of a person's rows on the same side (\code{GroupKFold}), or the model has already ``met'' the test person.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{2pt}\centering
+\begin{tikzpicture}[scale=0.72]
+\foreach \r in {1,...,5}{\foreach \c in {1,...,5}{
+ \pgfmathtruncatemacro\same{\r==\c}
+ \ifnum\same=1 \fill[red!35] (\c,-0.62*\r) rectangle ++(0.94,0.48);\node[font=\tiny] at (\c+0.47,-0.62*\r+0.24){test};
+ \else \fill[blue!18] (\c,-0.62*\r) rectangle ++(0.94,0.48);\node[font=\tiny] at (\c+0.47,-0.62*\r+0.24){train};\fi}
+ \node[font=\scriptsize,left] at (1,-0.62*\r+0.24){fit \r};}
+\end{tikzpicture}
+
+\footnotesize 5-fold CV: every row is a test row exactly once.
+\end{minipage}
+
+\medskip\textbf{Lecture example (\code{Auto.csv}, $n=392$): predict mpg from horsepower.} Bold marks the winner.
+\begin{center}\small
+\begin{tabular}{@{}lccccl@{}}\toprule
+\textbf{Model} & \textbf{Training MSE} & \textbf{AIC} & \textbf{BIC} & \textbf{LOOCV} & \textbf{LR test}\\\midrule
+Linear & 23.94 & 1248.9 & 1256.8 & 24.23 & \\
+Quadratic & 18.98 & \textbf{1159.9} & \textbf{1171.8} & \textbf{19.25} & vs.\ linear: $p\approx10^{-21}$, keep quadratic\\
+Cubic & \textbf{18.94} & 1161.1 & 1177.0 & 19.33 & vs.\ quadratic: $p=0.36$, not worth it\\\bottomrule
+\end{tabular}\end{center}
+The cubic wins only on training MSE. Every fair method says quadratic. (Cubic row computed with rescaled $x$; see \S6.)
+
+\section*{3. Which predictors should stay?}
+\begin{itemize}
+\item \textbf{Best subset:} try every combination. Thorough, but $2^p$ models: 13 predictors is 8{,}192 and 91 is hopeless.
+\item \textbf{Forward stepwise:} start with nothing and keep adding the single predictor that helps most. Only $1+p(p+1)/2$ models: 92 for $p=13$. Like picking a team one player at a time: quick, but \textbf{greedy}. It never drops an earlier pick, so it can miss the best team.
+\item \textbf{Backward stepwise:} start with everything and keep removing the least useful predictor.
+\end{itemize}
+\begin{keyrule}[All three have the same two stages]
+\textbf{Stage 1:} for each size $k$, find the best model $M_k$ using \textbf{training MSE}. That's fair because the models are the \emph{same size}.\\
+\textbf{Stage 2:} choose among $M_0,\dots,M_p$ using \textbf{CV, AIC or BIC}, because now the sizes \emph{differ}. $M_0$ has no predictors and just guesses the mean.
+\end{keyrule}
+
+\textbf{Shrinkage (ridge and lasso), for the Ridge homework.} Instead of dropping predictors, make large coefficients costly. This adds a little bias to remove a lot of variance, and helps when there are many or highly correlated predictors.
+\begin{itemize}
+\item \textbf{Ridge} minimizes $\text{RSS}+\alpha\sum\beta_j^2$: shrinks coefficients toward 0, but not exactly to 0.\quad
+\textbf{Lasso} minimizes $\text{RSS}+\alpha\sum|\beta_j|$: can set some exactly to 0, so it also \emph{selects}.
+\item $\alpha=0$ is OLS; huge $\alpha$ pushes coefficients to 0. Choose $\alpha$ by CV (\code{GridSearchCV}).
+\item \textbf{Standardize first}, or the penalty depends on units (dollars vs.\ thousands). Put \code{StandardScaler} in a \code{Pipeline}, so each fold is scaled using only its own training rows and nothing leaks from the test rows.
+\end{itemize}
+
+\section*{4. Homework A: \texttt{model\_selection.py} (BIC and LOOCV)}
+\textbf{Goal:} predict Boston home values (\code{MEDV}, $n=506$) with six models and choose the best. The double loop builds them in order: first $y$, then $\log y$, each with three sets of predictors.
+\begin{center}\small
+\begin{tabular}{@{}lccl@{}}\toprule
+\textbf{Predictors} & \textbf{$y$} & \textbf{$\log y$} & \textbf{Columns}\\\midrule
+\code{X1}: the 13 originals & Model 0 & Model 3 & 13\\
+\code{X2}: + all interactions (\code{interaction_only=True}) & Model 1 & Model 4 & 91 $=13+\binom{13}{2}$\\
+\code{X3}: + squared terms & Model 2 & Model 5 & 104 $=91+13$\\\bottomrule
+\end{tabular}\end{center}
+\begin{lstlisting}
+y_pred = LinearRegression().fit(Xm, target).predict(Xm)            # training predictions -> BIC
+y_cv = cross_val_predict(LinearRegression(), Xm, target, cv=LeaveOneOut())   # out-of-sample -> LOO
+if log:                                    # log models predict log(y), so convert back to y's units
+    y_pred = np.exp(y_pred);  y_cv = np.exp(y_cv)
+p = Xm.shape[1] + 1                        # +1 counts the intercept
+bic.append(n * np.log(np.mean((y_pred - y) ** 2)) + np.log(n) * p)
+loo.append(np.mean((y_cv - y) ** 2))
+\end{lstlisting}
+\begin{itemize}
+\item \textbf{Why \code{np.exp}?} You can't compare errors in log units with errors in house-price units. Convert back, \emph{then} compute MSE.
+\item \textbf{Why \code{cross_val_predict}, not \code{cross_val_score}?} We need the predictions themselves so we can \code{exp} them first. \code{cross_val_score} returns only scores, and with \code{neg_mean_squared_error} they're negative, since sklearn treats bigger as better.
+\item \textbf{Why \code{include_bias=False}?} \code{LinearRegression} already adds an intercept.
+\item \textbf{Why \code{np.argmin}?} Smaller is better for both BIC and MSE; it returns the model's \emph{position}, 0--5.
+\item \textbf{Refit:} CV is only for \emph{choosing}. The final coefficients use all the rows. The script refits Model 4 by name (\code{X2}, \code{np.log(y)}) because \code{best_loo} is 4, so that line wouldn't update if the winner changed.
+\end{itemize}
+
+\section*{5. Homework B: \texttt{linear\_model\_selection.py} (stepwise + 10-fold)}
+Same six models, but each first gets to drop predictors it doesn't need.
+\begin{lstlisting}
+for k in range(p):                         # Stage 1: grow the model one predictor at a time
+    candidates = [];  mse = []
+    for j in range(p):
+        if j not in selected:              # try each predictor not used yet
+            cols = selected + [j]          # makes a NEW list, so selected isn't changed
+            ...                            # fit on cols, save j and its training MSE
+    selected = selected + [candidates[np.argmin(mse)]]     # keep the one that helped most
+    models.append(selected)                # this is M_(k+1)
+for cols in models:                        # Stage 2: 10-fold CV on M_0 ... M_p
+    ...
+    y_cv = cross_val_predict(LinearRegression(), X_sub, target, cv=kf)
+\end{lstlisting}
+\begin{itemize}
+\item \textbf{Why \code{candidates[np.argmin(mse)]}?} \code{argmin} gives a position in the \emph{shrinking} list, not a column number. \code{candidates} translates it back.
+\item \textbf{Why \code{selected + [j]}, not \code{append}?} \code{append} would change the one shared list, so every entry in \code{models} would end up the same.
+\item \textbf{Why \code{shuffle=True, random_state=0}?} Shuffling mixes the rows before cutting folds, and the seed makes it repeatable. Without \code{shuffle=True}, giving a seed is an error. One \code{kf} for everything means all models face the \emph{same} folds.
+\item \textbf{Why a column of ones for $M_0$?} sklearn needs at least one column. With it, each fold predicts its training mean.
+\item \textbf{Why \code{np.sort}?} Stepwise stores predictors in the order chosen; the assignment wants original column order.
+\item \textbf{Which MSE is in logs?} For log models, Stage 1 picks predictors using error in $\log y$ (what OLS minimizes). Stage 2 converts back with \code{exp}, as the handout requires.
+\item \textbf{Cost:} $p(p+1)/2$ Stage 1 fits per model (4{,}186 for $p=91$), so the script takes about 30 seconds.
+\end{itemize}
+
+\textbf{An example path.} Model 0 picks LSTAT, RM, PTRATIO, DIS, NOX, CHAS, B, ZN, CRIM, RAD, TAX, then stops at 11 of 13. INDUS and AGE are left out because adding them made 10-fold test MSE worse.
+
+\section*{6. Results, and a software trap}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+\textbf{Model} & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+\multicolumn{7}{@{}l}{\textit{scikit-learn 1.9.0 (installed on this Mac)}}\\
+HW A: BIC & 1648.8 & 1595.6 & 1658.5 & 1564.8 & \textbf{1548.0} & 1643.1\\
+HW A: LOOCV MSE & 23.73 & 12.99 & 14.27 & 19.78 & \textbf{10.85} & 12.19\\
+HW B: stepwise 10-fold MSE & 23.62 & 10.38 & 10.84 & 19.88 & \textbf{9.18} & 9.45\\
+\quad predictors kept & 11 & 63 & 39 & 12 & 56 & 47\\\midrule
+\multicolumn{7}{@{}l}{\textit{scikit-learn 1.6.1 (older; tested separately)}}\\
+HW A: BIC & 1648.8 & 1531.8 & 1559.9 & 1564.8 & \textbf{1520.1} & 1553.9\\
+HW A: LOOCV MSE & 23.73 & 11.54 & 12.95 & 19.78 & \textbf{11.43} & 12.09\\
+HW B: stepwise 10-fold MSE & 23.62 & 9.99 & 9.17 & 19.88 & 9.04 & \textbf{8.88}\\
+\quad predictors kept & 11 & 62 & 64 & 12 & 65 & 58\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Reading it:} interactions help a lot, and logging $y$ helps in every case. Squared terms don't pay off with the full models (HW A). Even for Model 4, 91 columns is a lot, and stepwise improves test MSE by dropping some.
+
+\begin{trap}[The same code gives different answers in different scikit-learn versions]
+Interactions such as TAX $\times$ B are huge numbers, and many columns nearly copy each other. Since version 1.9, \code{LinearRegression} drops directions that look negligible (\code{tol=1e-6}); older versions keep them. Models 0 and 3 aren't affected. \textbf{In HW B, \code{best} is 4 on 1.9.0 but 5 on 1.6.1}, and \code{best_coef} changes too. It's also why the lecture script's cubic has a \emph{higher} training MSE (27.57) than the quadratic on this Mac, which true OLS can't do. Scaling $x$ fixes that.
+\end{trap}
+
+\section*{7. If you're asked to explain it}
+\begin{itemize}
+\item \textbf{Why not just use training MSE?} It always rewards more predictors, even useless ones.
+\item \textbf{Why can BIC and LOOCV disagree?} BIC penalizes size by formula; LOOCV measures prediction error. BIC tends to choose smaller models. Here they agree on Model 4.
+\item \textbf{The handout says stepwise should beat last week, but Model 3 went from 19.78 to 19.88. Is that a bug?} No: last week was LOOCV and this week is 10-fold. With the \emph{same} 10 folds, full Model 3 scores 19.93, so stepwise did win. It can't lose on the same folds because the full model $M_p$ is one of its choices.
+\item \textbf{Why 10-fold instead of LOOCV for stepwise?} 10 fits per model instead of 506.
+\item \textbf{One honest weakness:} Stage 1 picks predictors using \emph{all} rows, including those later used as test rows, so the final test MSE is a bit optimistic. The handout asks for this version; a stricter one would redo selection inside every fold.
+\item \textbf{Does a good prediction mean a cause?} No. Model selection finds what \emph{predicts} $y$, not what \emph{changes} it.
+\end{itemize}
+\end{document}
