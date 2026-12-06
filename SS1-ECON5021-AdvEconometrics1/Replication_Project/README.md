@@ -12,6 +12,8 @@ Submit on Canvas:
 2. **R code:** one R script that produces the summary statistics (Online Appendix Table A1) and the regression estimates (Table 1, columns 1–6).
 3. **Practice presentations:** a comment on the assignment naming the two classmates whose practice talks you watched, with the date and time of each.
 
+The [three-slide PDF](ECON5021_Replication_Slides.pdf) and [single R script](ECON5021_Replication.R) are the submission files. Use the [editable PowerPoint](ECON5021_Replication_Slides.pptx) to revise the slides and export an updated PDF if needed.
+
 Also prepare one informed econometric question for the classmate's paper you are assigned to review.
 
 ## Replication code and data
