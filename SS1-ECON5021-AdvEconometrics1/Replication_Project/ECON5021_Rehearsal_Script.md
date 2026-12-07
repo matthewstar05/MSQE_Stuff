@@ -4,9 +4,9 @@ Practice with a stopwatch. Aim to advance at **1:30** and **3:10** and finish at
 
 ## Slide 1 · Research question (0:00 to 1:30)
 
-I picked this paper because I’m job hunting. I’ve been using language models and automating parts of the process to reach more employers. I’m at about three thousand applications, which got me wondering whether earlier research shows any benefit to using AI on résumés or cover letters. This paper tests the cover-letter part of that question.
+Hi everyone. Today I’m going to walk through my replication of *Labor Market Signals: The Role of Large Language Models* by Abbas Nejad et al. It’s a *Journal of Labor Economics* paper about whether ChatGPT helps people write better cover letters.
 
-I replicated part of *Labor Market Signals: The Role of Large Language Models*, by Kian Abbas Nejad, Giuseppe Musillo, Till Wicker, and Niccolò Zaccaria, in the *Journal of Labor Economics*.
+I picked this paper because I’m job hunting. I’ve been using language models and automating parts of the process to reach more employers. I’m at about three thousand applications, which got me wondering whether earlier research shows any benefit to using AI on résumés or cover letters.
 
 The study used the free version of ChatGPT 3.5 in spring 2024. It’s a legacy model now, and in my own use I saw it lose the thread even in short exchanges. A newer model could give different results.
 
