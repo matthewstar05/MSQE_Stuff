@@ -1,0 +1,2310 @@
+{
+ "courses": {
+  "185611": {
+   "files": {
+    "20825580": {
+     "name": "microeconomics_of_ai.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/microeconomics_of_ai.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/microeconomics_of_ai.pdf"
+     ],
+     "size": 55811
+    },
+    "20879900": {
+     "name": "lab0_microgpt_walkthrough.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab0/lab0_microgpt_walkthrough.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab0_microgpt_walkthrough.pdf"
+     ],
+     "size": 36916
+    },
+    "20881480": {
+     "name": "Lecture_1_slides.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/Lecture_1_slides.pdf"
+     ],
+     "size": 364824
+    },
+    "20924324": {
+     "name": "lab1_retrain_microgpt.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab1/lab1_retrain_microgpt.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab1_retrain_microgpt.pdf"
+     ],
+     "size": 64760
+    },
+    "20924421": {
+     "name": "dinosaurs.txt",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab1/dinosaurs.txt",
+      "SP26-ECON470-MicroeconAI/Readings/dinosaurs.txt"
+     ],
+     "size": 23366
+    },
+    "20924426": {
+     "name": "oj.csv",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab1/oj.csv",
+      "SP26-ECON470-MicroeconAI/Readings/oj.csv"
+     ],
+     "size": 999738
+    },
+    "20924428": {
+     "name": "microols.py",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab1/microols.py",
+      "SP26-ECON470-MicroeconAI/Readings/microols.py"
+     ],
+     "size": 6144
+    },
+    "20924833": {
+     "name": "pca_chapter3.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_chapter3.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_chapter3.pdf"
+     ],
+     "size": 25730
+    },
+    "20925133": {
+     "name": "Lecture_2_slides.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/Lecture_2_slides.pdf"
+     ],
+     "size": 264657
+    },
+    "20932959": {
+     "name": "syllabus.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Course_Info/syllabus.pdf"
+     ],
+     "size": 55834
+    },
+    "21004155": {
+     "name": "lab2_value_of_prediction-2.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab2/lab2_value_of_prediction-2.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab2_value_of_prediction-2.pdf"
+     ],
+     "size": 2376402
+    },
+    "21016412": {
+     "name": "pca_chapter4.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_chapter4.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_chapter4.pdf"
+     ],
+     "size": 25786
+    },
+    "21088374": {
+     "name": "pca_korinek_lockwood.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_korinek_lockwood.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_korinek_lockwood.pdf"
+     ],
+     "size": 25994
+    },
+    "21088610": {
+     "name": "pca_chapter5.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_chapter5.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_chapter5.pdf"
+     ],
+     "size": 24661
+    },
+    "21164340": {
+     "name": "lab3_substitutes_to_prediction.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab3/lab3_substitutes_to_prediction.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab3_substitutes_to_prediction.pdf"
+     ],
+     "size": 42479
+    },
+    "21167443": {
+     "name": "pca_balwit.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_balwit.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_balwit.pdf"
+     ],
+     "size": 24730
+    },
+    "21167541": {
+     "name": "pca_stevenson.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_stevenson.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_stevenson.pdf"
+     ],
+     "size": 25009
+    },
+    "21167896": {
+     "name": "pca_stiglitz_ventura_bolet.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_stiglitz_ventura_bolet.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_stiglitz_ventura_bolet.pdf"
+     ],
+     "size": 24895
+    },
+    "21167991": {
+     "name": "America\u2019s Largest Landowner Is Using AI to Digitize the Forest - WSJ.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/America\u2019s Largest Landowner Is Using AI to Digitize the Forest - WSJ.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Articles/America\u2019s Largest Landowner Is Using AI to Digitize the Forest - WSJ.pdf"
+     ],
+     "size": 19432480
+    },
+    "21168010": {
+     "name": "pca_wsj_weyerhaeuser.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_wsj_weyerhaeuser.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_wsj_weyerhaeuser.pdf"
+     ],
+     "size": 24660
+    },
+    "21168373": {
+     "name": "two_period_judgment_model.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/Handouts/two_period_judgment_model.pdf",
+      "SP26-ECON470-MicroeconAI/Lectures/two_period_judgment_model.pdf"
+     ],
+     "size": 81549
+    },
+    "21209684": {
+     "name": "presentation_planning_handout.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/presentation_planning_handout.pdf"
+     ],
+     "size": 48394
+    },
+    "21209685": {
+     "name": "presentation_delivery_handout.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/presentation_delivery_handout.pdf"
+     ],
+     "size": 38455
+    },
+    "21209686": {
+     "name": "presentation_rubric.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/presentation_rubric.pdf"
+     ],
+     "size": 43272
+    },
+    "21250133": {
+     "name": "pca_athey_scott_morton.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_athey_scott_morton.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_athey_scott_morton.pdf"
+     ],
+     "size": 25306
+    },
+    "21250162": {
+     "name": "pca_yelizarova.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_yelizarova.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_yelizarova.pdf"
+     ],
+     "size": 24757
+    },
+    "21264557": {
+     "name": "pca_chapter6.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_chapter6.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_chapter6.pdf"
+     ],
+     "size": 27464
+    },
+    "21287286": {
+     "name": "lab4_complements_to_prediction.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab4/lab4_complements_to_prediction.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab4_complements_to_prediction.pdf"
+     ],
+     "size": 45079
+    },
+    "21293322": {
+     "name": "task_heterogeneity_handout.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/Handouts/task_heterogeneity_handout.pdf",
+      "SP26-ECON470-MicroeconAI/Lectures/task_heterogeneity_handout.pdf"
+     ],
+     "size": 98814
+    },
+    "21331157": {
+     "name": "lab2_common_issues.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab2/lab2_common_issues.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab2_common_issues.pdf"
+     ],
+     "size": 47028
+    },
+    "21331158": {
+     "name": "lab2_answer_key.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab2/lab2_answer_key.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab2_answer_key.pdf"
+     ],
+     "size": 264952
+    },
+    "21331439": {
+     "name": "lab1_retrain_microgpt_common_issues.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab1/lab1_retrain_microgpt_common_issues.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab1_retrain_microgpt_common_issues.pdf"
+     ],
+     "size": 53420
+    },
+    "21331442": {
+     "name": "lab1_answer_key.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab1/lab1_answer_key.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab1_answer_key.pdf"
+     ],
+     "size": 65224
+    },
+    "21331632": {
+     "name": "lab3_substitutes_log_costs_common_issues.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab3/lab3_substitutes_log_costs_common_issues.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab3_substitutes_log_costs_common_issues.pdf"
+     ],
+     "size": 39718
+    },
+    "21331633": {
+     "name": "lab3_answer_key.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab3/lab3_answer_key.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab3_answer_key.pdf"
+     ],
+     "size": 46578
+    },
+    "21331967": {
+     "name": "midterm_practice.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Exams/Midterm/Practice/midterm_practice.pdf",
+      "SP26-ECON470-MicroeconAI/Exams/midterm_practice.pdf"
+     ],
+     "size": 57562
+    },
+    "21331970": {
+     "name": "midterm_practice_answer_key.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Exams/Midterm/Practice/midterm_practice_answer_key.pdf",
+      "SP26-ECON470-MicroeconAI/Exams/midterm_practice_answer_key.pdf"
+     ],
+     "size": 59111
+    },
+    "21338506": {
+     "name": "pca_agentic_economy.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_agentic_economy.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_agentic_economy.pdf"
+     ],
+     "size": 25760
+    },
+    "21388542": {
+     "name": "pca_bengio.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_bengio.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_bengio.pdf"
+     ],
+     "size": 24647
+    },
+    "21388737": {
+     "name": "pca_schmidt.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_schmidt.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_schmidt.pdf"
+     ],
+     "size": 24300
+    },
+    "21413366": {
+     "name": "pca_chapter10.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_chapter10.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_chapter10.pdf"
+     ],
+     "size": 30294
+    },
+    "21516277": {
+     "name": "pca_autor_thompson.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Presentations/pca_autor_thompson.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_autor_thompson.pdf"
+     ],
+     "size": 25251
+    },
+    "21630944": {
+     "name": "pca_reagan_guest_speaker.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_reagan_guest_speaker.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_reagan_guest_speaker.pdf"
+     ],
+     "size": 37882
+    },
+    "21639919": {
+     "name": "lab5_automation.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Labs/Lab5/lab5_automation.pdf",
+      "SP26-ECON470-MicroeconAI/Labs/lab5_automation.pdf"
+     ],
+     "size": 49453
+    },
+    "21642000": {
+     "name": "ch20_fairness_definitions.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/Handouts/ch20_fairness_definitions.pdf",
+      "SP26-ECON470-MicroeconAI/Lectures/ch20_fairness_definitions.pdf"
+     ],
+     "size": 73084
+    },
+    "21649764": {
+     "name": "ch20_first_best_handout.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/Handouts/ch20_first_best_handout.pdf",
+      "SP26-ECON470-MicroeconAI/Lectures/ch20_first_best_handout.pdf"
+     ],
+     "size": 55820
+    },
+    "21650190": {
+     "name": "pca_chapter20_fairness_handout-1.pdf",
+     "placements": [
+      "SP26-ECON470-MicroeconAI/Lectures/pca_chapter20_fairness_handout-1.pdf",
+      "SP26-ECON470-MicroeconAI/Readings/Pre_Class_Assignments/pca_chapter20_fairness_handout-1.pdf"
+     ],
+     "size": 40492
+    }
+   },
+   "folder": "SP26-ECON470-MicroeconAI",
+   "seeded": true
+  },
+  "187003": {
+   "files": {
+    "21982836": {
+     "name": "Syllabus GSE510.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Syllabus GSE510.pdf"
+     ],
+     "size": 100343
+    },
+    "21983438": {
+     "name": "Homework MC1.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC1.pdf"
+     ],
+     "size": 107136
+    },
+    "21986214": {
+     "name": "Homework MC2.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC2.pdf"
+     ],
+     "size": 122163
+    },
+    "21990786": {
+     "name": "Homework MC3.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC3.pdf"
+     ],
+     "size": 126471
+    },
+    "21993431": {
+     "name": "Homework MC3 - Calculus.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC3 - Calculus.pdf"
+     ],
+     "size": 115256
+    },
+    "21997125": {
+     "name": "Lecture Notes Updated 07-16.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Lecture Notes Updated 07-16.pdf"
+     ],
+     "size": 471447
+    },
+    "21997932": {
+     "name": "Homework MC4.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC4.pdf"
+     ],
+     "size": 118419
+    },
+    "21998830": {
+     "name": "gse510_practice_midterm.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/gse510_practice_midterm.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/gse510_practice_midterm.pdf"
+     ],
+     "size": 136733
+    },
+    "22004383": {
+     "name": "Solutions Practice.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Solutions Practice.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/Solutions Practice.pdf"
+     ],
+     "size": 148951
+    },
+    "22016766": {
+     "name": "Homework MC6.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC6.pdf"
+     ],
+     "size": 120804
+    },
+    "22018886": {
+     "name": "Practice Midterm 2 with solutiona.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Practice Midterm 2 with solutiona.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/Practice Midterm 2 with solutiona.pdf"
+     ],
+     "size": 172880
+    },
+    "22018984": {
+     "name": "Midterm Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Exam Solutions/Midterm Solutions.pdf",
+      "SU26-GSE510-MathEcon/Lecture Notes/Midterm Solutions.pdf"
+     ],
+     "size": 154365
+    },
+    "22024629": {
+     "name": "Homework MC7.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC7.pdf"
+     ],
+     "size": 135889
+    },
+    "22026382": {
+     "name": "Midterm 1.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Exam Solutions/Midterm 1.pdf",
+      "SU26-GSE510-MathEcon/Lecture Notes/Midterm 1.pdf"
+     ],
+     "size": 143256
+    },
+    "22030690": {
+     "name": "Homework MC8.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC8.pdf"
+     ],
+     "size": 128867
+    },
+    "22036059": {
+     "name": "Homework MC9.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC9.pdf"
+     ],
+     "size": 120853
+    },
+    "22036956": {
+     "name": "Practice Final - C.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Practice Final - C.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/Practice Final - C.pdf"
+     ],
+     "size": 137037
+    },
+    "22036960": {
+     "name": "Practice Final - NC.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Practice Final - NC.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/Practice Final - NC.pdf"
+     ],
+     "size": 118619
+    },
+    "22040437": {
+     "name": "Practice Problems Elasticity.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Practice Problems Elasticity.pdf",
+      "SU26-GSE510-MathEcon/Lecture Notes/Practice Problems Elasticity.pdf"
+     ],
+     "size": 112526
+    },
+    "22045255": {
+     "name": "Homework MC1 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC1 Solutions.pdf"
+     ],
+     "size": 111151
+    },
+    "22045337": {
+     "name": "Homework MC2 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC2 Solutions.pdf"
+     ],
+     "size": 128784
+    },
+    "22045918": {
+     "name": "Homework MC3 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC3 Solutions.pdf"
+     ],
+     "size": 135011
+    },
+    "22045932": {
+     "name": "Homework MC3 -Calculus Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC3 -Calculus Solutions.pdf"
+     ],
+     "size": 131270
+    },
+    "22045947": {
+     "name": "Homework MC4 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC4 Solutions.pdf"
+     ],
+     "size": 128242
+    },
+    "22045970": {
+     "name": "Homework MC7 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC7 Solutions.pdf"
+     ],
+     "size": 139764
+    },
+    "22045996": {
+     "name": "Homework MC8 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC8 Solutions.pdf"
+     ],
+     "size": 134717
+    },
+    "22046004": {
+     "name": "Homework MC9 Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Homeworks/Homework MC9 Solutions.pdf"
+     ],
+     "size": 112611
+    },
+    "22046025": {
+     "name": "Practice Final Cumulative Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Practice Final Cumulative Solutions.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/Practice Final Cumulative Solutions.pdf"
+     ],
+     "size": 147289
+    },
+    "22046063": {
+     "name": "Practice Final NC Solutions.pdf",
+     "placements": [
+      "SU26-GSE510-MathEcon/Lecture Notes/Practice Final NC Solutions.pdf",
+      "SU26-GSE510-MathEcon/Practice Exams/Practice Final NC Solutions.pdf"
+     ],
+     "size": 139941
+    }
+   },
+   "folder": "SU26-GSE510-MathEcon",
+   "seeded": true
+  },
+  "192053": {
+   "files": {
+    "22191208": {
+     "name": "Function_Inherits_From.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Function_Inherits_From.ipynb",
+      "SS1-ECON5040-DynamicStochasticModeling/Resources/Python/Function_Inherits_From.ipynb"
+     ],
+     "size": 2505
+    },
+    "22191217": {
+     "name": "Command Line Mac Tutorial.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Command Line Mac Tutorial.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Resources/Tutorials/Command Line Mac Tutorial.pdf"
+     ],
+     "size": 534171
+    },
+    "22191218": {
+     "name": "Python+vs+R.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Python+vs+R.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Resources/Tutorials/Python+vs+R.pdf"
+     ],
+     "size": 1321314
+    },
+    "22191220": {
+     "name": "Object Oriented Theory Example With Consumer Class.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Object Oriented Theory Example With Consumer Class.ipynb",
+      "SS1-ECON5040-DynamicStochasticModeling/Resources/Python/Object Oriented Theory Example With Consumer Class.ipynb"
+     ],
+     "size": 5144
+    },
+    "22191221": {
+     "name": "Command Line Windows Tutorial.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Command Line Windows Tutorial.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Resources/Tutorials/Command Line Windows Tutorial.pdf"
+     ],
+     "size": 192112
+    },
+    "22191273": {
+     "name": "simple_lambda.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/simple_lambda.ipynb",
+      "SS1-ECON5040-DynamicStochasticModeling/Resources/Python/simple_lambda.ipynb"
+     ],
+     "size": 1467
+    },
+    "22191280": {
+     "name": "Mc Call_1970.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week5_Job_Search_Models/Mc Call_1970.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Mc Call_1970.pdf"
+     ],
+     "size": 339679
+    },
+    "22191312": {
+     "name": "sir_model.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week15/sir_model.ipynb"
+     ],
+     "size": 340910
+    },
+    "22191322": {
+     "name": "euler_equation.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week7_Optimal_Savings/euler_equation.pdf"
+     ],
+     "size": 128505
+    },
+    "22191362": {
+     "name": "Savings and investment.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week7_Optimal_Savings/Savings and investment.ipynb"
+     ],
+     "size": 126707
+    },
+    "22191387": {
+     "name": "final_project_starter_notebook.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Final_Project/final_project_starter_notebook.ipynb"
+     ],
+     "size": 18230
+    },
+    "22191388": {
+     "name": "final_2026.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Course_Info/Exams/Final/final_2026.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Final_Project/final_2026.pdf"
+     ],
+     "size": 150263
+    },
+    "22191389": {
+     "name": "WSJ - Printing Covid Lessons Learned, Four Years Later.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/WSJ - Printing Covid Lessons Learned Four Years Later.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/WSJ - Printing Covid Lessons Learned, Four Years Later.pdf"
+     ],
+     "size": 131133
+    },
+    "22191399": {
+     "name": "atlashanke.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Lessons learned from the Covid Lock down.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/atlashanke.pdf"
+     ],
+     "size": 4362326
+    },
+    "22191423": {
+     "name": "prelim2026_first_with_answers.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Course_Info/Exams/Prelim/prelim2026_first_with_answers.pdf"
+     ],
+     "size": 100939
+    },
+    "22370180": {
+     "name": "Lecture_1_Preferences and Prices.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/Lecture_1_Preferences and Prices.pdf"
+     ],
+     "size": 177624
+    },
+    "22370184": {
+     "name": "lecture2_savings and investment.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/lecture2_savings and investment.pdf"
+     ],
+     "size": 159645
+    },
+    "22370268": {
+     "name": "PS1.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/PS1.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet1/PS1.pdf"
+     ],
+     "size": 155455
+    },
+    "22370385": {
+     "name": "PS1_Answer_Key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/PS1_Answer_Key.ipynb",
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet1/PS1_Answer_Key.ipynb"
+     ],
+     "size": 294898
+    },
+    "22370393": {
+     "name": "PS1_Starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/PS1_Starter.ipynb",
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet1/PS1_Starter.ipynb"
+     ],
+     "size": 15909
+    },
+    "22370473": {
+     "name": "Lecture_3_Expected_Utility.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week2_Expected_Utility/Lecture_3_Expected_Utility.pdf"
+     ],
+     "size": 163503
+    },
+    "22370575": {
+     "name": "PS2.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet2/PS2.pdf"
+     ],
+     "size": 125738
+    },
+    "22370672": {
+     "name": "Lecture_4_Asset_Pricing.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week2_Expected_Utility/Lecture_4_Asset_Pricing.pdf"
+     ],
+     "size": 144279
+    },
+    "22370708": {
+     "name": "PS2_Starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet2/PS2_Starter.ipynb"
+     ],
+     "size": 4499
+    },
+    "22370711": {
+     "name": "PS2_Answer_Key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet2/PS2_Answer_Key.ipynb"
+     ],
+     "size": 98097
+    },
+    "22493634": {
+     "name": "lecture5_matrices_monte_carlo.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week3_Markov_Chains/lecture5_matrices_monte_carlo.pdf"
+     ],
+     "size": 164312
+    },
+    "22493642": {
+     "name": "problem_set_3_markov_monte_carlo.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet3/problem_set_3_markov_monte_carlo.pdf"
+     ],
+     "size": 158073
+    },
+    "22493645": {
+     "name": "lecture6_finite_markov_chains.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week3_Markov_Chains/lecture6_finite_markov_chains.pdf"
+     ],
+     "size": 184776
+    },
+    "22493694": {
+     "name": "problem_set_3_starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet3/problem_set_3_starter.ipynb"
+     ],
+     "size": 10534
+    },
+    "22493718": {
+     "name": "problem_set_3_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet3/problem_set_3_answer_key.ipynb"
+     ],
+     "size": 219103
+    },
+    "22523938": {
+     "name": "lecture7_introduction_dynamic_programming.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week4_Dynamic_Programming/lecture7_introduction_dynamic_programming.pdf"
+     ],
+     "size": 209664
+    },
+    "22523943": {
+     "name": "lecture8_solving_discrete_dynamic_programs.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week4_Dynamic_Programming/lecture8_solving_discrete_dynamic_programs.pdf"
+     ],
+     "size": 217305
+    },
+    "22523948": {
+     "name": "problem_set_4_dynamic_programming.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet4/problem_set_4_dynamic_programming.pdf"
+     ],
+     "size": 196728
+    },
+    "22523951": {
+     "name": "problem_set_4_starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet4/problem_set_4_starter.ipynb"
+     ],
+     "size": 8367
+    },
+    "22523955": {
+     "name": "problem_set_4_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet4/problem_set_4_answer_key.ipynb"
+     ],
+     "size": 99643
+    },
+    "22633325": {
+     "name": "Risk_aversion_improved.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week2_Expected_Utility/Risk_aversion_improved.ipynb"
+     ],
+     "size": 101284
+    },
+    "22633404": {
+     "name": "lecture9_mccall_job_search.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week5_Job_Search_Models/lecture9_mccall_job_search.pdf"
+     ],
+     "size": 150663
+    },
+    "22633416": {
+     "name": "lecture10_reservation_wages.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week5_Job_Search_Models/lecture10_reservation_wages.pdf"
+     ],
+     "size": 157261
+    },
+    "22634017": {
+     "name": "Week5_Optimal_Stopping_McCall.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week5_Job_Search_Models/Week5_Optimal_Stopping_McCall.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet5/Week5_Optimal_Stopping_McCall.pdf"
+     ],
+     "size": 155080
+    },
+    "22634026": {
+     "name": "Week5_Optimal_Stopping_McCall_Answer_Key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet5/Week5_Optimal_Stopping_McCall_Answer_Key.ipynb"
+     ],
+     "size": 64148
+    },
+    "22634034": {
+     "name": "Week5_Optimal_Stopping_McCall_Starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet5/Week5_Optimal_Stopping_McCall_Starter.ipynb"
+     ],
+     "size": 15253
+    },
+    "22647882": {
+     "name": "lecture11_solow_growth_model.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week6_Solow_Growth/lecture11_solow_growth_model.pdf"
+     ],
+     "size": 138836
+    },
+    "22647897": {
+     "name": "lecture12_calibrating_solow_pwt.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week6_Solow_Growth/lecture12_calibrating_solow_pwt.pdf"
+     ],
+     "size": 164896
+    },
+    "22649033": {
+     "name": "problem_set_6_solow_pwt.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet6/problem_set_6_solow_pwt.pdf"
+     ],
+     "size": 153666
+    },
+    "22649143": {
+     "name": "pwt110.xlsx",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet6/pwt110.xlsx",
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/pwt110.xlsx"
+     ],
+     "size": 5839841
+    },
+    "22649260": {
+     "name": "problem_set_6_starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet6/problem_set_6_starter.ipynb"
+     ],
+     "size": 10101
+    },
+    "22649272": {
+     "name": "problem_set_6_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet6/problem_set_6_answer_key.ipynb"
+     ],
+     "size": 454338
+    },
+    "22744442": {
+     "name": "incomplete_markets_CRRA_equilibrium.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week2_Expected_Utility/incomplete_markets_CRRA_equilibrium.ipynb",
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/incomplete_markets_CRRA_equilibrium.ipynb"
+     ],
+     "size": 12936
+    },
+    "22744502": {
+     "name": "lecture13_optimal_consumption_saving.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week7_Optimal_Savings/lecture13_optimal_consumption_saving.pdf"
+     ],
+     "size": 135620
+    },
+    "22744506": {
+     "name": "lecture14_computing_optimal_saving.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week7_Optimal_Savings/lecture14_computing_optimal_saving.pdf"
+     ],
+     "size": 159348
+    },
+    "22744617": {
+     "name": "problem_set_7_optimal_savings.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet7/problem_set_7_optimal_savings.pdf"
+     ],
+     "size": 171913
+    },
+    "22744689": {
+     "name": "problem_set_7_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet7/problem_set_7_answer_key.ipynb"
+     ],
+     "size": 386143
+    },
+    "22851208": {
+     "name": "Monte Carlo integration.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week3_Markov_Chains/Monte Carlo integration.ipynb"
+     ],
+     "size": 153915
+    },
+    "22851452": {
+     "name": "problem_set_8_income_fluctuation.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet8/problem_set_8_income_fluctuation.pdf"
+     ],
+     "size": 136366
+    },
+    "22851741": {
+     "name": "lecture15_income_fluctuation_problem.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week8_Income_Fluctuations/lecture15_income_fluctuation_problem.pdf"
+     ],
+     "size": 218615
+    },
+    "22851746": {
+     "name": "lecture16_computing_income_fluctuation.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week8_Income_Fluctuations/lecture16_computing_income_fluctuation.pdf"
+     ],
+     "size": 197230
+    },
+    "22851786": {
+     "name": "problem_set_8_starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet8/problem_set_8_starter.ipynb"
+     ],
+     "size": 8222
+    },
+    "22854227": {
+     "name": "problem_set_8_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet8/problem_set_8_answer_key.ipynb"
+     ],
+     "size": 233424
+    },
+    "22946907": {
+     "name": "lecture19_sdf_markov_asset_pricing.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week10_Asset_Pricing/lecture19_sdf_markov_asset_pricing.pdf"
+     ],
+     "size": 179616
+    },
+    "22946925": {
+     "name": "lecture20_recursive_asset_pricing.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week10_Asset_Pricing/lecture20_recursive_asset_pricing.pdf"
+     ],
+     "size": 177728
+    },
+    "22947012": {
+     "name": "arrow_security_cleaned.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week10_Asset_Pricing/arrow_security_cleaned.ipynb"
+     ],
+     "size": 17189
+    },
+    "22947537": {
+     "name": "general_markov_security_pricing.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week10_Asset_Pricing/general_markov_security_pricing.ipynb"
+     ],
+     "size": 68344
+    },
+    "23001949": {
+     "name": "problem_set_9_markov_security_pricing.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet9/problem_set_9_markov_security_pricing.pdf"
+     ],
+     "size": 137209
+    },
+    "23002107": {
+     "name": "problem_set_9_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet9/problem_set_9_answer_key.ipynb"
+     ],
+     "size": 190025
+    },
+    "23002123": {
+     "name": "problem_set_9_starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet9/problem_set_9_starter.ipynb"
+     ],
+     "size": 8515
+    },
+    "23002724": {
+     "name": "econ5040_midterm_study_guide.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Course_Info/Exams/Midterm/econ5040_midterm_study_guide.pdf"
+     ],
+     "size": 106421
+    },
+    "23032696": {
+     "name": "bisection_method.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week6_Solow_Growth/bisection_method.ipynb"
+     ],
+     "size": 5473
+    },
+    "23049730": {
+     "name": "newtons_method_numerical_derivative.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week6_Solow_Growth/newtons_method_numerical_derivative.ipynb"
+     ],
+     "size": 3304
+    },
+    "23115538": {
+     "name": "income_fluctuations_custom_securities_corrected.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week8_Income_Fluctuations/income_fluctuations_custom_securities_corrected.ipynb"
+     ],
+     "size": 422895
+    },
+    "23126825": {
+     "name": "Bellman_and_Euler.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week7_Optimal_Savings/Bellman_and_Euler.pdf"
+     ],
+     "size": 145429
+    },
+    "23130452": {
+     "name": "problem_set_7_starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet7/problem_set_7_starter.ipynb"
+     ],
+     "size": 6521
+    },
+    "23132240": {
+     "name": "Lucas_1978.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week11_Lucas_Tree/Lucas_1978.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Lucas_1978.pdf"
+     ],
+     "size": 1300723
+    },
+    "23132403": {
+     "name": "Week11_Markov_Asset_Pricing_Problem_Set.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet10/Week11_Markov_Asset_Pricing_Problem_Set.pdf"
+     ],
+     "size": 200623
+    },
+    "23132421": {
+     "name": "Week11_Markov_Asset_Pricing_Starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet10/Week11_Markov_Asset_Pricing_Starter.ipynb"
+     ],
+     "size": 8463
+    },
+    "23132589": {
+     "name": "Week11_Markov_Asset_Pricing_Answer_Key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet10/Week11_Markov_Asset_Pricing_Answer_Key.ipynb"
+     ],
+     "size": 15594
+    },
+    "23132834": {
+     "name": "Week11_Lecture_1_Euler_to_Lucas_Tree.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week11_Asset_Pricing/Week11_Lecture_1_Euler_to_Lucas_Tree.ipynb"
+     ],
+     "size": 72551
+    },
+    "23132848": {
+     "name": "Week11_Lecture_2_Risk_Bonds_and_Consols.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week11_Asset_Pricing/Week11_Lecture_2_Risk_Bonds_and_Consols.ipynb"
+     ],
+     "size": 160731
+    },
+    "23177445": {
+     "name": "lecture_11_supplement.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week6_Solow_Growth/lecture_11_supplement.pdf"
+     ],
+     "size": 164623
+    },
+    "23229057": {
+     "name": "week8_two_period_saving_uncertainty.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week8_Income_Fluctuations/week8_two_period_saving_uncertainty.ipynb"
+     ],
+     "size": 109440
+    },
+    "23325097": {
+     "name": "income_substitution_lecture.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/income_substitution_lecture.pdf"
+     ],
+     "size": 230618
+    },
+    "23332894": {
+     "name": "econ5040_midterm_2026_answer_key.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Course_Info/Exams/Midterm/econ5040_midterm_2026_answer_key.pdf"
+     ],
+     "size": 83550
+    },
+    "23413453": {
+     "name": "lecture21_complete_markets.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week12_Complete_Markets/lecture21_complete_markets.pdf"
+     ],
+     "size": 119724
+    },
+    "23413461": {
+     "name": "lecture22_arrow_securities.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week12_Complete_Markets/lecture22_arrow_securities.pdf"
+     ],
+     "size": 178246
+    },
+    "23413568": {
+     "name": "week12_problem_set.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet11/week12_problem_set.pdf"
+     ],
+     "size": 183708
+    },
+    "23413700": {
+     "name": "week12_answer_key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet11/week12_answer_key.ipynb"
+     ],
+     "size": 16422
+    },
+    "23413739": {
+     "name": "week12_starter_notebook.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet11/week12_starter_notebook.ipynb"
+     ],
+     "size": 5246
+    },
+    "23552076": {
+     "name": "slutsky_intertemporal_30min.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week1_Intertemporal_Choice/slutsky_intertemporal_30min.pdf"
+     ],
+     "size": 229322
+    },
+    "23732167": {
+     "name": "Fall_2026_Syllabus.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Course_Info/Fall_2026_Syllabus.pdf",
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/Fall_2026_Syllabus.pdf"
+     ],
+     "size": 86067
+    },
+    "23732309": {
+     "name": "lecture1_hall.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week13_Incomplete_Markets/lecture1_hall.pdf"
+     ],
+     "size": 174928
+    },
+    "23732408": {
+     "name": "lecture2_bewley.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week13_Incomplete_Markets/lecture2_bewley.pdf"
+     ],
+     "size": 172338
+    },
+    "23732541": {
+     "name": "Week13_Starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet12/Week13_Starter.ipynb"
+     ],
+     "size": 6964
+    },
+    "23732548": {
+     "name": "Week13_Answer_Key.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet12/Week13_Answer_Key.ipynb"
+     ],
+     "size": 54354
+    },
+    "23732562": {
+     "name": "Week13_Problem_Set.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet12/Week13_Problem_Set.pdf"
+     ],
+     "size": 150290
+    },
+    "23819252": {
+     "name": "lecture23.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week14_Aiyagari_Model/lecture23.pdf"
+     ],
+     "size": 252286
+    },
+    "23819255": {
+     "name": "lecture24.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week14_Aiyagari_Model/lecture24.pdf"
+     ],
+     "size": 232857
+    },
+    "23819275": {
+     "name": "AyagariQJE94.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week14_Aiyagari_Model/AyagariQJE94.pdf"
+     ],
+     "size": 2694979
+    },
+    "23819311": {
+     "name": "aiyagari_model.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week14_Aiyagari_Model/aiyagari_model.ipynb"
+     ],
+     "size": 6782
+    },
+    "23819414": {
+     "name": "Week14_Problem_Set.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet13/Week14_Problem_Set.pdf"
+     ],
+     "size": 111424
+    },
+    "23819424": {
+     "name": "Week14_Starter.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/ProblemSets/ProblemSet13/Week14_Starter.ipynb"
+     ],
+     "size": 6135
+    },
+    "23892575": {
+     "name": "Week12_Stock_Market_Risk_Sharing.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week12_Complete_Markets/Week12_Stock_Market_Risk_Sharing.pdf"
+     ],
+     "size": 127735
+    },
+    "23913267": {
+     "name": "value_of_life.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Readings/value_of_life.pdf"
+     ],
+     "size": 152682
+    },
+    "23913278": {
+     "name": "lecture25.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week15/lecture25.pdf"
+     ],
+     "size": 181155
+    },
+    "23913292": {
+     "name": "lecture26.pdf",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/Lecture_Notes/Week15/lecture26.pdf"
+     ],
+     "size": 185256
+    },
+    "23913299": {
+     "name": "seir_demo.ipynb",
+     "placements": [
+      "SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week15/seir_demo.ipynb"
+     ],
+     "size": 43301
+    }
+   },
+   "folder": "SS1-ECON5040-DynamicStochasticModeling",
+   "seeded": true
+  },
+  "192233": {
+   "files": {
+    "22226416": {
+     "name": "hw_algorithmic_efficiency.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Algorithmic_Efficiency/hw_algorithmic_efficiency.py"
+     ],
+     "size": 1486
+    },
+    "22226437": {
+     "name": "Statsmodels.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Statsmodels.ipynb"
+     ],
+     "size": 19685
+    },
+    "22226461": {
+     "name": "Hitters.csv",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Hitters.csv"
+     ],
+     "size": 23101
+    },
+    "22226463": {
+     "name": "Iterables 2024.html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Iterables 2024.html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Iterables 2024.html"
+     ],
+     "size": 332048
+    },
+    "22226529": {
+     "name": "conditional_example.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/conditional_example.py",
+      "SS1-ECON5015-ComputingMLEcon/Scripts/conditional_example.py"
+     ],
+     "size": 335
+    },
+    "22226530": {
+     "name": "Iterables.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Iterables.ipynb"
+     ],
+     "size": 29448
+    },
+    "22226531": {
+     "name": "NumPyArrays.html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/NumPyArrays.html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/NumPyArrays.html"
+     ],
+     "size": 325132
+    },
+    "22226532": {
+     "name": "NumPyArrays.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/NumPyArrays.ipynb"
+     ],
+     "size": 25792
+    },
+    "22226534": {
+     "name": "Statsmodels.html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Statsmodels.html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Statsmodels.html"
+     ],
+     "size": 289000
+    },
+    "22226544": {
+     "name": "london_crime.csv",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/london_crime.csv"
+     ],
+     "size": 236911
+    },
+    "22226561": {
+     "name": "chinook.db",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/chinook.db"
+     ],
+     "size": 866304
+    },
+    "22226604": {
+     "name": "lecture1 2024.pptx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Introduction to Python.pptx",
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/lecture1 2024.pptx"
+     ],
+     "size": 490809
+    },
+    "22226605": {
+     "name": "datawrangling.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/datawrangling.py",
+      "SS1-ECON5015-ComputingMLEcon/Scripts/datawrangling.py"
+     ],
+     "size": 3418
+    },
+    "22226608": {
+     "name": "Conditional Execution 2024.pptx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Conditional Execution 2024.pptx",
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Conditional Execution.pptx"
+     ],
+     "size": 462754
+    },
+    "22226610": {
+     "name": "Data Transformation Python.pptx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/Data Transformation Python.pptx",
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Data Transformation Python.pptx"
+     ],
+     "size": 526759
+    },
+    "22226611": {
+     "name": "datawrangling_datasets.zip",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/datawrangling_datasets.zip",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/datawrangling_datasets.zip"
+     ],
+     "size": 94767
+    },
+    "22226612": {
+     "name": "Auto.csv",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Auto.csv"
+     ],
+     "size": 20917
+    },
+    "22226613": {
+     "name": "yhoo.csv",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/yhoo.csv"
+     ],
+     "size": 3584
+    },
+    "22226616": {
+     "name": "Mutability (2025).ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Mutability (2025).ipynb"
+     ],
+     "size": 18025
+    },
+    "22226618": {
+     "name": "Mutability (2025).html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Mutability (2025).html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Mutability (2025).html"
+     ],
+     "size": 313297
+    },
+    "22226628": {
+     "name": "data_1.csv",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/data_1.csv",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/data_1.csv"
+     ],
+     "size": 7147
+    },
+    "22226629": {
+     "name": "debug_example_transpose2.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/debug_example_transpose2.py",
+      "SS1-ECON5015-ComputingMLEcon/Scripts/debug_example_transpose2.py"
+     ],
+     "size": 468
+    },
+    "22226639": {
+     "name": "Functions (2025).ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Functions (2025).ipynb"
+     ],
+     "size": 24194
+    },
+    "22226640": {
+     "name": "Functions (2025).html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Functions (2025).html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Functions (2025).html"
+     ],
+     "size": 324900
+    },
+    "22226643": {
+     "name": "Debugging Python 2025.pptx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Debugging Python 2025.pptx"
+     ],
+     "size": 464704
+    },
+    "22226647": {
+     "name": "Algorithmic Efficiency 2025.html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Algorithmic_Efficiency/Algorithmic Efficiency 2025.html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Algorithmic Efficiency 2025.html"
+     ],
+     "size": 313499
+    },
+    "22226649": {
+     "name": "Algorithmic Efficiency 2025.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Algorithmic_Efficiency/Algorithmic Efficiency 2025.ipynb",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Algorithmic Efficiency 2025.ipynb"
+     ],
+     "size": 19984
+    },
+    "22226651": {
+     "name": "midterm_additional_practice_2024.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/Additional Practice Midterm.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/midterm_additional_practice_2024.docx"
+     ],
+     "size": 31316
+    },
+    "22226654": {
+     "name": "midterm_additional_practice_2024_solutions.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/Additional Practice Midterm Solutions.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/midterm_additional_practice_2024_solutions.docx"
+     ],
+     "size": 32366
+    },
+    "22226655": {
+     "name": "Dictionaries (GPA Example 2025).ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Dictionaries (GPA Example 2025).ipynb",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Dictionaries (GPA Example 2025).ipynb"
+     ],
+     "size": 12543
+    },
+    "22226656": {
+     "name": "Dictionaries (GPA Example 2025).html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Dictionaries (GPA Example 2025).html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Dictionaries (GPA Example 2025).html"
+     ],
+     "size": 296945
+    },
+    "22226659": {
+     "name": "db_chinook_schema.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/db_chinook_schema.pdf"
+     ],
+     "size": 68229
+    },
+    "22226660": {
+     "name": "Databases 2024.pptx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/Databases 2024.pptx",
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Databases 2024.pptx"
+     ],
+     "size": 586897
+    },
+    "22226663": {
+     "name": "practice_final_2024_solutions.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Resources/practice_final_2024_solutions.docx"
+     ],
+     "size": 114041
+    },
+    "22226665": {
+     "name": "model_selection_2020.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/model_selection_2020.pdf"
+     ],
+     "size": 575040
+    },
+    "22226667": {
+     "name": "model_selection_full.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Scripts/model_selection_full.py"
+     ],
+     "size": 10226
+    },
+    "22226669": {
+     "name": "northwind.db",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/northwind.db"
+     ],
+     "size": 35446784
+    },
+    "22226675": {
+     "name": "Data Import (XML) 2025.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/Data Import (XML) 2025.ipynb",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Data Import (XML) 2025.ipynb"
+     ],
+     "size": 42956
+    },
+    "22226679": {
+     "name": "Data Import (XML) 2025.html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/Data Import (XML) 2025.html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Data Import (XML) 2025.html"
+     ],
+     "size": 334420
+    },
+    "22226680": {
+     "name": "midterm_2025_solutions.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/midterm_2025_solutions.pdf",
+      "SS1-ECON5015-ComputingMLEcon/Resources/midterm_2025_solutions.pdf"
+     ],
+     "size": 1342056
+    },
+    "22226683": {
+     "name": "practice_final_2024.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Resources/practice_final_2024.docx"
+     ],
+     "size": 111954
+    },
+    "22453720": {
+     "name": "syllabus_2026.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Course_Info/syllabus_2026.pdf"
+     ],
+     "size": 52170
+    },
+    "22503962": {
+     "name": "hw1_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework1/hw1_2026.docx"
+     ],
+     "size": 13521
+    },
+    "22621017": {
+     "name": "a_iter-4.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework2/a_iter-4.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/a_iter-4.docx"
+     ],
+     "size": 17854
+    },
+    "22702448": {
+     "name": "Pandas (2026) (1).html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Pandas (2026) (1).html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Pandas (2026) (1).html"
+     ],
+     "size": 359361
+    },
+    "22702463": {
+     "name": "Pandas (2026).ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Pandas (2026).ipynb"
+     ],
+     "size": 90319
+    },
+    "22714768": {
+     "name": "a_iter_np_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework3/a_iter_np_2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/a_iter_np_2026.docx"
+     ],
+     "size": 17729
+    },
+    "22714776": {
+     "name": "aapl.csv",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework3/aapl.csv",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/aapl.csv"
+     ],
+     "size": 12078
+    },
+    "22765209": {
+     "name": "Looping (2026).ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Looping (2026).ipynb"
+     ],
+     "size": 32864
+    },
+    "22765211": {
+     "name": "Looping (2026).html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/HTML_Exports/Looping (2026).html",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Looping (2026).html"
+     ],
+     "size": 342700
+    },
+    "22798159": {
+     "name": "quiz_practice_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Quizzes/Practice/Practice Quiz (2026).docx",
+      "SS1-ECON5015-ComputingMLEcon/Quizzes/Practice/quiz_practice_2026.docx"
+     ],
+     "size": 29429
+    },
+    "22798313": {
+     "name": "quiz_practice_2026_solutions.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Quizzes/Practice/Practice Quiz Solutions.docx",
+      "SS1-ECON5015-ComputingMLEcon/Quizzes/Practice/quiz_practice_2026_solutions.docx"
+     ],
+     "size": 29733
+    },
+    "22814427": {
+     "name": "a_londoncrime_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework4/a_londoncrime_2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/a_londoncrime_2026.docx"
+     ],
+     "size": 22136
+    },
+    "22914679": {
+     "name": "Numerical Optimization 2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Numerical Optimization 2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Numerical Optimization 2026.docx"
+     ],
+     "size": 21250
+    },
+    "22914687": {
+     "name": "opt_test_script-1.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/opt_test_script-1.py",
+      "SS1-ECON5015-ComputingMLEcon/Scripts/opt_test_script-1.py"
+     ],
+     "size": 537
+    },
+    "22990430": {
+     "name": "Dictionaries (2026).ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Dictionaries (2026).ipynb"
+     ],
+     "size": 7778
+    },
+    "22990435": {
+     "name": "Classes.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Classes.ipynb"
+     ],
+     "size": 24769
+    },
+    "23004703": {
+     "name": "a_graph_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework6/a_graph_2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/a_graph_2026.docx"
+     ],
+     "size": 41064
+    },
+    "23052101": {
+     "name": "hw_algorithmic_efficiency_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Algorithmic_Efficiency/HW_Algorithmic_Efficiency.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Algorithmic_Efficiency/hw_algorithmic_efficiency_2026.docx"
+     ],
+     "size": 14661
+    },
+    "23057696": {
+     "name": "midterm_2025.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/Practice Midterm.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/Practice/midterm_2025.docx"
+     ],
+     "size": 34633
+    },
+    "23088713": {
+     "name": "a_shortestpath_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework5/Algorithmic_Efficiency/a_shortestpath_2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/a_shortestpath_2026.docx"
+     ],
+     "size": 15205
+    },
+    "23182712": {
+     "name": "Data Wrangling Assignment (GroupBy).pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/Data Wrangling Assignment (GroupBy).pdf",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework8_DataWrangling/Data Wrangling Assignment (GroupBy).pdf"
+     ],
+     "size": 118805
+    },
+    "23252094": {
+     "name": "Data Import (JSON) 2022.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/Data Import (JSON) 2022.ipynb",
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Data Import (JSON) 2022.ipynb"
+     ],
+     "size": 10381
+    },
+    "23285211": {
+     "name": "World Bank API Import Project 2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/World Bank API Import Project 2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework9_WorldBankAPI/World Bank API Import Project 2026.docx"
+     ],
+     "size": 19683
+    },
+    "23348313": {
+     "name": "db_2025.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Exams/Midterm/db_2025.py",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/db_2025.py"
+     ],
+     "size": 5827
+    },
+    "23350147": {
+     "name": "SQL HW Assignment 2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/SQL HW Assignment 2026.docx"
+     ],
+     "size": 15173
+    },
+    "23474758": {
+     "name": "SQL Assignment 2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Homework10_DatabasesSQL/SQL Assignment 2026.docx"
+     ],
+     "size": 104978
+    },
+    "23571351": {
+     "name": "Introduction to Statistical Learning 2026.pptx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/Introduction to Statistical Learning 2026.pptx"
+     ],
+     "size": 476269
+    },
+    "23616457": {
+     "name": "model_selection_assignment_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Model_Selection/model_selection_assignment_2026.docx"
+     ],
+     "size": 25948
+    },
+    "23699400": {
+     "name": "linear_model_selection_assignment_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Model_Selection/linear_model_selection_assignment_2026.docx"
+     ],
+     "size": 26823
+    },
+    "23744655": {
+     "name": "penalized_regression_2026.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/penalized_regression_2026.pdf"
+     ],
+     "size": 172716
+    },
+    "23744671": {
+     "name": "penalized_regression_2026.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Scripts/penalized_regression_2026.py"
+     ],
+     "size": 4731
+    },
+    "23774831": {
+     "name": "Decision Trees.ipynb",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Decision Trees.ipynb"
+     ],
+     "size": 557250
+    },
+    "23774834": {
+     "name": "Decision Trees.html",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/In_Class_Notebooks/Decision Trees.html"
+     ],
+     "size": 824158
+    },
+    "23795772": {
+     "name": "ridge_assignment_2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Ridge/ridge_assignment_2026.docx",
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/ridge_assignment_2026.docx"
+     ],
+     "size": 25506
+    },
+    "23879703": {
+     "name": "classification_trees.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/classification_trees.pdf"
+     ],
+     "size": 182607
+    },
+    "23879708": {
+     "name": "classificationdecisiontree_2026.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Scripts/classificationdecisiontree_2026.py"
+     ],
+     "size": 5165
+    },
+    "23879709": {
+     "name": "random_forests_2026.pdf",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Lecture_Notes/random_forests_2026.pdf"
+     ],
+     "size": 176478
+    },
+    "23879711": {
+     "name": "randomforest_2026.py",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Scripts/randomforest_2026.py"
+     ],
+     "size": 4771
+    },
+    "23892325": {
+     "name": "Trees and Forests Assignment 2026.docx",
+     "placements": [
+      "SS1-ECON5015-ComputingMLEcon/Homeworks/Trees and Forests Assignment 2026.docx"
+     ],
+     "size": 25764
+    }
+   },
+   "folder": "SS1-ECON5015-ComputingMLEcon",
+   "seeded": true
+  },
+  "192663": {
+   "files": {
+    "22621522": {
+     "name": "image.png",
+     "placements": [
+      "SS1-ECON5560-AppliedEconProj1/Resources/image.png"
+     ],
+     "size": 428907
+    },
+    "23266353": {
+     "name": "Lecture2_Zettlemeyer--presentations_v2.pdf",
+     "placements": [
+      "SS1-ECON5560-AppliedEconProj1/Deliverables/Presentation/Resources/Lecture2_Zettlemeyer--presentations_v2.pdf"
+     ],
+     "size": 77508
+    },
+    "23266604": {
+     "name": "Duarte_Slidedoc_Download (1)-1.pptx",
+     "placements": [
+      "SS1-ECON5560-AppliedEconProj1/Deliverables/Presentation/Resources/Duarte_Slidedoc_Download (1)-1.pptx"
+     ],
+     "size": 34582140
+    },
+    "23266631": {
+     "name": "Slidedoc Template_Theme 3.pptx",
+     "placements": [
+      "SS1-ECON5560-AppliedEconProj1/Deliverables/Presentation/Resources/Slidedoc Template_Theme 3.pptx"
+     ],
+     "size": 6289439
+    },
+    "23266646": {
+     "name": "Slidedoc Template_Theme 2.pptx",
+     "placements": [
+      "SS1-ECON5560-AppliedEconProj1/Deliverables/Presentation/Resources/Slidedoc Template_Theme 2.pptx"
+     ],
+     "size": 10532707
+    }
+   },
+   "folder": "SS1-ECON5560-AppliedEconProj1",
+   "seeded": true
+  },
+  "193727": {
+   "files": {
+    "22717347": {
+     "name": "Syllabus Economics 511_26-1.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/Course_Info/Syllabus Economics 511_26-1.pdf"
+     ],
+     "size": 104445
+    },
+    "22717763": {
+     "name": "Problem_Set_1_Econ_5030_2026.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/ProblemSets/ProblemSet1/Problem_Set_1_Econ_5030_2026.pdf"
+     ],
+     "size": 49177
+    },
+    "22848035": {
+     "name": "AK_to_Problem_Set_1_Econ_5030_2026.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/ProblemSets/ProblemSet1/AK_to_Problem_Set_1_Econ_5030_2026.pdf"
+     ],
+     "size": 172257
+    },
+    "23034055": {
+     "name": "PROBLEM SET 2 5030_26.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/ProblemSets/ProblemSet2/PROBLEM SET 2 5030_26.pdf"
+     ],
+     "size": 50799
+    },
+    "23034059": {
+     "name": "AK to PROBLEM SET 2 5030_26.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/ProblemSets/ProblemSet2/AK to PROBLEM SET 2 5030_26.pdf"
+     ],
+     "size": 67794
+    },
+    "23247974": {
+     "name": "Problem Set 3 Econ 5030_26.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/ProblemSets/ProblemSet3/Problem Set 3 Econ 5030_26.pdf"
+     ],
+     "size": 67567
+    },
+    "23333363": {
+     "name": "Industrial_Organization_Course_Notes_Ch5.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/Course_Info/Industrial_Organization_Course_Notes_Ch5.pdf",
+      "SS1-ECON5030-MicroeconomicAnalysis/Lecture_Notes/Industrial_Organization_Course_Notes_Ch5.pdf"
+     ],
+     "size": 1086906
+    },
+    "23860791": {
+     "name": "Course_Notes_5030_Chapters_1-8.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/Course_Info/Course_Notes_5030_Chapters_1-8.pdf"
+     ],
+     "size": 827225
+    },
+    "23860930": {
+     "name": "Problem Set 4_26.pdf",
+     "placements": [
+      "SS1-ECON5030-MicroeconomicAnalysis/ProblemSets/ProblemSet4/Problem Set 4_26.pdf"
+     ],
+     "size": 50789
+    }
+   },
+   "folder": "SS1-ECON5030-MicroeconomicAnalysis",
+   "seeded": true
+  },
+  "194701": {
+   "files": {
+    "22373967": {
+     "name": "syllabus5021.pdf",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/Course_Info/syllabus5021.pdf"
+     ],
+     "size": 130603
+    },
+    "22517488": {
+     "name": "Lecture 1 R practice version 1.pdf",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/In_Class_Practice/Unit1/Lecture 1 R practice version 1.pdf",
+      "SS1-ECON5021-AdvEconometrics1/Lecture_Notes/Lecture 1 R practice version 1.pdf"
+     ],
+     "size": 74344
+    },
+    "22517489": {
+     "name": "Lecture 1 R practice version 2.pdf",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/In_Class_Practice/Unit1/Lecture 1 R practice version 2.pdf",
+      "SS1-ECON5021-AdvEconometrics1/Lecture_Notes/Lecture 1 R practice version 2.pdf"
+     ],
+     "size": 74862
+    },
+    "22791653": {
+     "name": "unit 1 R practice.pdf",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/In_Class_Practice/Unit1/unit 1 R practice.pdf",
+      "SS1-ECON5021-AdvEconometrics1/In_Class_Practice/unit 1 R practice.pdf"
+     ],
+     "size": 143290
+    },
+    "23826846": {
+     "name": "lectureECON5021.pdf",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/Lecture_Notes/lectureECON5021.pdf"
+     ],
+     "size": 11163182
+    },
+    "23854191": {
+     "name": "LSAT.rds",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/Exercises/LSAT.rds"
+     ],
+     "size": 40248
+    },
+    "23854192": {
+     "name": "VT.rds",
+     "placements": [
+      "SS1-ECON5021-AdvEconometrics1/Exercises/VT.rds"
+     ],
+     "size": 185643
+    }
+   },
+   "folder": "SS1-ECON5021-AdvEconometrics1",
+   "seeded": true
+  },
+  "197333": {
+   "files": {
+    "21991744": {
+     "name": "TNS comms.jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/TNS comms.jpg"
+     ],
+     "size": 428586
+    },
+    "21991766": {
+     "name": "20221110-LatinxCenterOpening-JJ0152 1.jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/20221110-LatinxCenterOpening-JJ0152 1.jpg"
+     ],
+     "size": 29206997
+    },
+    "21991770": {
+     "name": "LO-RES-ZOOM-20190429_WelcomeCenter_JoeJ0013-1.jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/LO-RES-ZOOM-20190429_WelcomeCenter_JoeJ0013-1.jpg"
+     ],
+     "size": 810682
+    },
+    "21991779": {
+     "name": "20230324-CPLandscape-DH0022.jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/20230324-CPLandscape-DH0022.jpg"
+     ],
+     "size": 13238469
+    },
+    "21991782": {
+     "name": "Advising Corner Welcome.png",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Advising Corner Welcome.png"
+     ],
+     "size": 478879
+    },
+    "21991789": {
+     "name": "reporting cheating and plagarism (1).png",
+     "placements": [
+      "EXT/Graduate_Student_Materials/reporting cheating and plagarism (1).png"
+     ],
+     "size": 229569
+    },
+    "21991794": {
+     "name": "Aligning Expectations Slides.pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Aligning Expectations Slides.pdf"
+     ],
+     "size": 1942549
+    },
+    "21991795": {
+     "name": "KYR.pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/KYR.pdf"
+     ],
+     "size": 151202
+    },
+    "21991799": {
+     "name": "KYR - POC.pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/KYR - POC.pdf"
+     ],
+     "size": 226499
+    },
+    "21991801": {
+     "name": "Screen Shot 2019-11-05 at 3.38.36 PM (1)-1.png",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Screen Shot 2019-11-05 at 3.38.36 PM (1)-1.png"
+     ],
+     "size": 144138
+    },
+    "21991882": {
+     "name": "Etiquette for Requesting Letters of Recommendation (2).pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Etiquette for Requesting Letters of Recommendation (2).pdf"
+     ],
+     "size": 106622
+    },
+    "22459760": {
+     "name": "Graduate Student 2026 Orientation.pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Graduate Student 2026 Orientation.pdf"
+     ],
+     "size": 4223523
+    },
+    "22593682": {
+     "name": "NSF-GRFP Flyer (1).png",
+     "placements": [
+      "EXT/Graduate_Student_Materials/NSF-GRFP Flyer (1).png"
+     ],
+     "size": 1671535
+    },
+    "22697888": {
+     "name": "2026_Grad School Month Flyer.pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/2026_Grad School Month Flyer.pdf"
+     ],
+     "size": 1328059
+    },
+    "22697916": {
+     "name": "2026_Grad School Month Flyer_page-0001(1).jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/2026_Grad School Month Flyer_page-0001(1).jpg"
+     ],
+     "size": 844132
+    },
+    "22990257": {
+     "name": "AEF9D1A2-A19F-42CD-BE3C-F961912EC06F (1).jpeg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/AEF9D1A2-A19F-42CD-BE3C-F961912EC06F (1).jpeg"
+     ],
+     "size": 138964
+    },
+    "23064183": {
+     "name": "original-222FE165-3567-426F-ABED-21254300EF6B.jpeg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/original-222FE165-3567-426F-ABED-21254300EF6B.jpeg"
+     ],
+     "size": 333419
+    },
+    "23086188": {
+     "name": "NIFS-2(1).png",
+     "placements": [
+      "EXT/Graduate_Student_Materials/NIFS-2(1).png"
+     ],
+     "size": 2061782
+    },
+    "23162092": {
+     "name": "Networking, linkedin, and headshots.png",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Networking, linkedin, and headshots.png"
+     ],
+     "size": 469401
+    },
+    "23162129": {
+     "name": "IMG_3553.jpeg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/IMG_3553.jpeg"
+     ],
+     "size": 175679
+    },
+    "23599422": {
+     "name": "Interpersonal Violence Survey flyer QR.jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/Interpersonal Violence Survey flyer QR.jpg"
+     ],
+     "size": 757386
+    },
+    "23758529": {
+     "name": "IMG_4543.jpeg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/IMG_4543.jpeg"
+     ],
+     "size": 269174
+    },
+    "23758560": {
+     "name": "AI Fellow Research Assistant_Creative Engagement, Writing, and Generative AI   Research Assistant Creative Engagem.pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/AI Fellow Research Assistant_Creative Engagement, Writing, and Generative AI   Research Assistant Creative Engagem.pdf"
+     ],
+     "size": 127883
+    },
+    "23828418": {
+     "name": "NVIDIA GTC DC Watch Party.jpg",
+     "placements": [
+      "EXT/Graduate_Student_Materials/NVIDIA GTC DC Watch Party.jpg"
+     ],
+     "size": 1013009
+    },
+    "23828443": {
+     "name": "AI Fellow Research Assistant_Creative Engagement, Writing, and Generative AI   Research Assistant Creative Engagem (1).pdf",
+     "placements": [
+      "EXT/Graduate_Student_Materials/AI Fellow Research Assistant_Creative Engagement, Writing, and Generative AI   Research Assistant Creative Engagem (1).pdf"
+     ],
+     "size": 127883
+    }
+   },
+   "folder": "EXT/Graduate_Student_Materials",
+   "seeded": true
+  }
+ },
+ "version": 1
+}
