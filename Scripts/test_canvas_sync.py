@@ -291,6 +291,48 @@ class CanvasSyncTests(unittest.TestCase):
             sync.run_sync(dry_run=True)
         self.assertIn("test_doc.pdf", output.getvalue())
 
+    def _plan_sir_model(self, seeded, placed=()):
+        folder = "SS1-ECON5040-DynamicStochasticModeling"
+        old = self.root / folder / "Final_Project" / "sir_model.ipynb"
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b"x" * 340910)
+        meta = {"id": 22191312, "display_name": "sir_model.ipynb", "size": 340910,
+                "url": "https://canvas.calpoly.edu/files/22191312/download"}
+        finfo = {"source": "module:Week 15: Review and Project Development", "title": "sir_model.ipynb", "meta": meta,
+                 "refs": [{"source": "module:Week 15: Review and Project Development", "title": "sir_model.ipynb"}]}
+        mcourse = {"seeded": seeded, "files": {}}
+        if placed:
+            mcourse["files"]["22191312"] = {"name": "sir_model.ipynb", "size": 340910, "placements": list(placed)}
+        local = [{"filename": "sir_model.ipynb", "full_path": str(old), "size": 340910, "rel_path": "x"}]
+        return sync.plan_file("22191312", finfo, folder, mcourse, seeded, sync.build_legacy_index(local), set(), set())
+
+    def test_identical_copy_elsewhere_does_not_hide_a_file_posted_in_a_new_week(self):
+        actions = self._plan_sir_model(seeded=True)
+        self.assertEqual([a["kind"] for a in actions], ["new"])
+        self.assertTrue(actions[0]["dest"].endswith("In_Class_Notebooks/Week15/sir_model.ipynb"))
+
+    def test_already_delivered_placement_is_not_downloaded_again(self):
+        placed = ["SS1-ECON5040-DynamicStochasticModeling/In_Class_Notebooks/Week15/sir_model.ipynb"]
+        self.assertEqual(self._plan_sir_model(seeded=True, placed=placed), [])
+
+    def test_first_scan_of_a_course_keeps_old_name_matching_to_seed_history(self):
+        self.assertEqual([a["kind"] for a in self._plan_sir_model(seeded=False)], ["adopt"])
+
+    def test_week_folder_reuses_existing_titled_week_directory(self):
+        folder = "SS1-ECON5040-DynamicStochasticModeling"
+        (self.root / folder / "In_Class_Notebooks" / "Week14_Aiyagari_Model").mkdir(parents=True)
+        self.assertTrue(sync.week_dir(folder, "In_Class_Notebooks", 14).endswith("Week14_Aiyagari_Model"))
+        self.assertTrue(sync.week_dir(folder, "In_Class_Notebooks", 15).endswith("Week15"))
+        self.assertIn("/In_Class_Notebooks/Week15/", sync.target_dest_for_file(folder, "sir_model.ipynb", "module:Week 15: Review and Project Development"))
+
+    def test_ps_is_matched_as_a_token_not_inside_words(self):
+        self.assertTrue(sync.is_ps("ps4_sol.pdf"))
+        self.assertFalse(sync.is_ps("module:week 15: topics and steps"))
+
+    def test_commit_message_names_courses_and_files(self):
+        message = sync.commit_message(["SS1-ECON5040-DynamicStochasticModeling/a.pdf", "SS1-ECON5021-AdvEconometrics1/b.pdf"])
+        self.assertTrue(message.startswith("Canvas sync: add 2 files for ECON 5040, ECON 5021"))
+
 
 if __name__ == "__main__":
     unittest.main()
