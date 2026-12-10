@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,array}
+\usepackage{tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE Problem Set 4\par}
+  \medskip
+  {\large Learning Guide\par}
+  \smallskip
+  ECON 5030
+\end{center}
+
+\section*{2\quad Incentives and Collusion}
+
+\subsection*{1.a\quad Duopoly}
+
+With $P(Q)=20-Q$ and marginal cost $2$, a firm that sells $q_i$ when
+its rivals sell $Q_{-i}$ earns $(18-Q_{-i}-q_i)q_i$. The collusion
+calculation compares three \emph{per-firm, one-period} profits.
+
+\textbf{Cooperate.} The cartel acts like a monopolist. It maximizes
+$(18-Q)Q$, so $18-2Q=0$ gives $Q^M=9$ and $P^M=11$. Split the
+quantity equally. With two firms, each sells $9/2$ and earns
+$\pi_C=(11-2)(9/2)=81/2$.
+
+\textbf{Deviate.} The other firm still produces its cartel quota $9/2$
+in the deviation period. Maximizing $(18-9/2-q_i)q_i$ gives
+$q_D=27/4$. The first-order condition makes the deviator's per-unit
+margin equal to $q_D$, so $\pi_D=q_D^2=729/16$.
+
+\textbf{Punish.} In the one-shot Cournot equilibrium both firms best
+respond. The best response solves $18-q_j-2q_i=0$. Setting $q_i=q_j$
+gives $q_N=6$ and $\pi_N=6^2=36$. Playing this Nash outcome every period
+makes the punishment credible.
+
+\textbf{Compare the paths.} Cooperation pays $\pi_C$ every period.
+Deviation pays $\pi_D$ now and $\pi_N$ every period starting next period.
+\[
+\frac{\pi_C}{1-\beta}\ge \pi_D+\frac{\beta\pi_N}{1-\beta}
+\quad\Longleftrightarrow\quad
+\beta\ge \frac{\pi_D-\pi_C}{\pi_D-\pi_N}=\boxed{\frac{9}{17}}.
+\]
+Equivalently, the immediate gain $\pi_D-\pi_C$ must be no larger than
+the discounted loss $\beta(\pi_C-\pi_N)/(1-\beta)$. More patient firms
+put more weight on that loss. Equality makes a firm indifferent.
+
+\subsection*{1.b\quad $n$ firms}
+
+The monopoly output is still $9$. At an equal split, $q_C=9/n$ and
+$\pi_C=81/n$. For a deviator, use rivals' combined quota $9(n-1)/n$
+in $q_D=(18-Q_{-i})/2$. In the punishment, set $Q_{-i}=(n-1)q_N$
+in the same best response and solve for $q_N$. Thus
+\[
+q_D=\frac{9(n+1)}{2n},\quad \pi_D=\frac{81(n+1)^2}{4n^2},
+\qquad q_N=\frac{18}{n+1},\quad \pi_N=\frac{324}{(n+1)^2}.
+\]
+Substitute the three profits into the threshold from 1.a.
+\[
+\beta^*(n)=\frac{\pi_D-\pi_C}{\pi_D-\pi_N}
+=\frac{[(n+1)^2-4n](n+1)^2}{(n+1)^4-16n^2}
+=\boxed{\frac{(n+1)^2}{n^2+6n+1}}.
+\]
+The denominator is a difference of squares, so the factor
+$(n+1)^2-4n=(n-1)^2$ cancels for $n\ge2$. Collusion is sustainable for
+$\beta\ge\beta^*(n)$. The threshold rises toward $1$ as $n$ grows.
+
+\newpage
+\section*{3\quad Price Discrimination}
+
+Write a contract as $(A,p,\bar q)$, with an entry fee, a unit price and
+a quantity cap. Let $x$ be the amount actually purchased. For types
+$L$ and $H$, inverse demands are $a_i-x$ with $(a_L,a_H)=(10,14)$.
+Integrating inverse demand gives willingness to pay
+$V_i(x)=a_ix-x^2/2$. Choosing $x$ to maximize $V_i(x)-px$ gives
+\[
+x_i=\min\{\bar q,(a_i-p)_+\},\qquad
+U_i=V_i(x_i)-px_i-A,\qquad
+W_i(x)=V_i(x)-4x.
+\]
+Here $(z)_+=\max\{z,0\}$. A consumer can decline any contract for utility
+zero. Since the firm earns $A+(p-4)x_i=W_i(x_i)-U_i$, lost surplus and
+utility left to the buyer both reduce profit. Use weak participation and
+incentive constraints, with ties resolved in favor of the intended choices.
+
+\subsection*{1.a\quad First-degree discrimination}
+
+With observable types, maximize $W_i(x)$ by setting willingness to pay
+for the last unit equal to marginal cost. Set $p=4$ to implement that
+quantity and set $A=W_i(x_i)$ to extract the remaining surplus. The
+cap can be set at the efficient quantity. For $L$, $x_L=6$ and
+$W_L(6)=18$. For $H$, $x_H=10$ and $W_H(10)=50$.
+\[
+\boxed{(A_L,p_L,\bar q_L)=(18,4,6),\qquad
+(A_H,p_H,\bar q_H)=(50,4,10)},\qquad
+\Pi_{\mathrm{first}}=40(18)+20(50)=1720.
+\]
+
+\subsection*{1.b\quad Pooling}
+
+One tariff serves both types, so the lower willingness to pay sets the
+fee. The high type may buy more units. If both buy the same quantity
+$x$, profit is at most $60W_L(x)\le1080$. If $p<4$ and the high type
+buys more, those extra units lose money. Reducing the cap to $x_L$
+saves that loss and leaves the low type's utility unchanged. The high
+type still values that quantity at least as much as the low type.
+
+For $4\le p\le10$, when $H$ buys more, $L$ is already at its uncapped
+quantity. Raising the cap to cover $H$'s entire demand weakly raises
+profit, since extra units have a nonnegative margin. Set $x=10-p$, so
+$x_L=x$, $x_H=x+4$, and the binding low-type participation condition
+gives $A=x^2/2$. Thus
+\[
+\Pi(x)=60\frac{x^2}{2}+(6-x)\big[40x+20(x+4)\big]
+      =480+280x-30x^2,\qquad 0\le x\le6.
+\]
+The quadratic peaks at $x=14/3$. If only the high type buys, or the low
+type buys zero, profit is at most $20W_H(10)=1000$. A positive sale to
+$L$ alone is infeasible because $H$ values the same units more.
+The interior solution beats both bounds.
+\[
+\boxed{(A,p,\bar q)=\left(\frac{98}{9},\frac{16}{3},\frac{26}{3}\right)},
+\qquad \boxed{\Pi_{\mathrm{pool}}=\frac{3400}{3}}.
+\]
+Any cap at or above $26/3$ implements the same outcome. The markup
+allows the seller to earn more from $H$'s additional units.
+
+\newpage
+\subsection*{1.c\quad Second-degree discrimination}
+
+When the seller cannot observe type, it offers a menu and lets buyers
+choose. To find the best menu, first reason in terms of the quantities
+$x_L,x_H$ purchased and the net utilities $U_L,U_H$. Then translate
+those choices back into two-part tariffs.
+
+\textbf{Find the necessary information rent.} Type $H$ can take $L$'s
+contract and buy the same $x_L$ units. Those units are worth
+$V_H(x_L)-V_L(x_L)=4x_L$ more to $H$, so incentive compatibility
+requires $U_H\ge U_L+4x_L$. The low type's participation requires
+$U_L\ge0$. Hence the seller can collect at most
+\[
+\Pi\le40W_L(x_L)+20W_H(x_H)-80x_L
+    =40\left(4x_L-\frac{x_L^2}{2}\right)
+     +20\left(10x_H-\frac{x_H^2}{2}\right).
+\]
+Treat an excluded buyer as choosing the outside option with zero quantity
+and utility. The same bound then covers exclusion.
+
+\textbf{Choose quantities.} Maximize the bound with respect to each
+quantity. The low-type term peaks at $x_L=4$ and the high-type term
+peaks at $x_H=10$. The seller reduces $L$'s quantity below its efficient
+level of $6$ because each extra unit for $L$ would raise the utility owed
+to every $H$ by $4$. The high type still receives its efficient quantity.
+At the bound, $U_L=0$ and $U_H=4(4)=16$.
+
+\textbf{Implement and check the menu.} Set $p=4$ on both plans and cap
+them at $4$ and $10$. Then $A_L=W_L(4)=16$ and
+$A_H=W_H(10)-16=34$.
+\[
+\boxed{(A_L,p_L,\bar q_L)=(16,4,4),\qquad
+(A_H,p_H,\bar q_H)=(34,4,10)}.
+\]
+Check each type's best quantity under \emph{each} plan. In particular,
+$L$ buys only $6$ units if it takes the high plan. The net utilities are
+\[
+\begin{array}{c|rrr}
+ & L\text{ plan} & H\text{ plan} & \text{Decline} \\ \hline
+ L & W_L(4)-16=0 & W_L(6)-34=-16 & 0 \\
+ H & W_H(4)-16=16 & W_H(10)-34=16 & 0
+\end{array}
+\]
+Under the tie convention, each type takes its intended plan. This menu
+achieves the upper bound, so it maximizes profit over feasible menus.
+With each unit sold at cost, all profit comes from the entry fees.
+\[
+\boxed{\Pi_{\mathrm{second}}=40(16)+20(34)=1320}.
+\]
+
+\subsection*{1.d\quad Value of observing type}
+
+Without information, the optimal menu earns $1320$. Observing type
+lets the seller use the first-degree tariffs and earn $1720$ before
+paying for the information. Compare $1720-f$ with $1320$.
+\[
+\boxed{f^*=1720-1320=400}.
+\]
+Buy at $f<400$, decline at $f>400$, and be indifferent at $f=400$.
+
+\newpage
+\section*{4\quad Incomplete Information}
+
+\subsection*{2.11\quad Bayesian game and equilibrium}
+
+A finite Bayesian game specifies players $N$, action sets $(A_i)$,
+type sets $(\Theta_i)$, a common prior $\rho$ on
+$\Theta=\prod_i\Theta_i$, and payoffs
+$u_i:\bigl(\prod_j A_j\bigr)\times\Theta\to\mathbb R$. Nature draws
+$\theta$ from $\rho$. Each player observes their own type and chooses
+an action simultaneously. A pure strategy $s_i:\Theta_i\to A_i$
+specifies what player $i$ does for every possible own type.
+
+In a Bayesian Nash equilibrium, every positive-probability type plays
+a best response to the other players' strategies given its conditional
+belief $\rho(\theta_{-i}\mid\theta_i)$. In a pure equilibrium, for all
+$i$ and all such $\theta_i$,
+\[
+s_i^*(\theta_i)\in\arg\max_{a_i\in A_i}
+  \sum_{\theta_{-i}}\rho(\theta_{-i}\mid\theta_i)
+  u_i\bigl(a_i,s^*_{-i}(\theta_{-i});\theta\bigr).
+\]
+A type that mixes uses only maximizing actions, with the payoff above
+also averaged over any mixing by opponents.
+
+\subsection*{2.12\quad Game tree}
+
+Nature picks Player 2's type. Player 1 cannot see the draw, so their
+nodes form one information set. Player 2 sees their type and cannot
+see Player 1's action, so their nodes form one information set per type.
+Dashed lines join nodes within each information set.
+\begin{center}
+\begin{tikzpicture}[font=\small,level/.style={circle,fill,inner sep=1.5pt},
+                     action/.style={fill=white,inner sep=1pt}]
+  \node[level,label=above:Nature] (N) at (7,0) {};
+  \node[level,label=above:{$1$}] (L) at (3.3,-1.25) {};
+  \node[level,label=above:{$1$}] (R) at (10.7,-1.25) {};
+  \draw (N) -- node[action,above left] {$\theta_2=1\ (\mu)$} (L);
+  \draw (N) -- node[action,above right] {$\theta_2=2\ (1-\mu)$} (R);
+  \draw[dashed] (L) -- (R);
+  \foreach \parent/\child/\x/\move/\payH/\payT in {
+    L/LH/1.65/h/{(4,0)}/{(1,2)},
+    L/LT/4.95/t/{(1,2)}/{(4,0)},
+    R/RH/9.05/h/{(4,2)}/{(1,0)},
+    R/RT/12.35/t/{(1,0)}/{(4,2)}} {
+    \node[level,label=above:{$2$}] (\child) at (\x,-2.60) {};
+    \draw (\parent) -- node[action,midway] {${\move}_1$} (\child);
+    \node (\child-H) at ({\x-0.75},-3.95) {$\payH$};
+    \node (\child-T) at ({\x+0.75},-3.95) {$\payT$};
+    \draw (\child) -- node[action,left] {$h_2$} (\child-H);
+    \draw (\child) -- node[action,right] {$t_2$} (\child-T);
+  }
+  \draw[dashed] (LH) -- (LT) (RH) -- (RT);
+\end{tikzpicture}
+\end{center}
+\subsection*{2.13\quad Strategies and ex ante normal form}
+
+$S_1=\{h_1,t_1\}$ and $S_2=\{HH,HT,TH,TT\}$, where each letter
+means $h_2$ or $t_2$ and the letters specify the actions for types 1 and
+2, in that order. For example, against $HT$, $h_1$ produces $(4,0)$
+with type 1 and $(1,0)$ with type 2. Weight these by $\mu$ and $1-\mu$
+to fill that cell with $(1+3\mu,0)$. Apply the same calculation to each
+cell, before either player knows which type Nature will draw.
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|cccc}
+ & HH & HT & TH & TT \\ \hline
+ h_1 & (4,2(1-\mu)) & (1+3\mu,0) & (4-3\mu,2) & (1,2\mu) \\
+ t_1 & (1,2\mu) & (4-3\mu,2) & (1+3\mu,0) & (4,2(1-\mu))
+\end{array}
+\]
+
+\newpage
+\subsection*{2.14\quad All Nash equilibria of the normal form}
+
+\textbf{Start with the informed player.} Let $x=\Pr(h_1)$, and let
+$y=\Pr(h_2\mid\theta_2=1)$ and $z=\Pr(h_2\mid\theta_2=2)$ denote
+Player 2's probabilities in the two type contingencies. For type 1 of
+Player 2, choosing $h_2$ pays $2(1-x)$ and choosing $t_2$ pays $2x$.
+Type 2 earns these payoffs in the reverse order. For $0<\mu<1$,
+\[
+(y,z)=\begin{cases}
+(1,0), & x<1/2,\\
+\text{any pair in }[0,1]^2, & x=1/2,\\
+(0,1), & x>1/2.
+\end{cases}
+\]
+Type 1 wants to mismatch Player 1 and type 2 wants to match. This is
+why their best responses point in opposite directions.
+
+\textbf{Check Player 1's response.} What matters to Player 1 is the
+unconditional probability $r=\mu y+(1-\mu)z$ of facing $h_2$.
+Choosing $h_1$ pays $1+3r$, while $t_1$ pays $4-3r$. Thus $x=0$ is
+optimal if $r<1/2$, $x=1$ if $r>1/2$, and any $x$ if $r=1/2$.
+
+\textbf{Put the responses together.} When $x<1/2$, Player 2's plan is
+$HT$, which gives $r=\mu$. If $\mu<1/2$, this forces $x=0$. At
+$\mu=1/2$, every $x<1/2$ works, and at $\mu>1/2$ no $x<1/2$ works.
+When $x>1/2$, the plan is $TH$ and $r=1-\mu$. This forces $x=1$ for
+$\mu<1/2$, allows any $x>1/2$ at $\mu=1/2$, and rules out $x>1/2$
+for $\mu>1/2$. If $x=1/2$, both types are indifferent, but Player 1
+must also be indifferent, which requires $r=1/2$.
+
+\medskip
+\begin{tabular}{@{}p{0.18\linewidth}p{0.76\linewidth}@{}}
+\textbf{Prior} & \textbf{Equilibria} \\ \hline
+$\mu=0$ & $(x,z)=(0,0),(1,1),(1/2,1/2)$, with $y$ arbitrary. \\[4pt]
+$0<\mu<1/2$ & $(t_1,HT)$ and $(h_1,TH)$, plus $x=1/2$ with $r=1/2$. \\[4pt]
+$\mu=1/2$ & $HT$ for $x<1/2$, $TH$ for $x>1/2$, and $y+z=1$ for $x=1/2$. \\[4pt]
+$1/2<\mu<1$ & $x=1/2$ with $r=1/2$. \\[4pt]
+$\mu=1$ & $(x,y)=(1/2,1/2)$, with $z$ arbitrary.
+\end{tabular}
+\medskip
+
+At $\mu=0$ or $\mu=1$, the absent type can be assigned any action or
+mixture because its action never affects ex ante payoffs. For $x=1/2$,
+any mix over the four contingent plans with the stated marginals is
+valid. For example, mixing equally between $HH$ and $TT$ gives
+$y=z=1/2$ and works at any prior.
+\end{document}

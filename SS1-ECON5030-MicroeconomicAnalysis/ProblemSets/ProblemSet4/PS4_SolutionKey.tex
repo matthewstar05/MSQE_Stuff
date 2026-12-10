@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,array}
+\usepackage{tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\itemtitle}[1]{\par\smallskip\textbf{#1}\enspace}
+
+\begin{document}
+\begin{center}
+  {\LARGE Problem Set 4\par}
+  \smallskip
+  {\large Concise Solution Key}\quad ECON 5030
+\end{center}
+
+\section*{2\quad Incentives and Collusion}
+
+\itemtitle{1.a}
+Maximize $(18-Q)Q$ to get $Q^M=9$ and $P^M=11$. Split equally.
+A firm's best response is $(18-Q_{-i})/2$ at the relevant outputs.
+For $n=2$, this gives $q_D=27/4$, $q_N=6$, and
+$(\pi_C,\pi_D,\pi_N)=(81/2,729/16,36)$.
+\[
+\frac{\pi_C}{1-\beta}\ge\pi_D+\frac{\beta\pi_N}{1-\beta}
+\iff \beta\ge\frac{\pi_D-\pi_C}{\pi_D-\pi_N}=\boxed{\frac{9}{17}}.
+\]
+Cournot Nash play makes the punishment credible.
+
+\itemtitle{1.b}
+With $n\ge2$, $q_C=9/n$, $q_D=[18-9(n-1)/n]/2$, and
+$q_N=[18-(n-1)q_N]/2$. Therefore
+\[
+\pi_C=\frac{81}{n},\qquad \pi_D=\frac{81(n+1)^2}{4n^2},\qquad
+\pi_N=\frac{324}{(n+1)^2},\qquad
+\boxed{\beta\ge\beta^*=\frac{(n+1)^2}{n^2+6n+1}}.
+\]
+
+\section*{3\quad Price Discrimination}
+
+Tariffs are $(A,p,\bar q)$. Total surplus from $x$ units for type $i$ is $W_i(x)=(a_i-4)x-x^2/2$ with
+$(a_L,a_H)=(10,14)$. Use weak participation and incentive constraints.
+
+\itemtitle{1.a}
+Set $p=4$, $\bar q=a_i-4$, and $A=W_i(\bar q)$.
+\[
+\boxed{(18,4,6),\quad (50,4,10)},\qquad \Pi_{\rm first}=1720.
+\]
+
+\itemtitle{1.b}
+Common purchases yield at most $60W_L(6)=1080$. At $p<4$,
+cap both at the low type's quantity to avoid losing money on extra units.
+Serving just $H$ (or selling zero units to $L$) yields at most $1000$.
+Otherwise $4\le p\le10$, and a cap covering both demands is optimal.
+With $x=10-p$, quantities are $x,x+4$ and the fee is $A=x^2/2$.
+\[
+\Pi(x)=30x^2+(6-x)(60x+80)=480+280x-30x^2.
+\]
+$\Pi'(x)=280-60x=0$ gives $x=14/3$,
+$\boxed{(98/9,\,16/3,\,26/3)}$, and $\Pi_{\rm pool}=3400/3$.
+
+\itemtitle{1.c}
+Low-type participation and high-type self-selection give
+$U_L\ge0$ and $U_H\ge U_L+4x_L$. Thus
+\[
+\Pi\le40W_L(x_L)+20W_H(x_H)-80x_L,
+\qquad 40(4-x_L)=20(10-x_H)=0\implies (x_L,x_H)=(4,10).
+\]
+At $p=4$, set fees to leave $(U_L,U_H)=(0,16)$.
+$L$ gets $-16$ on the high plan and $H$ gets $16$ on either plan.
+With ties favoring the intended choices,
+$\boxed{(16,4,4),\ (34,4,10)}$ and $\Pi_{\rm second}=1320$.
+
+\itemtitle{1.d}
+$1720-f\ge1320$ iff $f\le\boxed{400}$, with indifference at equality.
+
+\newpage
+\section*{4\quad Incomplete Information}
+
+\itemtitle{2.11}
+A Bayesian game specifies players $N$, actions $(A_i)$, privately
+observed types $(\Theta_i)$, common prior $\rho$ on $\prod_i\Theta_i$,
+and payoffs $u_i(a;\theta)$. A pure strategy is $s_i:\Theta_i\to A_i$.
+A Bayesian Nash equilibrium assigns each positive-probability type only
+actions maximizing $\mathbb E[u_i(a_i,s_{-i}(\theta_{-i});\theta)\mid\theta_i]$
+against the other strategies, averaging over any opponent mixing.
+
+\itemtitle{2.12}
+Dashed lines mark information sets. Payoffs are ordered $(u_1,u_2)$.
+\begin{center}
+\begin{tikzpicture}[font=\small,level/.style={circle,fill,inner sep=1.5pt},
+                     action/.style={fill=white,inner sep=1pt}]
+  \node[level,label=above:Nature] (N) at (7,0) {};
+  \node[level,label=above:{$1$}] (L) at (3.3,-1.25) {};
+  \node[level,label=above:{$1$}] (R) at (10.7,-1.25) {};
+  \draw (N) -- node[action,above left] {$\theta_2=1\ (\mu)$} (L);
+  \draw (N) -- node[action,above right] {$\theta_2=2\ (1-\mu)$} (R);
+  \draw[dashed] (L) -- (R);
+  \foreach \parent/\child/\x/\move/\payH/\payT in {
+    L/LH/1.65/h/{(4,0)}/{(1,2)},
+    L/LT/4.95/t/{(1,2)}/{(4,0)},
+    R/RH/9.05/h/{(4,2)}/{(1,0)},
+    R/RT/12.35/t/{(1,0)}/{(4,2)}} {
+    \node[level,label=above:{$2$}] (\child) at (\x,-2.60) {};
+    \draw (\parent) -- node[action,midway] {${\move}_1$} (\child);
+    \node (\child-H) at ({\x-0.75},-3.95) {$\payH$};
+    \node (\child-T) at ({\x+0.75},-3.95) {$\payT$};
+    \draw (\child) -- node[action,left] {$h_2$} (\child-H);
+    \draw (\child) -- node[action,right] {$t_2$} (\child-T);
+  }
+  \draw[dashed] (LH) -- (LT) (RH) -- (RT);
+\end{tikzpicture}
+\end{center}
+
+\itemtitle{2.13}
+$S_1=\{h_1,t_1\}$, $S_2=\{HH,HT,TH,TT\}$, with letters giving
+Player 2's actions for types 1 and 2. Payoffs are prior-weighted.
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|cccc}
+ & HH & HT & TH & TT \\ \hline
+ h_1 & (4,2(1-\mu)) & (1+3\mu,0) & (4-3\mu,2) & (1,2\mu) \\
+ t_1 & (1,2\mu) & (4-3\mu,2) & (1+3\mu,0) & (4,2(1-\mu))
+\end{array}
+\]
+
+\itemtitle{2.14}
+Let $x=\Pr(h_1)$ and let $y,z$ be Player 2's $h_2$ probabilities
+for types 1 and 2. With $r=\mu y+(1-\mu)z$,
+$u_1(h_1)-u_1(t_1)=3(2r-1)$. Player 2's $h_2$-minus-$t_2$
+payoff differences are $2(1-2x)$ for type 1 and $2(2x-1)$ for type 2.
+Hence for $0<\mu<1$, Player 2 best responds with $HT$ below $x=1/2$,
+$TH$ above, and any mix at equality.
+
+\smallskip
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{Prior} & \textbf{All equilibria} \\ \hline
+$\mu=0$ & $(x,z)=(0,0),(1,1),(1/2,1/2)$, with $y$ arbitrary. \\
+$0<\mu<1/2$ & $(t_1,HT)$, $(h_1,TH)$, and $x=1/2$ with $r=1/2$. \\
+$\mu=1/2$ & $HT$ if $x<1/2$, $TH$ if $x>1/2$, $y+z=1$ if $x=1/2$. \\
+$1/2<\mu<1$ & $x=1/2$ with $r=1/2$. \\
+$\mu=1$ & $(x,y)=(1/2,1/2)$, with $z$ arbitrary.
+\end{tabular}
+
+When $x=1/2$, any mixture over plans with the given marginals works.
+\end{document}
