@@ -31,8 +31,8 @@ These are your own notes, not an official topic list.
 | Path | Contents |
 | --- | --- |
 | [README.md](README.md) | This file |
-| [Study_Guide.md](Study_Guide.md) | Topic-by-topic guide with worked PS and midterm problems |
-| [Study_Guide.pdf](Study_Guide.pdf) | PDF version of the study guide |
+| [Study_Guide.md](Study_Guide.md) | Editable guide with step-by-step solutions, notation, and practice checks |
+| [Study_Guide.pdf](Study_Guide.pdf) | Printable guide with linked chapter navigation |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems in PS and midterm style |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made practice |
 | [Announcements/announcements.md](Announcements/announcements.md) | Sources checked for final exam details |
@@ -42,4 +42,14 @@ These are your own notes, not an official topic list.
 | `Midterm/` | Links to the 2026 midterm, answer keys, midterm study guide, topic notes, and sample midterms |
 
 The subfolders contain relative symbolic links, so the files are not duplicated.
+
+To rebuild the PDF, run this from the Final_Prep folder with Pandoc and Tectonic installed.
+
+```sh
+pandoc Study_Guide.md -f markdown+gfm_auto_identifiers-smart \
+  --shift-heading-level-by=-1 -H Study_Guide_Layout.tex \
+  -V fontsize=11pt -V geometry='letterpaper,margin=0.85in' \
+  -M colorlinks=true -V linkcolor=teal -V urlcolor=teal \
+  --pdf-engine=tectonic -o Study_Guide.pdf
+```
 

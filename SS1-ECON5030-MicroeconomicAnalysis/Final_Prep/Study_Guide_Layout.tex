@@ -1,0 +1,86 @@
+% Pass this preamble to Pandoc with -H Study_Guide_Layout.tex.
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{framed}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{float}
+\floatplacement{figure}{H}
+
+\definecolor{ink}{HTML}{182532}
+\definecolor{teal}{HTML}{146459}
+\definecolor{slate}{HTML}{4D6172}
+\definecolor{rulecolor}{HTML}{CAD9DB}
+\definecolor{shadecolor}{HTML}{EDF5F4}
+
+\AtBeginDocument{%
+  \color{ink}%
+  \hypersetup{bookmarksdepth=2}%
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.10}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\LTpre}{7pt}
+\setlength{\LTpost}{8pt}
+\widowpenalty=7500
+\clubpenalty=7500
+\displaywidowpenalty=7500
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} ECON 5030}
+\fancyhead[R]{\small\sffamily\color{slate} Final study guide}
+\fancyfoot[L]{\small\sffamily\color{slate} Microeconomic Analysis}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{cover}{%
+  \fancyhead{}%
+}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{cover}%
+  \par\noindent{\sffamily\bfseries\small\color{teal} MICROECONOMIC ANALYSIS \hfill FALL 2026}\par
+  \vspace{11pt}
+  {\sffamily\bfseries\fontsize{31}{34}\selectfont \@title\par}%
+  \vspace{9pt}
+  {\color{rulecolor}\hrule height 1pt}%
+  \vspace{6pt}
+}
+\makeatother
+
+\newif\iffirststudysection
+\firststudysectiontrue
+\newcommand{\sectionbreak}{%
+  \iffirststudysection
+    \global\firststudysectionfalse
+    \clearpage
+  \else
+    \Needspace{0.33\textheight}%
+    \addvspace{17pt}%
+  \fi
+}
+\titleformat{\section}
+  {\normalfont\sffamily\bfseries\color{teal}\fontsize{23}{27}\selectfont}
+  {}{0pt}{}[\vspace{4pt}{\color{rulecolor}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\normalfont\sffamily\bfseries\fontsize{14.5}{17}\selectfont}
+  {}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\bfseries\color{teal}\fontsize{11}{14}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{13pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{9pt plus 2pt minus 1pt}{2pt}
+
+\renewenvironment{quote}{%
+  \def\FrameCommand{\colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}%
+  \setlength{\parskip}{4pt}%
+}{\endMakeFramed}
