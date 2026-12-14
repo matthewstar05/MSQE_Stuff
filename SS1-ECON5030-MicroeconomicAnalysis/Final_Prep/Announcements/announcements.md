@@ -1,15 +1,23 @@
 # ECON 5030: Final exam sources
 
-Compiled Dec 13, 2026.
+Updated Dec 13, 2026, after Canvas became reachable again.
 
-## Access note
+## What Canvas shows
 
-Canvas could not be read. When the sync ran, every Canvas tab in Arc had been redirected to the
-Cal Poly login page (the Canvas session had expired). Your Gmail has no Canvas announcement
-emails from ECON 5030, only weekly digest lines about Problem Set 4. So no ECON 5030
-announcement about the final could be found. The details below come from the syllabus, the
-Cal Poly registrar's public final exam schedule, and your handwritten notes from the Dec 10
-final review session.
+Canvas was read directly on Dec 13, 2026 through the Canvas API, using the signed-in session in Arc.
+
+- **Announcements:** none. Both announcement endpoints returned 0 announcements for course 193727.
+  There is no Canvas announcement about the final to quote.
+- **Syllabus page:** empty body. The syllabus is the PDF in the "Syllabus and course notes" module.
+- **Modules:** "Syllabus and course notes" (syllabus, IO notes Ch 5, Course Notes Chapters 1-8),
+  Problem sets 1-4 with answer keys, and "Midterm" (`Midterm 5030 2026.pdf`, `Answer_Key.pdf`).
+  There is no final exam, review, or practice-final module.
+- **Assignments:** Problem sets 1-4 only. **Pages:** only "Course Details". **Front page:** none (404).
+  **Quizzes:** none (404). **Files listing:** restricted (403).
+- **Calendar:** Problem set 4 (due Dec 9, 11:59 PM PT) is the only December item. No final exam event.
+- Every file linked from the 5030 modules is already in the repo.
+
+So the 5030 final date and room are still **not confirmed by the instructor on Canvas**.
 
 ## Syllabus (Course_Info/Syllabus Economics 511_26-1.pdf)
 
@@ -31,7 +39,7 @@ The syllabus gives no final exam date, format, or allowed materials.
 For a class that starts at 9:00am or 9:30am and meets TR, the final is on **Tuesday, December 15,
 2026, 10:00am-12:30pm**. The registrar also says: "Exams will be held in the regularly assigned
 classroom on the date and time indicated below." This is inferred from the schedule. It is not
-confirmed by the instructor, and a changed time would not show up here.
+confirmed by the instructor.
 
 ## Your handwritten notes: "econ5030 final review session", dated 12/10/2026
 

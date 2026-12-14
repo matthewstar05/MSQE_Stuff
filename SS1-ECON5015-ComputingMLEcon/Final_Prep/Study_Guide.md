@@ -5,8 +5,8 @@ Computing and Machine Learning for Economics, Fall 2026 (Aric Shafran).
 **Final:** Thursday, December 17, 1:00-3:30 PM (syllabus). The final is 35% of the grade.
 
 This guide is built from the course files in this repo: the 2024 practice final and its solutions,
-the lecture slides and notes, the homework prompts, and your homework scripts. Canvas
-announcements could not be checked because the Canvas session had expired (see
+the lecture slides and notes, the homework prompts, and your homework scripts. Canvas was checked directly on Dec 13: the course has no announcements, and no final exam
+details beyond the syllabus were posted (see
 [Announcements/announcements.md](Announcements/announcements.md)).
 
 ## What the final is likely to cover

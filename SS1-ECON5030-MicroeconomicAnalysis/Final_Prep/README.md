@@ -8,12 +8,12 @@ Prepared Dec 13, 2026 for Matthew Suban.
 | --- | --- | --- |
 | Weight | "40% Final Exam (Comprehensive)" | Syllabus, `Course_Info/Syllabus Economics 511_26-1.pdf` |
 | Class meeting | "Fall 9:10pm-10:20am Tuesday- Thursday", "Room: 03-207" (the "pm" is presumably a typo) | Syllabus |
-| Date and time | The registrar's Fall 2026 final exam schedule puts a TR class starting at 9:00 or 9:30 am on **Tuesday, December 15, 2026, 10:00 am-12:30 pm**. This is inferred from the schedule, not confirmed by the instructor. | registrar.calpoly.edu/fall-final-exam-schedule |
-| Location | The registrar says exams are held in the regularly assigned classroom, so probably 03-207. Not confirmed. | Registrar; syllabus |
-| Format, allowed materials, cheat sheet | Not stated in any source available here. No cheat sheet was drafted because none is known to be allowed. | none |
-| Announcements | No ECON 5030 announcement about the final could be found. Canvas could not be read (session expired), and Gmail has no Canvas announcement emails from ECON 5030. | See [Announcements/announcements.md](Announcements/announcements.md) |
+| Date and time | **Not confirmed on Canvas.** The registrar's Fall 2026 final exam schedule puts a TR class starting at 9:00 or 9:30 am on **Tuesday, December 15, 2026, 10:00 am-12:30 pm**. This is inferred from the schedule, not confirmed by the instructor. | registrar.calpoly.edu/fall-final-exam-schedule |
+| Location | Not stated on Canvas. The registrar says exams are held in the regularly assigned classroom, so probably 03-207. Not confirmed. | Registrar; syllabus |
+| Format, allowed materials, cheat sheet | Not stated in any source, including Canvas. No cheat sheet was drafted because none is known to be allowed. | none |
+| Announcements | Canvas was read directly on Dec 13: ECON 5030 has no announcements. The syllabus body on Canvas is empty, there is no review or final module, and the modules hold only the syllabus, notes, PS1-4 and the midterm. Nothing on Canvas gives the final date or room. | See [Announcements/announcements.md](Announcements/announcements.md) |
 
-**Check the date, time and room on Canvas or with the instructor before the exam.**
+**Canvas does not confirm the date, time or room. Check with the instructor before the exam.**
 
 ## What's covered
 

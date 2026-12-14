@@ -1,14 +1,21 @@
-# ECON 5015: Final exam sources and announcements
+# ECON 5015: Final exam sources
 
-Compiled Dec 13, 2026.
+Updated Dec 13, 2026, after Canvas became reachable again.
 
-## Access note
+## What Canvas shows
 
-Canvas could not be read for this prep. When the sync ran, every Canvas tab in Arc had been
-redirected to the Cal Poly login page (the Canvas session had expired), so the Canvas
-announcements API, modules, assignments and front page could not be checked. Your Gmail has no
-Canvas announcement emails from ECON 5015 (notifications for this course are apparently not
-emailed). The details below come from the syllabus in the repo and from a local notes file.
+Canvas was read directly on Dec 13, 2026 through the Canvas API, using the signed-in session in Arc.
+
+- **Announcements:** none. Both `/api/v1/announcements?context_codes[]=course_192233` and
+  `/api/v1/courses/192233/discussion_topics?only_announcements=true` returned 0 announcements, and the
+  course navigation has no Announcements tab. There is no Canvas announcement about the final to quote.
+- **Syllabus page:** links to `syllabus_2026.pdf` (in `Course_Info/`). Quoted below.
+- **Modules:** six modules. The last, "Machine Learning", ends with `practice_final_2024.docx` and
+  `practice_final_2024_solutions.docx`, which are already in `Resources/`.
+- **Assignments:** seven Canvas assignments, none with a December due date.
+- **Pages:** only "Course Details" (catalog description). **Front page:** none (404). **Files listing:** restricted (403), so files were checked through modules and links.
+- **Calendar events:** none in December.
+- Every file linked from the 5015 modules is already in the repo.
 
 ## Syllabus (Course_Info/syllabus_2026.pdf)
 
@@ -16,14 +23,13 @@ emailed). The details below come from the syllabus in the repo and from a local 
 
 > Final Exam Week: 12/17: Final Exam 1:00-3:30 PM
 
-> Important Dates: Quiz: TBD (Week 4 or Week 5); Midterm: Thursday October 15 (in class); Final: Thursday December 17 (1:00 - 3:30 PM)
-
 > Grading: 40% Weekly Assignments and other HW and in-class assignments; 5% Quiz; 20% Midterm; 35% Final
 
 > Prior to each exam, I will clearly define the material you will be responsible for.
 
-Class location on the syllabus: 03-207. The syllabus does not say where the final is held, what
-format it takes, or whether notes or a cheat sheet are allowed.
+Class time TR 12:00 PM-1:20 PM, location 03-207. The syllabus does not say where the final is held,
+what format it takes, or whether notes or a cheat sheet are allowed. No Canvas source found on Dec 13
+defines the final's material, despite the syllabus sentence above.
 
 Tentative outline, weeks 9-15 (the post-midterm material):
 
@@ -37,8 +43,7 @@ Tentative outline, weeks 9-15 (the post-midterm material):
 
 ## Local notes: Resources/finalinfo.md (untracked file in the repo, author and date not recorded)
 
-These are notes saved in the repo on Dec 10. They are not an official announcement, so confirm
-them against Canvas.
+These are notes saved in the repo on Dec 10. They are not an official announcement, so confirm them.
 
 > some question regarding json/beautifulsoup
 > no scikitlearn memorization, but 3/5 are aspects of model selection (which one would be best?)

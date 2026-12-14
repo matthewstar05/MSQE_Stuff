@@ -16,14 +16,15 @@ Prepared Dec 13, 2026 for Matthew Suban.
 | Format | "Part A: Computer based 15 multiple choice questions (similar to 1-12 on the practice) (30 minutes)"; "Part B: 2-3 Time-series short-answer (25 minutes)"; "Part C: Computer based 20-25 multiple choice maximum likelihood (75 minutes)". "Part A and B comprise the Unit #3 exam and Part C goes to Unit #4". | Announcement Dec 10 |
 | Coding | "You will have to code everything up from scratch during the exam, so please don't plan on preparing code." | Announcement Sep 17 |
 | Allowed materials | The syllabus exam policy: students may not "use outside resources, or use generative AI or code-generation tools." No announcement says a cheat sheet is allowed, so no cheat sheet was drafted. | Syllabus |
-| Practice material | The Dec 6 announcement planned to "distribute some practice material" at a Dec 8 meeting. The instructor also wrote "I'll have all of the short-answers that might show up in Part B by the end of today." Neither the practice nor the Part B short answers are in this repo, and they could not be downloaded because the Canvas session had expired. | Announcements Dec 6 and Dec 10 |
+| Practice material | "Unit 3 Data Analysis Sample v1.pdf" (15 computer-based MCQ; file updated Dec 13, 3:14 PM PT) is now in the Canvas Unit 3 module and saved as `Exercises/Unit 3 Data Analysis Sample v1.pdf`. No official key is posted. | Canvas Unit 3 module; announcement Dec 6 |
+| Part B short answers | The Dec 10 announcement promised all Part B short answers. Canvas now has short-answer pages with solutions for Lecture 14 (Time Series) and Lecture 15 (Persistence) in the Unit 3 module, saved in `Exercises/Short_Answers/`. Several posted solutions say only "See lecture notes." No Lecture 13, 16 or 17 pages and no Unit 4 practice are posted. | Canvas Unit 3 module; announcement Dec 10 |
 
 ## What's covered
 
 - **Unit 3 (Parts A and B): time series.** Lecture 13 extensions of the LRM (robust and clustered SE, fixed effects), 14 analysis of time series, 15 persistence (half-life, long-run mean, spurious regression), 16 inference and dynamic models (HAC, FDL), 17 VAR.
 - **Unit 4 (Part C): maximum likelihood.** Lecture 18 MLE, 19 numerical optimization and the Rasch model, 20 inference with MLE (LR test, AIC/BIC, normal mixtures including the three-component mixture for VT returns, LSAT).
 
-The instructor did not state lecture ranges for each unit. Lecture 13 is grouped with Unit 3 here by topic. See the [study guide](Study_Guide.md) for details.
+The instructor did not state lecture ranges for each unit. Lecture 13 is grouped with Unit 3 here by topic, and the Unit 3 Data Analysis Sample supports this: its first 7 questions are on heteroskedasticity, robust SE, fixed effects and clustered SE. See the [study guide](Study_Guide.md) for details.
 
 ## Folder index
 
@@ -34,10 +35,14 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | [Study_Guide.pdf](Study_Guide.pdf) | PDF version of the study guide |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice: computer-style MCQ, time-series short answer, MLE |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions, with numbers checked in R |
-| [Announcements/announcements.md](Announcements/announcements.md) | Final-related announcements with quotes and sources |
+| [Practice/Unit 3 Data Analysis Sample v1.pdf](Practice/Unit%203%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 3 data analysis sample (15 MCQ) |
+| [Practice/Unit3_Sample_Worked_Solutions.md](Practice/Unit3_Sample_Worked_Solutions.md) | My worked solutions to the sample (not official) |
+| [Practice/PartB_Short_Answers_Worked.md](Practice/PartB_Short_Answers_Worked.md) | My worked answers to the Lecture 14 and 15 short answers where the posted solution is blank |
+| [Announcements/announcements.md](Announcements/announcements.md) | All 16 Canvas announcements, oldest first, with a summary for the final |
 | `Lectures/lectureECON5021.pdf` | Link to the course lecture notes (all lectures) |
 | `Data/VT.rds`, `Data/LSAT.rds` | Links to the MLE applied-day data sets |
-| `Earlier_Unit_Prep/` | Links to Unit 1 and Unit 2 exam prep and the lecture short-answer sets, for exam-format reference |
+| `Earlier_Unit_Prep/` | Links to Unit 1 and Unit 2 exam prep and the lecture short-answer folder (now including the Lecture 14 and 15 pages), for exam-format reference |
+| `Practice/Lecture_14_*`, `Practice/Lecture_15_*` | Links to the Part B short-answer questions and posted solutions |
 
 The subfolders contain relative symbolic links, so the files are not duplicated. Earlier-unit
 material is included only because the Unit 1 and 2 exams show the computer MCQ and short-answer

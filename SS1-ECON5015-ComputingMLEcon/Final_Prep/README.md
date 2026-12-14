@@ -7,18 +7,20 @@ Computing and Machine Learning for Economics (Aric Shafran), Fall 2026. Built De
 | Item | What is known | Source |
 | --- | --- | --- |
 | Date and time | **Thursday, December 17, 2026, 1:00-3:30 PM** | Syllabus: "Final: Thursday December 17 (1:00 - 3:30 PM)". This matches the registrar's block for TR 12:00 classes. |
-| Location | Not stated for the final. The class meets in 03-207. | Syllabus |
+| Location | Not stated for the final on Canvas. The class meets in 03-207. | Syllabus |
 | Weight | 35% of the grade | Syllabus: "35% Final" |
-| Format | Not officially stated. The 2024 practice final has code-writing, code-tracing, conceptual ML questions and SQL queries. | Practice final |
+| Format | Not stated anywhere on Canvas (announcements, syllabus, modules, assignments) or in the syllabus. The 2024 practice final, the last item in the Canvas modules, has code-writing, code-tracing, conceptual ML questions and SQL queries. | Practice final |
 | SQL | Local notes: "writing SQL queries as part of the final (2 queries)"; "schema will be the same as on the practice exam" (Northwind) | `Resources/finalinfo.md` (unofficial) |
 | ML | Local notes: "no scikitlearn memorization, but 3/5 are aspects of model selection (which one would be best?)"; "slightly more ML than the previous classes" | `Resources/finalinfo.md` |
 | Ridge/lasso | Local notes: "no ridge/lasso", then "could have ridge/lasso (understand differences, and why use over linear regression?)" | `Resources/finalinfo.md` |
 | JSON | Local notes: "some question regarding json/beautifulsoup" | `Resources/finalinfo.md` |
-| Allowed materials / cheat sheet | **Unknown.** No source found says whether notes are allowed. | none |
+| Allowed materials / cheat sheet | **Unknown.** Nothing on Canvas says whether notes are allowed. | none |
 
-Canvas announcements could not be read: the Canvas session in Arc had expired and every Canvas
-tab was on the Cal Poly login page. No ECON 5015 announcement emails were found in Gmail. If
-Canvas has a final exam announcement, check it for location, allowed materials and topics. See
+Canvas was read directly on Dec 13. ECON 5015 has no announcements at all (the announcements
+list is empty and the course navigation has no Announcements tab), and its modules end with the
+2024 practice final. The syllabus says: "Prior to each exam, I will clearly define the material you
+will be responsible for." No Canvas page, module item or assignment found does that for the final,
+so the format, room and allowed materials remain unconfirmed. See
 [Announcements/announcements.md](Announcements/announcements.md).
 
 ## What's covered (signals)
@@ -34,7 +36,7 @@ Canvas has a final exam announcement, check it for location, allowed materials a
 | [Study_Guide.md](Study_Guide.md) / [Study_Guide.pdf](Study_Guide.pdf) | Topic-by-topic guide with formulas, worked patterns, pitfalls and review files |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems modeled on the practice final and homework |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made problems |
-| [Announcements/announcements.md](Announcements/announcements.md) | Syllabus quotes, local final notes, and what could not be accessed |
+| [Announcements/announcements.md](Announcements/announcements.md) | Canvas check (no announcements), syllabus quotes, local final notes, practice final outline |
 | [Practice_Exams/](Practice_Exams/) | 2024 practice final and solutions, 2025 midterm solutions, midterm practice, midterm cram guide |
 | [Lectures/](Lectures/) | ISL intro, model selection, penalized regression, classification trees, random forests, databases, data transformation |
 | [Notebooks_and_Scripts/](Notebooks_and_Scripts/) | Decision trees notebook, JSON/XML import, pandas, dictionaries, functions, mutability, ML scripts |

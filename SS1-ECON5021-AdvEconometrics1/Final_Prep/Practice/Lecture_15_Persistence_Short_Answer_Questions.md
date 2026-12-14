@@ -1,0 +1,1 @@
+../../Exercises/Short_Answers/Lecture_15_Persistence_Short_Answer_Questions.md

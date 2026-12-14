@@ -3,9 +3,9 @@
 Advanced Econometrics I, Fall 2026 (Jonathan James).
 
 This guide is built from the course lecture notes `Lecture_Notes/lectureECON5021.pdf` (Lectures
-13-20), the syllabus, and the instructor's final exam announcements, which were read from the
-Canvas notification emails in Gmail. Canvas itself could not be opened because the session had
-expired. See [Announcements/announcements.md](Announcements/announcements.md).
+13-20), the syllabus, the instructor's Canvas announcements (all 16, read directly from Canvas on
+Dec 13), the Unit 3 Data Analysis Sample, and the Lecture 14 and 15 short-answer pages.
+See [Announcements/announcements.md](Announcements/announcements.md).
 
 ## Exam structure (announcement "Final Exam / Course Grading", Dec 10)
 
@@ -18,9 +18,21 @@ expired. See [Announcements/announcements.md](Announcements/announcements.md).
 > Part C: Computer based 20-25 multiple choice maximum likelihood (75 minutes)
 
 The announcement also relabels the final "the Unit 3 and Unit 4 exam", worth 40%. The syllabus had
-called the final comprehensive. The "practice" referred to for Part A is not in the repo and could
-not be downloaded. The Part B short answers that the instructor said would be posted are also not
-in the repo.
+called the final comprehensive.
+
+**Practice (found on Canvas Dec 13):** "Unit 3 Data Analysis Sample v1.pdf" is in the Canvas Unit 3
+module (`Exercises/`, linked in `Final_Prep/Practice/`). It has 15 computer-based multiple choice
+questions: 1-4 heteroskedasticity (Breusch-Pagan, HC0 SE) on k401ksubs, 5-7 firm fixed effects with
+clustered SE on jtrain, 8-11 AR(1) estimation, half-life, a half-life hypothesis test and the
+long-run mean on FRED data, and 12-15 a time-series regression with conventional and HAC t-statistics
+and the residual ACF. My worked solutions are in
+[Practice/Unit3_Sample_Worked_Solutions.md](Practice/Unit3_Sample_Worked_Solutions.md); no official key was posted.
+
+**Part B short answers (found on Canvas Dec 13):** short-answer pages for Lecture 14 (Time Series)
+and Lecture 15 (Persistence), with solutions pages, are in the Unit 3 module and saved in
+`Exercises/Short_Answers/`. Several posted solutions say only "See lecture notes"; my worked
+answers for those are in [Practice/PartB_Short_Answers_Worked.md](Practice/PartB_Short_Answers_Worked.md).
+No short-answer pages for Lectures 13, 16 or 17 are posted.
 
 **Dates (announcement "Final Exam", Dec 6):** "The university scheduled final exam for ECON 5021 is
 Friday 12/18 at 7:00 AM." and "I am going to hold an alternative final exam time on Monday 12/14 at
@@ -37,7 +49,10 @@ answer, as in the Unit 1 and Unit 2 data analysis parts.
 | Unit 4: Maximum Likelihood | 18 Maximum Likelihood Estimation; 19 Numerical Optimization; 20 Inference with Maximum Likelihood |
 
 Lecture 13 is grouped with Unit 3 here because its robust, clustered and fixed-effects material
-leads into the time-series lectures. The instructor did not state the lecture ranges for each unit.
+leads into the time-series lectures. The Unit 3 Data Analysis Sample confirms this: its questions
+1-7 are on heteroskedasticity, robust SE, fixed effects and clustered SE. The syllabus lists
+Unit 3 as "Time Series Econometrics (5 lectures)" and Unit 4 as "Maximum Likelihood and
+Computational Estimation (5 lectures)", without lecture numbers.
 
 ---
 
@@ -277,5 +292,7 @@ Choose the model with the **lowest** value. The Nov 30 announcement asks whether
 - Lectures 13-20: `Final_Prep/Lectures/lectureECON5021.pdf`
 - Data: `Final_Prep/Data/VT.rds`, `Final_Prep/Data/LSAT.rds`
 - Format reference for computer MCQ and short answer: `Final_Prep/Earlier_Unit_Prep/Exam2_Unit2/` (Unit 2 practice exams and keys). These cover Unit 2 content, but they show the exam style.
+- Instructor's Unit 3 sample: `Final_Prep/Practice/Unit 3 Data Analysis Sample v1.pdf`, with my worked solutions `Practice/Unit3_Sample_Worked_Solutions.md`
+- Part B short answers: `Exercises/Short_Answers/Lecture_14_*` and `Lecture_15_*`, plus `Practice/PartB_Short_Answers_Worked.md`
 - Self-made practice: `Practice/`
 

@@ -5,8 +5,9 @@ Microeconomic Analysis, Fall 2026 (Prof. Jason Lepore).
 Sources: `Course_Info/Course_Notes_5030_Chapters_1-8.pdf` (chapters and sections cited as "Notes x.y"),
 Problem Sets 1-4 with their solution keys, the 2026 midterm and answer key, your midterm topics notes,
 your handwritten notes from the Dec 10 final review session (`Review_Session/`), and the syllabus.
-Canvas announcements could not be read (the Canvas session had expired). See
-[Announcements/announcements.md](Announcements/announcements.md).
+Canvas was checked directly on Dec 13: the course has no announcements and no final exam
+materials beyond the syllabus, problem sets and midterm (see
+[Announcements/announcements.md](Announcements/announcements.md)).
 
 ## What the sources say the final covers
 
