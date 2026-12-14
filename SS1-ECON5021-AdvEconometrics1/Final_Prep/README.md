@@ -43,6 +43,7 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | `Data/VT.rds`, `Data/LSAT.rds` | Links to the MLE applied-day data sets |
 | `Earlier_Unit_Prep/` | Links to Unit 1 and Unit 2 exam prep and the lecture short-answer folder (now including the Lecture 14 and 15 pages), for exam-format reference |
 | `Practice/Lecture_14_*`, `Practice/Lecture_15_*` | Links to the Part B short-answer questions and posted solutions |
+| [Exam3_Unit3/](Exam3_Unit3/) | Link to `Exam3/`: Part A data analysis as practice R files (original sample and self-made variants A-C, MCQ and free response), solution keys, and exam-style PDFs |
 
 The subfolders contain relative symbolic links, so the files are not duplicated. Earlier-unit
 material is included only because the Unit 1 and 2 exams show the computer MCQ and short-answer
