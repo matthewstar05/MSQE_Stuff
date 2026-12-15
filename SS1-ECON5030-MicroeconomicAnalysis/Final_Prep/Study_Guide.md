@@ -1,6 +1,6 @@
 # ECON 5030 Final Study Guide
 
-Read a problem from the setup through the final check. Then cover the solution and try to reproduce it. If a symbol slips your mind, the start of each chapter defines the notation in use. Each chapter contains full worked solutions for the **2026 Midterm** (with the official Answer Key) and **Problem Sets 1–4**, and ends with a short check you can try on your own.
+The **Original question** is transcribed from the 2026 midterm or Problem Sets 1–4, including the original numbering. Line breaks and typesetting are adapted for this guide. Read the **Walkthrough** to see the reasoning, then use **What to write** as the concise exam response. It keeps the necessary proof, calculations, and graph labels.
 
 ### Start here
 
@@ -19,9 +19,9 @@ The syllabus describes the final as **comprehensive** and worth **40%**. The pri
 | Explain truth telling, participation, or the revelation principle | [9. Mechanism design](#9-mechanism-design) |
 | Price a two-part tariff or screen customers | [10. Price discrimination](#10-price-discrimination-and-two-part-tariffs) |
 
-### Exact index: 2026 Midterm and Problem Sets 1–4
+### Find an original course question
 
-| Source problem | Topic | Worked solution in this guide |
+| Source problem | Topic | Prompt and answer |
 | --- | --- | --- |
 | Midterm Q1 (1.1–1.3) | Lexicographic completeness, transitivity, no utility | [Chapter 1: Midterm Q1](#worked-example-2026-midterm-question-1-lexicographic-preferences) |
 | Midterm Q2 (2.1–2.5) | Sequential ($2\times 4$, SPNE, Pareto) & simultaneous ($2\times 2$, mixed NE) | [Chapter 3: Midterm Q2](#worked-example-2026-midterm-question-2-sequential-and-simultaneous) |
@@ -71,6 +71,24 @@ Completeness and transitivity are enough to guarantee a nonempty choice set and 
 
 #### PS1 Q1: Properties of $\succ$ and $\sim$
 
+> **Original question**
+
+**1.** Assume that $\succeq$ is complete and transitive on $X$. Show the following properties must hold for $\sim$ and $\succ$.
+
+(a) $x\succ x$ never holds,
+
+(b) if $x\succ y$ and $y\succ z$, then $x\succ z$,
+
+(c) $x\sim x$ for all $x$,
+
+(d) if $x\sim y$ and $y\sim z$, then $x\sim z$,
+
+(e) if $x\sim y$, then $y\sim x$,
+
+(f) if $x\succ y$ and $y\succeq z$, then $x\succ z$.
+
+> **Walkthrough**
+
 Assume $\succeq$ is complete and transitive on $X$. Each property follows directly from the definitions of $x\succ y$ ($x\succeq y$ and not $y\succeq x$) and $x\sim y$ ($x\succeq y$ and $y\succeq x$).
 
 - **(a) $x\succ x$ never holds.** By definition, $x\succ x$ requires both $x\succeq x$ and not $x\succeq x$, a contradiction. (Completeness applied to $(x,x)$ gives $x\succeq x$, so the second condition always fails.)
@@ -80,7 +98,35 @@ Assume $\succeq$ is complete and transitive on $X$. Each property follows direct
 - **(e) If $x\sim y$, then $y\sim x$.** The statement $x\sim y$ means $x\succeq y$ and $y\succeq x$, which are the exact same two statements defining $y\sim x$ (symmetry).
 - **(f) If $x\succ y$ and $y\succeq z$, then $x\succ z$.** Since $x\succeq y$ and $y\succeq z$, transitivity gives $x\succeq z$. Suppose for contradiction that $z\succeq x$. Then $y\succeq z$ and $z\succeq x$ give $y\succeq x$ by transitivity, contradicting $x\succ y$. Thus not $z\succeq x$, so $x\succ z$.
 
+> **What to write**
+
+Throughout, $x\succ y$ means $x\succeq y$ and not $y\succeq x$. Indifference means $x\sim y$ exactly when $x\succeq y$ and $y\succeq x$.
+
+(a) $x\succ x$ would require $x\succeq x$ and not $x\succeq x$ at the same time, a contradiction.
+
+(b) Transitivity gives $x\succeq z$. If $z\succeq x$, then $z\succeq x\succeq y$ implies $z\succeq y$, contradicting $y\succ z$. Hence not $z\succeq x$, so $x\succ z$.
+
+(c) Completeness applied to $(x,x)$ gives $x\succeq x$, so $x\succeq x$ in both directions. Thus $x\sim x$.
+
+(d) From $x\sim y$ and $y\sim z$, transitivity gives $x\succeq z$ and $z\succeq x$. Thus $x\sim z$.
+
+(e) The two statements in $x\sim y$ are the same two statements in reverse order in $y\sim x$.
+
+(f) Transitivity of $x\succeq y\succeq z$ gives $x\succeq z$. If $z\succeq x$, then $y\succeq z\succeq x$, contradicting not $y\succeq x$ from $x\succ y$. Therefore $x\succ z$.
+
 #### PS1 Q2: Existence and indifference of optimal choices on $X=\{a,b,c,d\}$
+
+> **Original question**
+
+**2.** Take the set $X=\{a,b,c,d\}$. Suppose that $\succeq$ is complete and transitive on $X$.
+
+(a) Prove that the set of optimal choices
+$$C(X,\succeq)=\{x\in X:x\succeq y\text{ for all }y\in X\}$$
+is non-empty.
+
+(b) Prove that $x\sim y$ for all $x,y\in C(X,\succeq)$.
+
+> **Walkthrough**
 
 Suppose $\succeq$ is complete and transitive on $X=\{a,b,c,d\}$, and define the optimal choice set
 $$C(X,\succeq)=\{x\in X : x\succeq y\text{ for all }y\in X\}.$$
@@ -92,16 +138,59 @@ $$C(X,\succeq)=\{x\in X : x\succeq y\text{ for all }y\in X\}.$$
   *(Alternative proof by contradiction: if $C(X,\succeq)=\emptyset$, every element is strictly beaten by some other element, yielding an infinite strict chain $x_1\prec x_2\prec x_3\prec\cdots$; because $X$ has only 4 elements, some $x_i$ repeats, giving $x_i\succ x_i$ by Q1(b) and contradicting Q1(a).)*
 - **(b) Prove $x\sim y$ for all $x,y\in C(X,\succeq)$.** Let $x,y\in C(X,\succeq)$. Since $x$ is optimal over all of $X$, $x\succeq y$. Since $y$ is optimal over all of $X$, $y\succeq x$. By definition of indifference, $x\sim y$.
 
+> **What to write**
+
+(a) Compare $a$ and $b$. By completeness, one of them is weakly preferred to the other. Call the preferred alternative $w_2$. Compare $w_2$ with $c$, and call the preferred alternative $w_3$. Then $w_3$ is weakly preferred to $a,b,c$ by transitivity. Compare $w_3$ with $d$ and let $w_4$ be the preferred alternative. By transitivity, $w_4\succeq y$ for every $y\in X$. Thus $w_4\in C(X,\succeq)$ and $C(X,\succeq)\ne\emptyset$.
+
+(b) Let $x,y\in C(X,\succeq)$. Optimality of $x$ implies $x\succeq y$. Optimality of $y$ implies $y\succeq x$. Therefore $x\sim y$.
+
 #### PS1 Q3: Utility representation on a finite set vs. $[0,1]^2$
+
+> **Original question**
+
+**3.** Take the set $X=\{a,b,c,d\}$.
+
+(a) Prove that if $\succeq$ is complete and transitive on $X$, then there exists a function $u:X\to\mathbb R$ that represents the preferences $\succeq$ on $X$.
+
+(b) Explain why we need an additional assumption to get a utility representation if $X'=[0,1]^2$. Give an example of preferences that are complete and transitive on $X'$ that cannot be represented by a utility function.
+
+> **Walkthrough**
 
 - **(a) Prove $\succeq$ on $X=\{a,b,c,d\}$ has a utility representation $u:X\to\mathbb{R}$.** Two clean constructions both work on any finite set:
   - *Method 1 (indifference classes, official AK):* By Q1(c)–(e), $\sim$ is reflexive, symmetric, and transitive, so it is an equivalence relation partitioning $X$ into disjoint indifference classes. Completeness and transitivity linearly order these finitely many classes from worst to best as $E_1,\ldots,E_K$ ($1\le K\le 4$). Define $u(x)=k$ if $x\in E_k$. Then $x\succeq y$ holds if and only if $x$’s class is weakly above $y$’s class, i.e., $u(x)\ge u(y)$.
   - *Method 2 (lower contour set count):* Define $L(x)=\{z\in X : x\succeq z\}$ and $u(x)=|L(x)|$, the number of alternatives weakly worse than $x$. If $x\succeq y$, then any $z\in L(y)$ satisfies $y\succeq z$, so transitivity gives $x\succeq z$ ($L(y)\subseteq L(x)$), hence $u(x)\ge u(y)$. Conversely, if not $x\succeq y$, completeness implies $y\succ x$, so $L(x)\subseteq L(y)$ while $y\in L(y)$ and $y\notin L(x)$, giving $L(x)\subsetneq L(y)$ and $u(x)<u(y)$. Contrapositively, $u(x)\ge u(y)\implies x\succeq y$.
 - **(b) Why an extra assumption is needed on $X'=[0,1]^2$.** Counting elements or classes works on finite (or countable) sets, whereas $[0,1]^2$ is uncountable. Without **continuity** (closed upper and lower contour sets), completeness and transitivity allow too many strictly ranked levels to embed into $\mathbb{R}$. **Lexicographic preferences** on $[0,1]^2$ provide the canonical counterexample, proved in full directly below in Midterm Q1.
 
+> **What to write**
+
+(a) Indifference is an equivalence relation, so it partitions the four alternatives into indifference classes. Completeness and transitivity rank the classes from worst to best. List them $E_1,\ldots,E_K$ in that order, and define $u(x)=k$ whenever $x\in E_k$. Then $x\succeq y$ exactly when the class of $x$ is at least as high as the class of $y$, which is exactly $u(x)\ge u(y)$. Thus $u$ represents $\succeq$.
+
+(b) On an infinite set, completeness and transitivity alone do not guarantee a real-valued utility representation. Continuity is a standard additional assumption. Use lexicographic preferences on $[0,1]^2$: compare the first coordinate first, and compare the second coordinate only if the first coordinates tie. These preferences are complete and transitive.
+
+To prove that no real-valued representation exists, suppose $u$ represents them. For each $t\in[0,1]$, $(t,1)\succ(t,0)$, so the interval $I_t=(u(t,0),u(t,1))$ is nonempty. If $t<t'$, then $(t',0)\succ(t,1)$, so $u(t',0)>u(t,1)$. Thus $I_t$ and $I_{t'}$ are disjoint. Every nonempty open interval contains a rational, so the uncountably many disjoint intervals would require uncountably many distinct rational numbers. This is impossible. Therefore no real-valued utility represents these preferences.
+
 ### Worked example: 2026 Midterm Question 1 (lexicographic preferences)
 
-**Exact problem setup.** Consider an agent with preferences over $X=[0,1]\times[0,1]$ defined as follows: for all $x,x'\in X$, $x\succ x'$ if $x_1>x_1'$, or if $x_1=x_1'$ and $x_2>x_2'$ (and otherwise $x=x'$ so $x\sim x'$).
+> **Original question**
+
+**1 Preferences**
+
+Consider an agent with preferences over $X=[0,1]\times[0,1]$ defined as follows: For all $x,x'\in X$,
+
+$$
+\begin{aligned}
+x &\succ x' \text{ if } x_1>x_1'\\
+x &\succ x' \text{ if } x_1=x_1' \text{ and } x_2>x_2'
+\end{aligned}
+$$
+
+**1.1** Write the definition of complete preferences clearly demonstrate that these preferences are (or are not) complete on $X$.
+
+**1.2** Write the definition of transitive preferences clearly demonstrate are or are not transitive on $X=\mathbb R^2$.
+
+**1.3** Does a utility function exist that represents these preferences on $X$? Clearly explain your answer.
+
+> **Walkthrough**
 
 #### 1.1 Completeness on $X=[0,1]\times[0,1]$
 
@@ -145,6 +234,14 @@ In all four cases $x\succeq z$, so the preference relation is transitive on $\ma
 
 For a proof question, state the definition being tested, write the exhaustive cases or explicit sequence/contradiction, and check the conclusion.
 
+> **What to write**
+
+**1.1** Completeness means that, for all $x,y\in X$, at least one of $x\succeq y$ and $y\succeq x$ holds. Compare $x_1$ and $y_1$. The larger first coordinate ranks higher. Under a tie, compare $x_2$ and $y_2$ in the same way. If both coordinates tie, the bundles are identical and thus indifferent. Every pair is comparable.
+
+**1.2** Transitivity means that $x\succeq y$ and $y\succeq z$ imply $x\succeq z$. For these preferences, the two comparisons imply $x_1\ge y_1\ge z_1$. If either inequality is strict, $x_1>z_1$ and $x\succ z$. If both are equalities, then $x_2\ge y_2\ge z_2$ and $x\succeq z$. The same argument holds on $\mathbb R^2$.
+
+**1.3** No real-valued utility represents this preference. If $u$ did, each $t\in[0,1]$ would give a nonempty interval $(u(t,0),u(t,1))$ since $(t,1)\succ(t,0)$. For $t<t'$, $(t',0)\succ(t,1)$, so the intervals are pairwise disjoint. Each contains a distinct rational, which would put uncountably many distinct rationals in $\mathbb Q$. This is impossible.
+
 ### Choosing a bundle with a budget
 
 A consumer with prices $p=(p_1,p_2)\in\mathbb{R}^2_{++}$ and income $w>0$ chooses from bundles in $\mathbb{R}^2_+$ satisfying $p_1x_1+p_2x_2\leq w$. The **Marshallian demand** $D(p,w)$ is the set of utility-maximizing affordable bundles, and the **indirect utility** is $v(p,w)=\max_{p\cdot x\le w} u(x)$. A maximum is guaranteed when utility is continuous and the budget set is nonempty and compact ($p\gg 0$). When preferences are locally nonsatiated (or strictly increasing), leaving income unspent cannot be optimal, so $p\cdot x=w$ binds at the optimum.
@@ -152,6 +249,20 @@ A consumer with prices $p=(p_1,p_2)\in\mathbb{R}^2_{++}$ and income $w>0$ choose
 ### Worked examples: Problem Set 1 — consumer demand (Q4–Q5)
 
 #### PS1 Q4: Cobb-Douglas utility $u(x_1,x_2)=x_1^{1/2}x_2^{1/2}$
+
+> **Original question**
+
+**4.** Consider the utility-maximization problem on $X=\mathbb R^2_+$ with Cobb–Douglas utility
+$$u(x_1,x_2)=x_1^{1/2}x_2^{1/2},$$
+where $p=(p_1,p_2)\in\mathbb R^2_{++}$ and $w>0$.
+
+(a) Show that an optimal bundle is interior and exhausts the budget. Use the first-order conditions to derive the Marshallian demand $D(p,w)$ and the indirect utility function $v(p,w)$.
+
+(b) Compute the demanded bundle and indirect utility when $(p_1,p_2,w)=(4,1,80)$.
+
+(c) Verify Walras’ law and degree-zero homogeneity of demand at the values in part (b), using $\lambda=2$.
+
+> **Walkthrough**
 
 - **(a) Interiority, binding budget, Marshallian demand $D(p,w)$, and indirect utility $v(p,w)$.**
   1. *Interiority:* Any boundary bundle with $x_1=0$ or $x_2=0$ yields $u(x)=0$. By contrast, the affordable bundle $\big(\tfrac{w}{2p_1},\tfrac{w}{2p_2}\big)$ satisfies $p_1\tfrac{w}{2p_1}+p_2\tfrac{w}{2p_2}=w$ and gives $u=\frac{w}{2\sqrt{p_1p_2}}>0$. Thus any optimal bundle satisfies $x_1>0$ and $x_2>0$.
@@ -171,7 +282,34 @@ A consumer with prices $p=(p_1,p_2)\in\mathbb{R}^2_{++}$ and income $w>0$ choose
     $$D(8,2,160)=\left\{\left(\frac{160}{2(8)},\,\frac{160}{2(2)}\right)\right\}=\{(10,40)\}=D(4,1,80).$$
     (Likewise $v(8,2,160)=\frac{160}{2\sqrt{8\cdot 2}}=20=v(4,1,80)$.)
 
+> **What to write**
+
+(a) A bundle with either good equal to zero has utility zero. A feasible bundle with both goods positive has positive utility, so the optimum is interior. Because utility strictly increases in either good at an interior bundle, an optimum spends all income: $p_1x_1+p_2x_2=w$.
+
+Use $\mathcal L=\frac12\log x_1+\frac12\log x_2+\lambda(w-p_1x_1-p_2x_2)$. The first-order conditions are $\frac{1}{2x_1}=\lambda p_1$ and $\frac{1}{2x_2}=\lambda p_2$. Dividing gives $p_1x_1=p_2x_2$. Together with the budget, each good receives half of income:
+$$D(p,w)=\left\{\left(\frac{w}{2p_1},\frac{w}{2p_2}\right)\right\},\qquad v(p,w)=\frac{w}{2\sqrt{p_1p_2}}.$$
+
+(b) $x_1^*=80/[2(4)]=10$ and $x_2^*=80/[2(1)]=40$. Hence $D(4,1,80)=\{(10,40)\}$ and $v(4,1,80)=\sqrt{10\cdot40}=20$.
+
+(c) Walras’ law holds because $4(10)+1(40)=80=w$. For $\lambda=2$, prices and income become $(8,2,160)$, and
+$$D(8,2,160)=\left\{\left(\frac{160}{2(8)},\frac{160}{2(2)}\right)\right\}=\{(10,40)\}=D(4,1,80).$$
+Demand is unchanged when prices and income are scaled together, so it is homogeneous of degree zero.
+
 #### PS1 Q5: Perfect complements $u(x_1,x_2)=\min\{x_1,2x_2\}$
+
+> **Original question**
+
+**5.** Consider the utility-maximization problem on $X=\mathbb R^2_+$ with perfect-complements utility
+$$u(x_1,x_2)=\min\{x_1,2x_2\},$$
+where $p=(p_1,p_2)\in\mathbb R^2_{++}$ and $w\ge0$.
+
+(a) Derive the Marshallian demand $D(p,w)$ and the indirect utility function $v(p,w)$. Give an economic explanation for the proportions in the optimal bundle.
+
+(b) Compute the demanded bundle and indirect utility when $(p_1,p_2,w)=(3,2,80)$.
+
+(c) Show that the preferences represented by $u$ are convex but not strictly convex. Explain why the demand correspondence is nevertheless a singleton (and hence convex-valued).
+
+> **Walkthrough**
 
 - **(a) Symbolic Marshallian demand $D(p,w)$, indirect utility $v(p,w)$, and economic intuition.**
   Let $t=\min\{x_1,2x_2\}$ be the utility level of an affordable bundle $(x_1,x_2)$. By definition of the minimum, $x_1\ge t$ and $x_2\ge t/2$. Since $p_1,p_2>0$, any affordable bundle achieving utility $t$ must cost at least
@@ -192,6 +330,22 @@ A consumer with prices $p=(p_1,p_2)\in\mathbb{R}^2_{++}$ and income $w>0$ choose
   - *Why demand is still a singleton:* Strict convexity is sufficient for single-valued demand, not necessary. Any point on a flat segment ($x_1\neq 2x_2$) wastes money on excess units of one good; at $p\gg 0$, shifting to the kink $(t,t/2)$ strictly lowers cost and frees income to move to a strictly higher indifference curve (for $w>0$). Thus only bundles on the kink ray $x_1=2x_2$ can be optimal, and the downward-sloping budget line $p_1x_1+p_2x_2=w$ meets that ray at a single point. A singleton is trivially a convex set, consistent with convex preferences producing convex-valued demand.
 
 **Corner example (perfect substitutes).** With $u(x_1,x_2)=2x_1+x_2$, prices $(3,1)$, and income $12$, good 1 gives $2/3$ utility per dollar and good 2 gives $1$. Put every dollar into good 2, so $(x_1,x_2)=(0,12)$ and utility is $12$. The other corner, $(4,0)$, gives utility $8$. The marginal utilities per dollar stay constant here, so moving money from good 1 to good 2 always helps. Setting marginal utilities per dollar equal applies only at an interior optimum.
+
+> **What to write**
+
+(a) To attain utility $t$, a consumer needs $x_1\ge t$ and $x_2\ge t/2$. At positive prices the least-cost bundle for this utility level is $(t,t/2)$, which costs $t(p_1+p_2/2)$. Thus the largest affordable utility is $t^*=2w/(2p_1+p_2)$. The unique bundle attaining it is
+$$D(p,w)=\left\{\left(\frac{2w}{2p_1+p_2},\frac{w}{2p_1+p_2}\right)\right\},\qquad v(p,w)=\frac{2w}{2p_1+p_2}.$$
+The buyer chooses the fixed proportion $x_1=2x_2$. Extra units of only one good do not raise the minimum in the utility function and waste money.
+
+(b) Since $2p_1+p_2=8$, $x_1^*=160/8=20$ and $x_2^*=80/8=10$. Therefore $D(3,2,80)=\{(20,10)\}$ and $v(3,2,80)=\min\{20,2(10)\}=20$. The bundle exhausts the budget: $3(20)+2(10)=80$.
+
+(c) For every $t\ge0$, the upper contour set is
+$$U(t)=\{x_1\ge t\}\cap\{x_2\ge t/2\},$$
+an intersection of half-spaces, so it is convex. Hence preferences are convex.
+
+They are not strictly convex. For example $x=(1,1)$ and $y=(1,2)$ are distinct but both give utility 1. Their midpoint $(1,3/2)$ also gives utility 1, so the midpoint is not strictly preferred.
+
+Demand is still a singleton. With positive prices, a bundle with excess units beyond the ratio $x_1=2x_2$ wastes expenditure. The optimum must therefore lie at the kink, where the ratio and binding budget determine one unique bundle. Strict convexity is sufficient for unique demand, but not necessary.
 
 ### Demand checks
 
@@ -266,9 +420,40 @@ In a simultaneous game, each player has one information set, so strategies are j
 
 ### Worked example: 2026 Midterm Question 2 (sequential and simultaneous)
 
-**Exact problem setup.** Two players with action sets $S_1=\{a_1,b_1\}$ and $S_2=\{c_2,d_2\}$, and outcome payoffs:
-$$u_1(a_1,c_2)=0,\ u_2(a_1,c_2)=5;\qquad u_1(a_1,d_2)=20,\ u_2(a_1,d_2)=0;$$
-$$u_1(b_1,c_2)=4,\ u_2(b_1,c_2)=0;\qquad u_1(b_1,d_2)=0,\ u_2(b_1,d_2)=10.$$
+> **Original question**
+
+**2 Game Theory, Timing and Strategies**
+
+Take a simple two player game with each player having two actions. Player 1’s set of actions is $\{a_1,b_1\}$. Player 2’s set of actions is $\{c_2,d_2\}$. The players’ payoffs over the four possible action combinations are as follows:
+
+$$
+\begin{aligned}
+u_1(a_1,c_2)&=0  & u_2(a_1,c_2)&=5\\
+u_1(a_1,d_2)&=20 & u_2(a_1,d_2)&=0\\
+u_1(b_1,c_2)&=4  & u_2(b_1,c_2)&=0\\
+u_1(b_1,d_2)&=0  & u_2(b_1,d_2)&=10
+\end{aligned}
+$$
+
+**2.1 Part 1: sequential timing**
+
+Suppose this is a sequential choice game in which player 1 goes first, then player 2 observes player 1’s choice and makes her choice.
+
+**2.1** Write the Normal Form of the game and construct the Game matrix.
+
+**2.2** Find the set of strategies the remain after iterated deletion of strictly dominated strategies, and find the set of Nash Equilibrium.
+
+**2.3** Define Pareto efficiency. Evaluate all NE outcomes for Pareto efficiency.
+
+**2.2 Part 2: simultaneous timing:**
+
+Suppose this is a simultaneous choice game.
+
+**2.4** Write the Normal Form of the game and construct the Game matrix.
+
+**2.5** Find the set of strategies the remain after iterated deletion of strictly dominated strategies, and find the set of *all* Nash Equilibrium (including mixed strategies).
+
+> **Walkthrough**
 
 #### Part 1 (2.1–2.3): Sequential timing (Player 1 moves first, Player 2 observes)
 
@@ -312,9 +497,49 @@ $$u_1(b_1,c_2)=4,\ u_2(b_1,c_2)=0;\qquad u_1(b_1,d_2)=0,\ u_2(b_1,d_2)=10.$$
 
 *(Trap check: Player 1’s mixing probability $\mu_1$ is pinned down by **Player 2’s** payoffs, and Player 2’s mixing probability $\mu_2$ is pinned down by **Player 1’s** payoffs.)*
 
+> **What to write**
+
+**2.1** The players are $N=\{1,2\}$. The strategy sets are $S_1=\{a_1,b_1\}$ and $S_2=\{c_2c_2,c_2d_2,d_2c_2,d_2d_2\}$. The first letter is the response to $a_1$ and the second the response to $b_1$. Payoffs are ordered $(u_1,u_2)$.
+
+| | $c_2c_2$ | $c_2d_2$ | $d_2c_2$ | $d_2d_2$ |
+| --- | --- | --- | --- | --- |
+| $a_1$ | (0, 5) | (0, 5) | (20, 0) | (20, 0) |
+| $b_1$ | (4, 0) | (0, 10) | (4, 0) | (0, 10) |
+
+**2.2** $c_2d_2$ strictly dominates $d_2c_2$ for Player 2 because $(5,10)$ beats $(0,0)$ in both rows. The surviving sets are $\{a_1,b_1\}$ and $\{c_2c_2,c_2d_2,d_2d_2\}$. All Nash equilibria have Player 2 playing $c_2d_2$ and Player 1 choosing $a_1$ with any probability $x\in[0,1]$. In particular both pure first moves are equilibria because each gives Player 1 zero against $c_2d_2$.
+
+**2.3** An outcome is Pareto efficient if no feasible outcome makes someone strictly better off while leaving everyone else at least as well off. The equilibrium at $x=0$ yields $(0,10)$, which is efficient because 10 is attainable for Player 2 only with Player 1 receiving zero. Every $x>0$ gives $(0,10-5x)$, which $(0,10)$ Pareto dominates.
+
+**2.4** The players are $N=\{1,2\}$ and strategies are $S_1=\{a_1,b_1\}$ and $S_2=\{c_2,d_2\}$.
+
+| | $c_2$ | $d_2$ |
+| --- | --- | --- |
+| $a_1$ | (0, **5**) | (**20**, 0) |
+| $b_1$ | (**4**, 0) | (0, **10**) |
+
+**2.5** Both strategy sets survive IDSDS and no cell has two best responses, so there is no pure NE. The unique mixed NE has $x=\Pr(a_1)=2/3$ and $y=\Pr(c_2)=5/6$, from $5x=10(1-x)$ and $20(1-y)=4y$, respectively.
+
 ### Worked examples: Problem Set 2 — all five problems
 
 #### PS2 Q1: Iterated deletion and Nash equilibrium (Greg vs. Phil)
+
+> **Original question**
+
+**1 Iterated deletion**
+
+The problem is based on the game matrix below.
+
+| Greg / Phil | $n_P$ | $l_P$ | $h_P$ |
+| --- | --- | --- | --- |
+| $n_G$ | $(0,0)$ | $(1,2)$ | $(1,2)$ |
+| $l_G$ | $(3,1)$ | $(3,3)$ | $(3,4)$ |
+| $h_G$ | $(2,1)$ | $(4,3)$ | $(5,5)$ |
+
+**1.A).** Find the solution set of strategies based on iterated deletion of strictly dominated strategies.
+
+**1.B).** Find the set of Nash equilibrium.
+
+> **Walkthrough**
 
 | Greg / Phil | $n_P$ | $l_P$ | $h_P$ |
 | --- | --- | --- | --- |
@@ -328,7 +553,57 @@ $$u_1(b_1,c_2)=4,\ u_2(b_1,c_2)=0;\qquad u_1(b_1,d_2)=0,\ u_2(b_1,d_2)=10.$$
   - *Solution set:* $\{(h_G, h_P)\}$, yielding payoffs $(5,5)$.
 - **1.B Nash equilibria:** Best-response bolding in the original $3\times 3$ matrix identifies $(h_G,h_P)$ as the unique cell where both players best respond. Because IDSDS leaves a single strategy profile and no strictly dominated strategy can receive positive weight in any NE, $\{(h_G,h_P)\}$ is the unique Nash equilibrium in pure or mixed strategies.
 
+> **What to write**
+
+**1.A) Iterated deletion of strictly dominated strategies**
+
+In round 1, Greg's $n_G$ is strictly dominated by $l_G$. Phil's $n_P$ is strictly dominated by $l_P$. Delete both.
+
+In the reduced game on rows $l_G,h_G$ and columns $l_P,h_P$, Greg's $l_G$ is strictly dominated by $h_G$. Phil's $l_P$ is strictly dominated by $h_P$. Delete both.
+
+The surviving strategy profile is $(h_G,h_P)$, with payoffs $(5,5)$.
+
+**1.B) Nash equilibrium**
+
+| Greg / Phil | $n_P$ | $l_P$ | $h_P$ |
+| --- | --- | --- | --- |
+| $n_G$ | $(0,0)$ | $(1,\mathbf{2})$ | $(1,\mathbf{2})$ |
+| $l_G$ | $(\mathbf{3},1)$ | $(3,3)$ | $(3,\mathbf{4})$ |
+| $h_G$ | $(2,1)$ | $(\mathbf{4},3)$ | $(\mathbf{5},\mathbf{5})$ |
+
+Only $(h_G,h_P)$ is a mutual best response. It is the unique pure equilibrium. Because iterative deletion of strictly dominated strategies leaves only this profile, it is also the unique Nash equilibrium allowing mixed strategies.
+
 #### PS2 Q2: Putting games into the normal form
+
+> **Original question**
+
+**2 Putting games into the Normal Form**
+
+Consider the following 2 stage game $t=1,2,3$. The game has 2 players. In stage 1 player 1 takes one of two $\{a_1,b_1\}$. In stage 2 player two first observes that action of player 1 in stage 1 and then takes one of three actions $\{c_2,d_2,e_2\}$. The payoff of each player is as follows.
+
+$$
+\begin{array}{c|cc}
+ & u_1 & u_2 \\\hline
+(a_1,c_2)&10&8\\
+(a_1,d_2)&8&9\\
+(a_1,e_2)&12&-11\\
+(b_1,c_2)&13&0\\
+(b_1,d_2)&1&10\\
+(b_1,e_2)&10&6
+\end{array}
+$$
+
+1. Draw the game tree of the game.
+
+2. Write out the set of strategies for each player.
+
+3. Draw the normal form matrix for the game.
+
+4. Find all Nash equilibrium.
+
+5. Are there equilibrium that are based on incredible threats? Explain
+
+> **Walkthrough**
 
 Player 1 chooses from $\{a_1,b_1\}$; Player 2 observes the choice and chooses from $\{c_2,d_2,e_2\}$, with payoffs:
 $$u(a_1,c_2)=(10,8),\quad u(a_1,d_2)=(8,9),\quad u(a_1,e_2)=(12,-11),$$
@@ -351,7 +626,56 @@ $$u(b_1,c_2)=(13,0),\quad u(b_1,d_2)=(1,10),\quad u(b_1,e_2)=(10,6).$$
 
 ![PS2 Q2 and Q5 sequential game trees, with solid teal branches marking backward-induction choices.](Figures/PS2_Trees.png)
 
+> **What to write**
+
+**1. Game tree.** Player 1 moves first. After each of $a_1$ and $b_1$, Player 2 observes the move and chooses $c_2,d_2,$ or $e_2$. Player 2 has a separate decision node after each first move.
+
+- After $a_1$, the terminal payoffs are $(10,8)$, $(8,9)$, and $(12,-11)$ after $c_2,d_2,e_2$.
+- After $b_1$, they are $(13,0)$, $(1,10)$, and $(10,6)$.
+
+**2. Strategy sets**
+
+Player 1's strategy set is $S_1=\{a_1,b_1\}$. Player 2 must specify an action after each possible first move, so $S_2=\{cc,cd,ce,dc,dd,de,ec,ed,ee\}$. The first letter is the response after $a_1$, the second after $b_1$.
+
+**3. Normal form matrix**
+
+$$
+\begin{array}{c|ccccccccc}
+ & cc & cd & ce & dc & dd & de & ec & ed & ee\\ \hline
+a_1 & (10,8)&(10,8)&(10,8)&(8,9)&(8,9)&(8,9)&(12,-11)&(12,-11)&(12,-11)\\
+b_1 & (13,0)&(1,10)&(10,6)&(13,0)&(1,10)&(10,6)&(13,0)&(1,10)&(10,6)
+\end{array}
+$$
+
+**4. All Nash equilibria**
+
+The unique pure Nash equilibrium is $(a_1,dd)$, with realized outcome $(a_1,d_2)$ and payoffs $(8,9)$.
+
+For mixed strategies, Player 1 plays $a_1$ for sure. Player 2 plays $d_2$ after $a_1$. After $b_1$, any mixture $(q_c,q_d,q_e)$ over $c_2,d_2,e_2$ is allowed if
+$$q_c+q_d+q_e=1,\quad q_c,q_d,q_e\ge0,\quad 13q_c+q_d+10q_e\le8,$$
+or equivalently $12q_c+9q_e\le7$. This keeps Player 1 from preferring $b_1$. Thus there is a continuum of mixed-strategy Nash equilibria that differ only in Player 2's off-path action after $b_1$.
+
+**5. Incredible threats**
+
+The unique subgame-perfect equilibrium is $(a_1,dd)$. Backward induction gives $d_2$ after $a_1$ because $9>8>-11$, and $d_2$ after $b_1$ because $10>6>0$. Player 1 then chooses $a_1$, since $8>1$.
+
+The response $d_2$ after $b_1$ is credible because Player 2 really would prefer it if that subgame were reached. No equilibrium needs an incredible threat. In mixed Nash equilibria, some off-path plans may prescribe actions other than $d_2$ after $b_1$. Those plans are not subgame perfect because they fail Player 2's best-response test in that subgame.
+
 #### PS2 Q3: Timing and strategies (Matching Pennies, Parts 2.1–2.3)
+
+> **Original question**
+
+**3 Timing and Strategies**
+
+Take a simple two player game with each player having actions 0 or 1. Player 1 gets \$1 if the actions match and \$0 if they do not match. Player 2 gets \$0 if the actions match and \$1 if they do not match.
+
+**2.1** Suppose the game is simultaneous choice game. Explain the strategies of each player.
+
+**2.2** Suppose the game is sequential choice game in which player 1 goes first, then player 2 observes player 1’s choice and makes her choice. Explain the strategies of each player.
+
+**2.3** Explain the difference in the normal form of these two games.
+
+> **Walkthrough**
 
 Each player has actions $\{0,1\}$; Player 1 wins $\$1$ if actions match (else $\$0$), while Player 2 wins $\$1$ if they do not match (else $\$0$).
 
@@ -374,7 +698,54 @@ Each player has actions $\{0,1\}$; Player 1 wins $\$1$ if actions match (else $\
 
   **Key takeaways:** (1) Timing and information enter the normal form **solely through the strategy sets** ($S_2$ expands when P2 observes P1; columns $(0,0)$ and $(1,1)$ repeat the simultaneous matrix while $(0,1)$ and $(1,0)$ condition on P1’s move). (2) Predictions flip: $(1,0)$ (“do the opposite”) guarantees P2 $\$1$ against both moves, giving pure NE $(0,(1,0))$ and $(1,(1,0))$ (and any P1 mixture against $(1,0)$) with payoffs $(0,1)$, compared to $(1/2,1/2)$ simultaneously. (3) The $2\times 4$ normal form could equally represent a simultaneous game where P2 submits a contingent plan to a referee beforehand, so the normal form abstracts away from explicit timing beyond what strategies condition on.
 
+> **What to write**
+
+**2.1 Simultaneous timing**
+
+Neither player observes the other's action before choosing, so $S_1=S_2=\{0,1\}$.
+
+**2.2 Sequential timing**
+
+Player 1 still has $S_1=\{0,1\}$. Player 2 observes Player 1's action, so Player 2 must specify a response after both possible actions:
+$$S_2=\{(0,0),(0,1),(1,0),(1,1)\},$$
+where the first entry is the response after Player 1 chooses 0 and the second is the response after Player 1 chooses 1.
+
+**2.3 Difference in the normal forms**
+
+The simultaneous normal form is $2\times2$. The sequential normal form is $2\times4$ because Player 2 has four contingent plans.
+
+| P1/P2 | $(0,0)$ | $(0,1)$ | $(1,0)$ | $(1,1)$ |
+| --- | --- | --- | --- | --- |
+| $0$ | $(1,0)$ | $(1,0)$ | $(0,1)$ | $(0,1)$ |
+| $1$ | $(0,1)$ | $(1,0)$ | $(0,1)$ | $(1,0)$ |
+
+Timing and information change the strategy sets. A strategy for an informed second mover gives an action for every history they might observe.
+
 #### PS2 Q4: Third-party lab observation (Parts 2.4–2.6 & testing rationality)
+
+> **Original question**
+
+**4 Third party observation of a game**
+
+Suppose that you run an experiment in a laboratory with real money in which there are many pairs of players and the game has the following structure. Each player $i$ has three actions $\{L_i,M_i,H_i\}$. The money each player $i$ receives for the different action pairs is (in a game with player $j$) is described in the matrix below:
+
+| Player 2 / Player 1 | $L_1$ | $M_1$ | $H_1$ |
+| --- | --- | --- | --- |
+| $L_2$ | \$8, \$8 | \$30, \$10 | \$15, \$1 |
+| $M_2$ | \$10, \$30 | \$18, \$18 | \$20, \$4 |
+| $H_2$ | \$1, \$15 | \$4, \$20 | \$5, \$5 |
+
+Your experiment is a simultaneous game with each player picking their actions simultaneously and independently. You observe the outcomes of the games and ever player $i$ in the sample pick the action $M_i$.
+
+**2.4** Does the observed behavior reject a game theoretic explanation? Explain your answer.
+
+**2.5** Clearly define and explain the idea of a normal form of a game.
+
+**2.6** Postulate an explanation for the behavior observed in the experiment and create a normal form of this game with the unique Nash equilibrium of $\{M_1,M_2\}$.
+
+Can we use empirical data from an experiment of this form to test if the players are rational? Explain.
+
+> **Walkthrough**
 
 In a simultaneous lab experiment with real money, pairs choose from $\{L_i,M_i,H_i\}$ with dollar table below, and **every** subject plays $M_i$:
 
@@ -404,7 +775,56 @@ In a simultaneous lab experiment with real money, pairs choose from $\{L_i,M_i,H
   For both players, $M_i=(50,54,28)$ **strictly dominates** both $L_i=(24,50,17)$ and $H_i=(17,28,15)$, so IDSDS uniquely leaves $(M_1,M_2)$ as the sole NE (pure or mixed). *(Norm-following utility $u_i=\text{own }\$-c\cdot\mathbf{1}\{a_i\neq M_i\}$ with $c>12$ also works.)*
   - *Can such data test rationality alone?* **No.** Rationality means best-responding given *some* complete, transitive preferences and beliefs. Since preferences are unobserved and part 2.6 shows that *any* observed choice profile can be rationalized as a unique dominant-strategy NE by choosing $u_i$ suitably, a single one-shot game cannot refute rationality by itself—it tests only rationality *jointly* with a specific payoff/belief model. Testing rationality requires cross-situation restrictions (varying payoffs across games to test revealed-preference consistency under one fixed utility function, eliciting beliefs separately, or including one-person choices).
 
+> **What to write**
+
+**2.4 Does the observation reject game theory?**
+
+No. A normal-form payoff represents preferences, and the table reports money only. Players could value fairness or social welfare in addition to their own money. For example, if the first dollar amount belongs to the row player, Player 2, then at $(M_1,M_2)$ each gets 18, but Player 2 gets 30 by switching to $L_2$. The observation is not a Nash equilibrium under own-money-only preferences. That rejects the joint assumption of own-money maximization and Nash equilibrium, not game theory with unspecified preferences.
+
+**2.5 Define normal form**
+
+A normal-form game is $G=(N,(S_i),(u_i))$. It specifies the players $N$, each player's strategy set $S_i$, and each player's payoff function $u_i$ for every strategy profile. In a simultaneous game each strategy is an action. In a sequential game a strategy is a complete contingent plan. Payoffs represent preferences over outcomes, not necessarily dollar amounts.
+
+**2.6 Explain the observed behavior and give a normal form**
+
+One possible explanation is that both players care about total earnings and about the lower-paid person. Let each player's utility from dollar amounts $(x_1,x_2)$ be
+$$u_i(x_1,x_2)=x_1+x_2+\min\{x_1,x_2\}.$$
+This function is symmetric in the two dollar amounts, so the answer does not depend on which amount is assigned to which player. The resulting game is
+
+| Player 2 / Player 1 | $L_1$ | $M_1$ | $H_1$ |
+| --- | --- | --- | --- |
+| $L_2$ | $(24,24)$ | $(50,50)$ | $(17,17)$ |
+| $M_2$ | $(50,50)$ | $(54,54)$ | $(28,28)$ |
+| $H_2$ | $(17,17)$ | $(28,28)$ | $(15,15)$ |
+
+For each player, $M_i$ strictly dominates both $L_i$ and $H_i$. Therefore $(M_1,M_2)$ is the unique Nash equilibrium.
+
+**Rationality.** These data alone cannot test rationality because the players' preferences and beliefs are unobserved. They can test a specified model of preferences, such as own-money maximization, but not rationality without further restrictions or observations across situations.
+
 #### PS2 Q5: Subgame perfect Nash equilibrium (Parts 1–3)
+
+> **Original question**
+
+**5 Subgame Perfect Nash Equilibrium**
+
+Consider the following sequential game. Player 1 acts first and picks an action in the set $\{L_1,M_1,H_1\}$ and then after observing player 2’s action, Player 1 takes an action in $\{U_2,D_2\}$. The payoffs if the players are as follows:
+
+| Outcome | $u_1$ | $u_2$ |
+| --- | ---: | ---: |
+| $(L_1,U_2)$ | 10 | 10 |
+| $(L_1,D_2)$ | 1 | 11 |
+| $(M_1,U_2)$ | 5 | 5 |
+| $(M_1,D_2)$ | 2 | 6 |
+| $(H_1,U_2)$ | 1 | 4 |
+| $(H_1,D_2)$ | 3 | 5 |
+
+1. Find the Normal Form of the game.
+
+2. Draw the Normal From game matrix and find all Nah Equilibrium
+
+3. Draw the Game Tree for this game and find all Subgame Perfect Nash Equilibrium.
+
+> **Walkthrough**
 
 *(Prompt typo note: the problem states “after observing player 2’s action, Player 1 takes an action in $\{U_2,D_2\}$”; the subscripts confirm **Player 1** moves first from $\{L_1,M_1,H_1\}$, and then **Player 2** observes that move and chooses from $\{U_2,D_2\}$.)* Payoffs are:
 $$(L_1,U_2)\mapsto(10,10),\quad (L_1,D_2)\mapsto(1,11),\quad (M_1,U_2)\mapsto(5,5),$$
@@ -426,6 +846,36 @@ $$(M_1,D_2)\mapsto(2,6),\quad (H_1,U_2)\mapsto(1,4),\quad (H_1,D_2)\mapsto(3,5).
   - $H_1$ yields $3$ (with $D_2$ after $H_1$); deterring $L_1$ and $M_1$ needs $D_2$ after both, giving **$(H_1,D_2D_2D_2)$** with payoffs $(3,5)$.
   *(Off-path mixed NE: Player 1 never mixes because her payoffs $(1,2,3)$ under $D_2$ differ; Player 2 can randomize off-path provided $1+9\Pr(U\mid L)\le 2$ and $3-2\Pr(U\mid H)\le 2$ for outcome $(M_1,D_2)$, or $\Pr(U\mid L)\le 2/9$ and $\Pr(U\mid M)\le 1/3$ for $(H_1,D_2)$.)*
 - **3. Game tree and SPNE:** Shown in the right panel of the PS2 trees figure above. By backward induction, Player 2 chooses $D_2$ in all three subgames ($11>10, 6>5, 5>4$), leaving Player 1 with $1,2,3$ from $L_1,M_1,H_1$. Player 1 chooses $H_1$. The **unique SPNE** is **$(H_1, D_2D_2D_2)$** with payoffs $(3,5)$. The other pure NE, $(M_1,D_2D_2U_2)$, is **not subgame perfect** because it rests on Player 2’s **incredible threat** to play $U_2$ after $H_1$; if $H_1$ were ever reached, Player 2 would play $D_2$ ($5>4$).
+
+> **What to write**
+
+**1. Normal form**
+
+The sentence assigning the second move to Player 1 conflicts with the action labels and payoffs. Interpreting the second mover as Player 2, as the labels $U_2,D_2$ indicate, Player 1 chooses from $S_1=\{L_1,M_1,H_1\}$. Player 2 has three information sets and specifies one action after each:
+$$S_2=\{UUU,UUD,UDU,UDD,DUU,DUD,DDU,DDD\}.$$
+The positions correspond in order to responses after $L_1,M_1,H_1$.
+
+**2. Normal-form matrix and Nash equilibria**
+
+| P1/P2 | $UUU$ | $UUD$ | $UDU$ | $UDD$ | $DUU$ | $DUD$ | $DDU$ | $DDD$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $L_1$ | $(10,10)$ | $(10,10)$ | $(10,10)$ | $(10,10)$ | $(1,11)$ | $(1,11)$ | $(1,11)$ | $(1,11)$ |
+| $M_1$ | $(5,5)$ | $(5,5)$ | $(2,6)$ | $(2,6)$ | $(5,5)$ | $(5,5)$ | $(2,6)$ | $(2,6)$ |
+| $H_1$ | $(1,4)$ | $(3,5)$ | $(1,4)$ | $(3,5)$ | $(1,4)$ | $(3,5)$ | $(1,4)$ | $(3,5)$ |
+
+The pure Nash equilibria are $(M_1,DDU)$ and $(H_1,DDD)$, with payoffs $(2,6)$ and $(3,5)$.
+
+There are also mixed-strategy equilibria in which Player 1 chooses either $M_1$ or $H_1$ for sure and Player 2 may randomize at off-path nodes:
+- For outcome $(M_1,D_2)$, Player 2 chooses $D_2$ after $M_1$. Let $p_L$ and $p_H$ be the probabilities of $U_2$ after $L_1$ and $H_1$. Equilibrium requires $p_L\le1/9$ and $p_H\ge1/2$.
+- For outcome $(H_1,D_2)$, Player 2 chooses $D_2$ after $H_1$. Equilibrium requires $p_L\le2/9$ and $p_M\le1/3$, where $p_M$ is the probability of $U_2$ after $M_1$.
+
+**3. Game tree and subgame-perfect equilibrium**
+
+Player 1 chooses $L_1,M_1,H_1$. At each resulting node, Player 2 chooses $U_2$ or $D_2$ and the payoff is given in the prompt.
+
+Backward induction gives Player 2's choices $D_2$ after $L_1$ because $11>10$, after $M_1$ because $6>5$, and after $H_1$ because $5>4$. Player 1 then compares payoffs $1,2,3$ and chooses $H_1$. The unique subgame-perfect equilibrium is $(H_1,DDD)$, with payoffs $(3,5)$.
+
+The other pure Nash equilibrium $(M_1,DDU)$ is not subgame perfect. Its off-path instruction to play $U_2$ after $H_1$ is an incredible threat because Player 2 would choose $D_2$ in that subgame.
 
 ### Beliefs at information sets
 
@@ -495,6 +945,24 @@ Always hold $Q_{-i}$ fixed when differentiating with respect to $q_i$, and apply
 
 ### Worked example: 2026 Midterm Question 3 (Parts 3.1–3.5)
 
+> **Original question**
+
+**3 Duopoly**
+
+Let begin by considering a Cournot duopoly. Each firm $i$ has the cost function $C(q_i)=q_i^2$. Market inverse $P(Q)=20-Q$.
+
+**3.1** Write the profit of the arbitrary firm $i$.
+
+**3.2** Find the best response function for firm $i$ and graph it on the $q_i\times q_j$ plane.
+
+**3.3** Find the Cournot equilibrium quantity $q^c$ and market price $p^c=P(2q^c)$
+
+**3.4** Graph the market outcome on the $p\times Q$ plane.
+
+**3.5** Find an expression for the each firm’s profits, the Consumer Surplus (CS),Total Surplus (TS) and Dead weight Loss (DWL).
+
+> **Walkthrough**
+
 Two firms face inverse demand $P(Q)=20-Q$, with cost $C(q_i)=q_i^2$ (marginal cost $MC_i(q_i)=2q_i$).
 
 - **3.1 Profit of arbitrary firm $i$:** With $Q=q_1+q_2$,
@@ -521,11 +989,41 @@ Two firms face inverse demand $P(Q)=20-Q$, with cost $C(q_i)=q_i^2$ (marginal co
 
 *(Parts 3.6a and 3.6b comparing Cournot with perfect competition and a fixed endowment $q^c=4$ are worked out in full in Chapter 6.)*
 
+> **What to write**
+
+**3.1** $\pi_i(q_i,q_j)=(20-q_i-q_j)q_i-q_i^2$.
+
+**3.2** $\partial\pi_i/\partial q_i=20-q_j-4q_i$ and $\partial^2\pi_i/\partial q_i^2=-4$, so $BR_i(q_j)=\max\{0,(20-q_j)/4\}$. On axes $(q_1,q_2)$ draw Firm 1’s line from $(0,20)$ to $(5,0)$ and Firm 2’s line from $(0,5)$ to $(20,0)$. Each continues along the axis where its own output is zero. Mark $(4,4)$.
+
+**3.3** $q^c=(20-q^c)/4$, so $q^c=4$ per firm, $Q^c=8$, and $p^c=12$.
+
+**3.4** Put $Q$ horizontally and $p$ vertically. Draw $p=20-Q$ and label Cournot at $(8,12)$. Mark industry $MC=Q$, with $MC=8$ at $Q=8$ and competitive benchmark $(10,10)$. Shade the triangle between demand and marginal cost for $8\le Q\le10$.
+
+**3.5** Each firm earns $\pi_i^c=12(4)-4^2=32$. Then $CS=\frac12(20-12)8=32$, $PS=2(32)=64$, and $TS=96$. The lost-surplus triangle is $DWL=\frac12(10-8)(12-8)=4$.
+
 ### Worked examples: Problem Set 3 — Cournot with quadratic cost (Q1–Q2)
 
 Problem Set 3 uses $P(Q)=200-Q$ and $C(q_i)=cq_i^2/2$ ($c>0$, so $MC_i(q_i)=cq_i$). Part 1 solves $n=2$ firms (`1.a`–`1.e`); Part 2 solves general $n$ firms (`2.a`–`2.e`). *(Setting $n=2$ in Part 2 recovers Part 1; replacing $200$ by $20$ and setting $c=2$ recovers Midterm Q3.)*
 
 #### Part 1 (1.a–1.e): Basic Cournot duopoly ($n=2$)
+
+> **Original question**
+
+**1 Basic Cournot duopoly**
+
+Let begin by considering a Cournot duopoly. Each firm $i$ has the cost function $C(q_i)=cq_i^2/2$, where $c>0$. Market inverse $P(Q)=200-Q$.
+
+**1.a** Write the profit of the arbitrary firm $i$.
+
+**1.b** Find the best response function for firm $i$ and graph it on the $q_i\times q_j$ plane.
+
+**1.c** Find the Cournot equilibrium quantity $q^c$ and market price $p^c=P(2q^c)$.
+
+**1.d** Graph the market outcome on the $p\times Q$ plane.
+
+**1.e** Find an expression for the each firm's profits, the Consumer Surplus (CS), Total Surplus (TS) and Dead weight Loss (DWL).
+
+> **Walkthrough**
 
 - **1.a Profit:** $\pi_i(q_i,q_j)=(200-q_i-q_j)q_i-\frac{c}{2}q_i^2$.
 - **1.b Best response and graph:** $\partial^2\pi_i/\partial q_i^2=-(2+c)<0$, so FOC is sufficient:
@@ -542,7 +1040,49 @@ Problem Set 3 uses $P(Q)=200-Q$ and $C(q_i)=cq_i^2/2$ ($c>0$, so $MC_i(q_i)=cq_i
     $$DWL=TS^*-TS=40000\frac{(3+c)^2-(4+c)(2+c)}{(2+c)(3+c)^2}=\frac{40000}{(2+c)(3+c)^2}.$$
   *(Quick check at $c=2$: $q^c=40, p^c=120, \pi^c=3200, CS=3200, TS=9600, TS^*=10000, DWL=400$—exactly $10\times$ quantities and $100\times$ surpluses of Midterm Q3.)*
 
+> **What to write**
+
+**1.a** Let $Q=q_i+q_j$. Then
+$$\pi_i(q_i,q_j)=(200-q_i-q_j)q_i-\frac c2q_i^2.$$
+
+**1.b** Hold $q_j$ fixed. Since $\partial^2\pi_i/\partial q_i^2=-(2+c)<0$, the first-order condition gives the maximum:
+$$200-2q_i-q_j-cq_i=0,\qquad BR_i(q_j)=\max\left\{\frac{200-q_j}{2+c},0\right\}.$$
+Draw $q_j$ on the vertical axis and $q_i$ on the horizontal axis. Firm $i$'s best response joins $(200/(2+c),0)$ to $(0,200)$. Firm $j$'s best response is the mirror line. Their intersection is the Cournot equilibrium. If restricting attention to the positive-output portion, the first line's slope is $-(2+c)$ in this plotting convention.
+
+**1.c** By symmetry, put $q_i=q_j=q^c$ in the best response:
+$$(2+c)q^c=200-q^c,\quad q^c=\frac{200}{3+c},\quad Q^c=\frac{400}{3+c},\quad p^c=\frac{200(1+c)}{3+c}.$$
+
+**1.d** Draw inverse demand $p=200-Q$ and industry supply $p=cQ/2$. Mark Cournot at $(Q^c,p^c)$. Their intersection is the efficient point:
+$$Q^*=\frac{400}{2+c},\qquad p^*=\frac{200c}{2+c}.$$
+Label $Q^c<Q^*$, consumer surplus above $p^c$, producer surplus between $p^c$ and supply up to $Q^c$, and deadweight loss between demand and supply from $Q^c$ to $Q^*$.
+
+**1.e** Each firm earns
+$$\pi_i^c=q^c\left(p^c-\frac c2q^c\right)=\frac{20000(2+c)}{(3+c)^2}.$$
+There are two firms. Thus
+$$CS=\frac12(200-p^c)Q^c=\frac{80000}{(3+c)^2},\qquad TS=CS+2\pi_i^c=\frac{40000(4+c)}{(3+c)^2}.$$
+Efficient total surplus is $TS^*=\frac12(200)Q^*=\frac{40000}{2+c}$. Therefore
+$$DWL=TS^*-TS=\frac{40000}{(2+c)(3+c)^2}.$$
+Check at $c=2$: $q^c=40$, $p^c=120$, $\pi_i=3200$, $CS=3200$, $TS=9600$, and $DWL=400$.
+
 #### Part 2 (2.a–2.e): $n$-firm Cournot oligopoly
+
+> **Original question**
+
+**2 Basic Cournot oligopoly**
+
+Let now consider a Cournot oligopoly with $n$ firms. Each firm $i$ has the cost function $C(q_i)=cq_i^2/2$, where $c>0$. Market inverse $P(Q)=200-Q$.
+
+**2.a** Write the profit of the arbitrary firm $i$.
+
+**2.b** Find the best response function for firm $i$ and graph it on the $q_i\times Q_{-i}$ plane.
+
+**2.c** Find the Cournot equilibrium quantity $q^c$ and market price $p^c=P(nq^c)$.
+
+**2.d** Graph the market outcome on the $p\times Q$ plane.
+
+**2.e** Find an expression for the each firm's profits, the Consumer Surplus (CS), Total Surplus (TS) and Dead weight Loss (DWL).
+
+> **Walkthrough**
 
 - **2.a Profit:** With $Q_{-i}=\sum_{j\neq i}q_j$, $\pi_i(q_i,Q_{-i})=(200-q_i-Q_{-i})q_i-\frac{c}{2}q_i^2$.
 - **2.b Best response and $q_i\times Q_{-i}$ graph:** Identical algebra gives
@@ -561,12 +1101,55 @@ Problem Set 3 uses $P(Q)=200-Q$ and $C(q_i)=cq_i^2/2$ ($c>0$, so $MC_i(q_i)=cq_i
 
 ![PS3 Q1–Q2 best-response symmetry intersection and market surplus/DWL diagram (illustrated for $c=1, n=3$).](Figures/PS3_Q1_Q2_Cournot.png)
 
+> **What to write**
+
+**2.a** Let $Q_{-i}=\sum_{j\ne i}q_j$ be the combined output of the other firms. Then
+$$\pi_i(q_i,Q_{-i})=(200-q_i-Q_{-i})q_i-\frac c2q_i^2.$$
+
+**2.b** Differentiate with respect to $q_i$ while holding $Q_{-i}$ fixed. The profit is strictly concave:
+$$200-Q_{-i}-(2+c)q_i=0,\qquad BR_i(Q_{-i})=\max\left\{\frac{200-Q_{-i}}{2+c},0\right\}.$$
+On the $q_i\times Q_{-i}$ plane, put $q_i$ on the horizontal axis and $Q_{-i}$ on the vertical axis. Draw the positive segment from $(200/(2+c),0)$ to $(0,200)$. Mark the symmetry ray $Q_{-i}=(n-1)q_i$. The intersection is the symmetric equilibrium.
+
+**2.c** At a symmetric equilibrium, $Q_{-i}=(n-1)q^c$. Substituting in the best response yields
+$$q^c=\frac{200}{n+1+c},\qquad Q^c=nq^c=\frac{200n}{n+1+c},\qquad p^c=200-Q^c=\frac{200(1+c)}{n+1+c}.$$
+
+**2.d** Draw demand $p=200-Q$ and industry supply $p=cQ/n$. Their intersection, the efficient quantity and price, are
+$$Q^*=\frac{200n}{n+c},\qquad p^*=\frac{200c}{n+c}.$$
+Mark Cournot at $(Q^c,p^c)$ and label $Q^c<Q^*$. Show consumer surplus, producer surplus, and the deadweight-loss triangle between demand and supply from $Q^c$ to $Q^*$.
+
+**2.e** Per-firm Cournot profit and consumer surplus are
+$$\pi_i^c=q^c\left(p^c-\frac c2q^c\right)=\frac{20000(2+c)}{(n+1+c)^2},\qquad CS=\frac12(Q^c)^2=\frac{20000n^2}{(n+1+c)^2}.$$
+Aggregate profit is $n\pi_i^c$, so
+$$TS=CS+n\pi_i^c=\frac{20000n(n+2+c)}{(n+1+c)^2}.$$
+At the efficient quantity, total surplus is
+$$TS^*=\frac12(200)Q^*=\frac{20000n}{n+c}.$$
+Subtracting gives
+$$DWL=TS^*-TS=\frac{20000n}{(n+c)(n+1+c)^2}.$$
+
 ### Constant marginal cost (quick formula reference)
 
 If $P(Q)=a-bQ$ ($b>0$) and constant unit cost $c<a$ for $n$ symmetric firms, $\pi_i=(a-c-bQ_{-i}-bq_i)q_i$ gives $BR_i=\max\{\frac{a-c-bQ_{-i}}{2b},0\}$ and
 $$q^c=\frac{a-c}{b(n+1)},\qquad Q^c=\frac{n(a-c)}{b(n+1)},\qquad P^c=c+\frac{a-c}{n+1},\qquad DWL=\frac{(a-c)^2}{2b(n+1)^2}.$$
 
 ### Worked example: Problem Set 3 — differentiated Cournot (Q3)
+
+> **Original question**
+
+**3 Cournot with Product Differentiation**
+
+Take the inverse demand system
+$$P_1(q_1,q_2)=18-q_1-\gamma q_2,\qquad P_2(q_2,q_1)=18-q_2-\gamma q_1.$$
+Assume both firms have NO COST of production. Now let us look at the Cournot solution for general $\gamma$ between zero an one.
+
+**2.a** Write out each firm's profit function and label them $\Pi_1(\gamma)$ and $\Pi_2(\gamma)$.
+
+**2.b** Find each firm's best response function by solving $\frac{\partial\Pi_1(\gamma)}{\partial q_1}=0$ for $q_1^\gamma(q_2)$ and $\frac{\partial\Pi_2(\gamma_2,\gamma_1)}{\partial q_2}=0$ for $q_2^\gamma(q_1)$.
+
+**2.c** Graph the best response functions of the firms' on $q_1\times q_2$ space.
+
+**2.d** Find the equilibrium quantities and prices and label them $q_1(\gamma)$, $p_1(\gamma)$ and $q_2(\gamma)$, $p_2(\gamma)$.
+
+> **Walkthrough**
 
 *(Labeled 2.a–2.d in the prompt; 3.a–3.d here.)* Two firms have zero production cost ($C_i=0$) and differentiated inverse demands for $\gamma\in[0,1]$:
 $$P_1(q_1,q_2)=18-q_1-\gamma q_2,\qquad P_2(q_2,q_1)=18-q_2-\gamma q_1.$$
@@ -584,7 +1167,55 @@ $$P_1(q_1,q_2)=18-q_1-\gamma q_2,\qquad P_2(q_2,q_1)=18-q_2-\gamma q_1.$$
   $$q_1(\gamma)=q_2(\gamma)=\frac{18}{2+\gamma},\qquad p_1(\gamma)=p_2(\gamma)=18-(1+\gamma)\frac{18}{2+\gamma}=\frac{18}{2+\gamma},\qquad \Pi_i(\gamma)=\frac{324}{(2+\gamma)^2}.$$
   Closer substitution (larger $\gamma$) intensifies competition and lowers quantity, price, and profit (from $q=p=9, \Pi=81$ at $\gamma=0$ down to $q=p=6, \Pi=36$ at $\gamma=1$).
 
+> **What to write**
+
+**2.a** With zero production costs,
+$$\Pi_1(\gamma)=(18-q_1-\gamma q_2)q_1,\qquad \Pi_2(\gamma)=(18-q_2-\gamma q_1)q_2.$$
+
+**2.b** Each profit is strictly concave in the firm's own quantity. The first-order conditions give
+$$q_1^\gamma(q_2)=\max\left\{\frac{18-\gamma q_2}{2},0\right\},\qquad q_2^\gamma(q_1)=\max\left\{\frac{18-\gamma q_1}{2},0\right\}.$$
+
+**2.c** Put $q_1$ horizontally and $q_2$ vertically. Firm 1's positive best-response line runs from $(9,0)$ to $(0,18/\gamma)$ when $\gamma>0$. Firm 2's line runs from $(0,9)$ to $(18/\gamma,0)$. They intersect at the symmetric equilibrium. At $\gamma=0$, the reactions are vertical $q_1=9$ and horizontal $q_2=9$.
+
+**2.d** Subtracting the two first-order conditions gives $(2-\gamma)(q_1-q_2)=0$. Since $0\le\gamma\le1$, the equilibrium is symmetric. Substitute $q_1=q_2=q$ into a first-order condition:
+$$q_1(\gamma)=q_2(\gamma)=\frac{18}{2+\gamma},\qquad p_1(\gamma)=p_2(\gamma)=18-(1+\gamma)\frac{18}{2+\gamma}=\frac{18}{2+\gamma}.$$
+If profits are also reported, $\Pi_i(\gamma)=324/(2+\gamma)^2$. At $\gamma=0$ each firm acts as a monopolist, earning $q=p=9$. At $\gamma=1$, the products are perfect substitutes in this demand system, with $q=p=6$. Larger $\gamma$ lowers quantity, price, and profit.
+
 ### Worked example: Problem Set 3 — Bertrand with increasing marginal cost (Q4)
+
+> **Original question**
+
+**4 Price competition**
+
+Suppose that thre are 2 firms in a Bertrand oligopoly with homogenous products. Each firm $i$ has th cost of production $c(q_i)=q_i^2/2$. The industry demand function is the rectangle
+$$D(p)=\begin{cases}0 & p>10,\\10 & p\le10.\end{cases}$$
+The if firms price the same then demand is split evenly. Each firm $i$ has th cost of production $c(q_i)=q_i^2/2$. Based on this cost structure a firm will never supply more than their supply function $s(p_i)=p_i$. using this fact we can construct residual demand and firm profit. Firm profit is the piecewise function for prices in the interval $[0,10]$ (I have done all the work for you here):
+$$
+\pi_i(p_i,p_j)=
+\begin{cases}
+p_i\min\{p_i,10-p_j\}-\big(\min\{p_i,10-p_j\}\big)^2/2 & p_i>p_j,\\
+5p_i-12.5 & p_i=p_j>5,\\
+p_i^2/2 & p_i=p_j\le5,\\
+p_i^2/2 & p_i<p_j.
+\end{cases}
+$$
+
+**1.** Because for most prices $p_j$ the best response is not well-defined, instead find the argument of the supremum of the profit responding to the other firm's price. Formally find
+$$\phi(p_j)=\arg\sup_{p_i\in[0,10]}\pi_i(p_i,p_j).$$
+
+**2.** Make a formal argument that symmetric prices cannot be a pure strategy Nash equilibrium.
+
+**3.** Make a formal argument that asymmetric prices cannot be a pure strategy Nash equilibrium.
+
+**4.** Use your result from 1 to find the bound of best response prices.
+
+**5.** Solve for the mixed strategy equilibrium using pricing bounds using the answer to 1.
+
+**6.** Solve for the Nash Equilibrium Mixed strategies.
+
+**7.** Calculate the Nash equilibrium expected profits.
+
+> **Walkthrough**
 
 Two firms set prices $p_i\in[0,10]$ simultaneously for a homogeneous good with cost $c(q_i)=q_i^2/2$, rectangular industry demand $D(p)=10$ for $p\le 10$ (and $0$ for $p>10$), and capacity-constrained supply $s(p_i)=p_i$ (since $MC_i=q_i$). The prompt provides the exact piecewise profit function on $[0,10]$:
 $$\pi_i(p_i,p_j)=\begin{cases}
@@ -643,6 +1274,29 @@ p_i^2/2 & \text{if } p_i<p_j.
    $$E[\pi_i]=k=\frac{\underline p^2}{2}\approx\frac{6.602^2}{2}\approx 21.79\ \text{per firm}.$$
    *(Benchmark check: competitive price-taking at $p=5$ yields $12.5$ per firm; joint monopoly at $p=10$ splitting $10$ units yields $37.5$ per firm. Mixed Bertrand pricing lies strictly in between.)*
 
+> **What to write**
+
+**1.** Undercutting approaches profit $p_j^2/2$, while pricing at 10 earns $(100-p_j^2)/2$ for $p_j<10$. Matching above 5 yields $5p_j-12.5<p_j^2/2$. The maximizing price is 10 if $p_j\le5\sqrt2$. Above $5\sqrt2$, no pure maximizer exists and the supremum is approached at $p_j^-$.
+
+**2.** At equal prices $p\le5$, raising price to 10 strictly improves on $p^2/2$. At equal prices $p>5$, a small undercut is profitable since $p^2/2-(5p-12.5)=(p-5)^2/2>0$. No symmetric pure equilibrium exists.
+
+**3.** At unequal prices, the lower-priced firm can raise its price while remaining strictly below its rival and strictly increase profit $p_{\mathrm{low}}^2/2$. No asymmetric pure equilibrium exists.
+
+**4.** Pure supremum-response prices are bounded by $5\sqrt2$ and 10. At the threshold 10 attains the supremum, while undercutting only approaches it.
+
+**5.** The symmetric continuous equilibrium has support $[\underline p,10]$, with $\underline p\approx6.602$. Equating profits at the endpoints gives $k=\underline p^2/2=(100-E[X^2])/2$ for rival price $X$.
+
+**6.** For $p$ in the support, indifference requires
+$$
+\int_{\underline p}^{p}\left[p(10-x)-(10-x)^2/2\right]\,dF(x)
++\big(1-F(p)\big)p^2/2=k.
+$$
+Differentiating yields $2t^2 S''+6t S'+S=0$ for $t=p-5$ and $S=1-F$. The conditions $F(\underline p)=0$, $F(10)=1$ and $\underline p=2(\underline p-5)^2F'(\underline p)$ give
+$$F(p)=1-C\left[5^{\sqrt2}(p-5)^{-1-1/\sqrt2}-(p-5)^{-1+1/\sqrt2}\right],$$
+with $C\approx0.2869$. The CDF is zero below $\underline p$ and one above 10. Prices below support earn $p^2/2<k$.
+
+**7.** Expected profit per firm is $k=\underline p^2/2\approx21.79$.
+
 > **Try it.** With $n=3$, $c=1$, and $P=200-Q$, find each firm’s equilibrium output and the price.
 >
 > **Answer.** $q^c=200/(3+1+1)=40$, so $Q^c=120$ and $p^c=80$.
@@ -671,6 +1325,14 @@ An allocation is **Pareto efficient** if no feasible reallocation makes someone 
 
 ### Worked example: 2026 Midterm Question 3 (Parts 3.6a and 3.6b)
 
+> **Original question**
+
+**3.6** Use the numbers you calculated in 3.5 to compared to the perfect competition outcome to evaluate efficiency and equity in the market.
+
+**3.6** Now suppose that instead of firm’s producing $q^c$, they are instead endowed with $q^c$ and have willingness to sell per unit if weakly less than $2q^c$. How does this change your evaluation of efficiency and equity in the market?
+
+> **Walkthrough**
+
 Recall from Chapter 5 that under $P(Q)=20-Q$ and $C(q_i)=q_i^2$, the Cournot outcome is $q^c=4$, $Q^c=8$, $p^c=12$, with $CS^c=32$, $\pi_i^c=32$, $PS^c=64$, $TS^c=96$, and $DWL=4$.
 
 #### 3.6 (First part): Compare Cournot with perfect competition
@@ -693,6 +1355,12 @@ Now suppose instead of choosing production, the two firms are each **endowed** w
 - **Efficiency evaluation:** **Efficient ($DWL=0$)!** Unlike the production problem, no additional units exist to be made beyond the endowment $Q=8$. Every mutually beneficial exchange between holders with $WTS\le 8$ and buyers with $WTP\ge 12$ occurs, so total surplus $96$ achieves the maximum feasible gains from trade given the endowment.
 - **Equity evaluation:** Although distribution matches the Cournot numbers ($CS=32, PS=64$, favoring sellers over buyers relative to competitive production's $50/50$), the source of the asymmetry is initial endowment scarcity rather than strategic withholding.
 
+> **What to write**
+
+**3.6 (first).** Competitive supply is $Q=p$, so $20-Q=Q$ gives $(Q^*,p^*)=(10,10)$. Then $(CS^*,PS^*,TS^*)=(50,50,100)$, compared with $(32,64,96)$ under Cournot. Competition gains 4 in total surplus. Consumers gain 18 and producers lose 14. This redistribution alone gives no ranking without an equity criterion.
+
+**3.6 (second).** There are only $2q^c=8$ units available. The last unit is worth $20-8=12$ to buyers, which exceeds the stated upper bound of 8 on seller willingness to sell. Trading all 8 realizes every feasible gain, so $DWL=0$ relative to this endowment. The gap between 8 and the old competitive quantity of 10 was a production opportunity in the earlier model. The split of surplus in the endowment case depends on the trading price and seller valuations.
+
 > **Try it.** If an equilibrium is Pareto efficient, must it be equitable?
 >
 > **Answer.** No. Pareto efficiency rules out a feasible Pareto improvement, but does not compare how evenly the resulting benefits are distributed.
@@ -712,6 +1380,18 @@ $$\frac{\pi_C}{1-\beta}\ge\pi_D+\frac{\beta\pi_N}{1-\beta}\quad\Longleftrightarr
 Equivalently, immediate cheating gain $\pi_D-\pi_C$ must not exceed discounted future punishment loss $\frac{\beta}{1-\beta}(\pi_C-\pi_N)$.
 
 ### Worked example: Problem Set 4, Part 2 — repeated Cournot collusion
+
+> **Original question**
+
+**2 Incentives and Collusion**
+
+Suppose that their are $n$ firms in a Cournot oligopoly. The firms choose quantities in a infinitely repeated game. Each period the inverse demand is $P(Q)=20-Q$. Each firm has a constant marginal cost of 2. All firms share a common discount factor of $0<\beta<1$.
+
+**1.a** Suppose that $n=2$, find the critical discount facor for collusion at the monopoly price. (Assume punishment for defection is done by way of infinite reversion to the 1- shot Cournot Nash equilibrium play each period.)
+
+**1.b** Find the critical discount factor for collusion at the monopoly price as a function of $n$. (Assume punishment for defection is done by way of infinite reversion to the 1- shot Cournot Nash equilibrium play each period.)
+
+> **Walkthrough**
 
 **Setup.** $n$ firms play infinitely repeated Cournot with $P(Q)=20-Q$, constant marginal cost $MC=2$, common discount factor $\beta\in(0,1)$, target monopoly price, and grim-trigger reversion to one-shot Cournot Nash play.
 
@@ -740,6 +1420,17 @@ First compute the single-period monopoly benchmark and general best response:
    Factoring out $\frac{81(n-1)^2}{4n^2}$ for $n\ge 2$ yields
    $$\beta^*(n)=\frac{(n+1)^2}{(n+1)^2+4n}=\frac{(n+1)^2}{n^2+6n+1}.$$
    Check $n=2$: $\frac{9}{4+12+1}=\frac{9}{17}$. As $n$ grows, each firm’s cartel quota shrinks while temptation grows, so $\beta^*(n)$ increases toward $1$ and collusion becomes harder to sustain.
+
+> **What to write**
+
+**1.a Duopoly.** The cartel maximizes $(18-Q)Q$, so $Q^M=9$, $P^M=11$, and each firm’s equal quota is $9/2$. Thus $\pi_C=(11-2)(9/2)=81/2$.
+
+Given the rival’s quota, the best response is $q_i=(18-q_j)/2$, so the deviation output is $q_D=(18-9/2)/2=27/4$ and $\pi_D=q_D^2=729/16$. In the one-shot Cournot equilibrium $q_N=(18-q_N)/2$, giving $q_N=6$ and $\pi_N=36$. Compare the streams:
+$$\frac{\pi_C}{1-\beta}\ge\pi_D+\frac{\beta\pi_N}{1-\beta}\quad\Longleftrightarrow\quad \beta\ge\frac{\pi_D-\pi_C}{\pi_D-\pi_N}=\frac9{17}.$$
+
+**1.b General $n\ge2$.** Each firm’s cartel quota is $q_C=9/n$, so $\pi_C=81/n$. A deviator best responds to rivals’ quota $9(n-1)/n$, giving $q_D=9(n+1)/(2n)$ and $\pi_D=81(n+1)^2/(4n^2)$. In punishment, symmetry and the Cournot best response give $q_N=18/(n+1)$ and $\pi_N=324/(n+1)^2$. Substituting in the same condition and canceling $(n-1)^2$ gives
+$$\beta^*(n)=\frac{(n+1)^2}{n^2+6n+1}.$$
+Collusion is sustainable for $\beta\ge\beta^*(n)$. For $n=2$ this gives $9/17$. The punishment is credible because every firm is best responding in the one-shot Cournot Nash equilibrium.
 
 ### Finite repetition, Bertrand collusion, and entry
 
@@ -771,6 +1462,40 @@ Suppose a used car is high quality with probability $1/2$ and low quality with p
 4. High-quality cars exit; only low-quality cars remain and trade at prices in $[3{,}000,4{,}000]$. This is **adverse selection**: hidden types drive high-value trades out of the market.
 
 ### Worked example: Problem Set 4, Part 4 — Bayesian game (2.11–2.14)
+
+> **Original question**
+
+**4 Incomplete Information**
+
+**2.11** Define formally a Bayesian game and the concept of Bayesian Nash Equilibrium.
+
+Consider a the *simultaneous* move game. There are two players 1 and 2, where $i$ is used to refer to the arbitrary player. Each player $i$ has two possible actions $h_i$ and $t_i$. Player 1 has the same payoffs:
+
+$$
+\begin{aligned}
+\pi_1(h_1,h_2)&=\pi_1(t_1,t_2)=4\\
+\pi_1(t_1,h_2)&=\pi_1(h_1,t_2)=1
+\end{aligned}
+$$
+
+. Player 1 has incomplete information about player 2’s type $\theta_2\in\{1,2\}$. The probability that player 2 is type 1 is denoted by $\mu\in[0,1]$, while the probability of type 2 is $1-\mu$. The type based payoff of player 2 are
+
+$$
+\begin{aligned}
+\pi_2(h_1,h_2,1)&=0 & \pi_2(h_1,h_2,2)&=2\\
+\pi_2(t_1,t_2,1)&=0 & \pi_2(t_1,t_2,2)&=2\\
+\pi_2(t_1,h_2,1)&=2 & \pi_2(t_1,h_2,2)&=0\\
+\pi_2(h_1,t_2,1)&=2 & \pi_2(h_1,t_2,2)&=0
+\end{aligned}
+$$
+
+**2.12** Draw the game tree for this game.
+
+**2.13** Find the set of strategies and write the Normal form of this game.
+
+**2.14** Solve for the Nash equilibrium of the normal form for all $\mu\in[0,1]$,
+
+> **Walkthrough**
 
 #### 2.11 Formal definitions (Bayesian game and Bayesian Nash equilibrium)
 
@@ -838,6 +1563,40 @@ Let $x=\Pr(h_1)$, $y=\Pr(h_2\mid\theta_2=1)$, and $z=\Pr(h_2\mid\theta_2=2)$.
 | $\mu=1$ | $(x,y)=(1/2,1/2)$, with $z\in[0,1]$ arbitrary |
 
 *(When $x=1/2$, any probability distribution over $\{HH,HT,TH,TT\}$ inducing marginals $(y,z)$ with $r=1/2$—for instance $50/50$ over $HH$ and $TT$ giving $y=z=1/2$—works.)*
+
+> **What to write**
+
+**2.11 Definitions.** A Bayesian game specifies players $N$, actions $A_i$, types $\Theta_i$, a common prior $\rho$ over type profiles, and payoffs $u_i(a;\theta)$. A pure strategy maps each own type to an action. A Bayesian Nash equilibrium requires every positive-probability type to choose an action maximizing its interim expected payoff, given its beliefs and the other players’ type-contingent strategies.
+
+**2.12 Game tree.** Nature first draws Player 2’s type, type 1 with probability $\mu$ and type 2 with probability $1-\mu$. At each type branch Player 1 chooses $h_1$ or $t_1$, without observing the type. Player 2 then chooses $h_2$ or $t_2$ at the simultaneous move. Connect Player 1’s nodes across types in a single information set. For each of Player 2’s types, connect its nodes across Player 1’s actions in one type-specific information set. Terminal payoff pairs in order $(u_1,u_2)$ are shown below.
+
+| Type | $(h_1,h_2)$ | $(h_1,t_2)$ | $(t_1,h_2)$ | $(t_1,t_2)$ |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | $(4,0)$ | $(1,2)$ | $(1,2)$ | $(4,0)$ |
+| 2 | $(4,2)$ | $(1,0)$ | $(1,0)$ | $(4,2)$ |
+
+**2.13 Strategies and ex ante normal form.** Player 1 has $S_1=\{h_1,t_1\}$. Player 2 has a complete contingent plan for the two types, so $S_2=\{HH,HT,TH,TT\}$, with the first letter for type 1 and second for type 2. Weight payoffs by the prior before anyone knows the draw:
+
+| $S_1$ / $S_2$ | $HH$ | $HT$ | $TH$ | $TT$ |
+| --- | ---: | ---: | ---: | ---: |
+| $h_1$ | $(4,2(1-\mu))$ | $(1+3\mu,0)$ | $(4-3\mu,2)$ | $(1,2\mu)$ |
+| $t_1$ | $(1,2\mu)$ | $(4-3\mu,2)$ | $(1+3\mu,0)$ | $(4,2(1-\mu))$ |
+
+For example, $(h_1,HT)$ yields $(4,0)$ in type 1 and $(1,0)$ in type 2, so its ex ante payoff is $(4\mu+1(1-\mu),0)=(1+3\mu,0)$.
+
+**2.14 All equilibria.** Let $x=\Pr(h_1)$, $y=\Pr(h_2\mid\theta_2=1)$ and $z=\Pr(h_2\mid\theta_2=2)$. Write $r=\mu y+(1-\mu)z$ for the unconditional probability Player 1 faces $h_2$. The payoff differences are
+$$u_1(h_1)-u_1(t_1)=3(2r-1),\qquad u_2(h_2\mid1)-u_2(t_2\mid1)=2(1-2x),\qquad u_2(h_2\mid2)-u_2(t_2\mid2)=2(2x-1).$$
+Therefore Player 2 uses $HT$ if $x<1/2$, $TH$ if $x>1/2$, and each type can mix if $x=1/2$. Player 1 chooses $h_1$ if $r>1/2$, $t_1$ if $r<1/2$, and may mix if $r=1/2$. Combining these best responses gives:
+
+| Prior | All equilibria |
+| --- | --- |
+| $\mu=0$ | $(x,z)=(0,0),(1,1),(1/2,1/2)$, with $y$ arbitrary |
+| $0<\mu<1/2$ | $(t_1,HT)$, $(h_1,TH)$, and any $x=1/2$ with $r=1/2$ |
+| $\mu=1/2$ | $HT$ for $x<1/2$, $TH$ for $x>1/2$, and $y+z=1$ at $x=1/2$ |
+| $1/2<\mu<1$ | Any $x=1/2$ and $r=1/2$ |
+| $\mu=1$ | $(x,y)=(1/2,1/2)$, with $z$ arbitrary |
+
+At boundary priors the zero-probability type’s action is unrestricted. For every prior, $x=y=z=1/2$ gives an equilibrium. At $\mu=1/2$ there are also equilibria with $0<x<1$ and $x\ne1/2$ in which Player 2 uses one pure plan, as the table shows.
 
 ### Two shorter examples from the notes
 
@@ -924,6 +1683,22 @@ Under tariff $(A,p,\bar q)$, type $i$ chooses $x_i=\min\{\bar q,\max\{a_i-p,0\}\
 
 ### Worked examples: Problem Set 4, Part 3 — two-part tariffs
 
+> **Original question**
+
+**3 Price Discrimination**
+
+Suppose that their are two consumer types: type one has demand $D_1(p)=10-p$, type 2 has demand $D_2(p)=14-p$. There are 40 consumers of type 1 and 20 of type 2. The marginal cost of the monopoly seller is 4. *(The contracts should include A: lump sum cost, p: per-unit charge, and q: a quantity limit.)*
+
+**1.a** Find the best two part tariff(s) for the case of $1^{st}$ degree discrimination.
+
+**1.b** Find the optimal pooling two part tariff.
+
+**1.c** Find the best two part tariff(s) for the case of $2^{nd}$ degree discrimination.
+
+**1.d** Suppose the monopolist cannot differentiate consumers by appearance, but can pay a cost of $f$ and get this information. What is the critical $f$ for which the firm will buy the information?
+
+> **Walkthrough**
+
 #### 1.a First-degree discrimination (types observable)
 
 Maximize total gains $W_i(x)$ by setting price equal to marginal cost ($p=4$, so $x_L=6$ and $x_H=10$), capping at those efficient quantities, and setting the lump-sum fee equal to full surplus $A_i=W_i(x_i)$:
@@ -965,6 +1740,24 @@ Check every pricing/cap regime:
 Observing types raises profit from $\Pi_{\text{second}}=1320$ to $\Pi_{\text{first}}=1720$ before paying cost $f$. Comparing $1720-f\ge 1320$:
 $$f^*=1720-1320=400.$$
 Buy the information if $f<400$, decline if $f>400$, and be indifferent at $f=400$.
+
+> **What to write**
+
+Let $x$ be purchases by one consumer. Inverse demand is $a_i-x$, with $a_L=10$ and $a_H=14$. Total willingness to pay is $V_i(x)=a_ix-x^2/2$. Total surplus before fees is $W_i(x)=V_i(x)-4x=(a_i-4)x-x^2/2$. On tariff $(A,p,\bar q)$, the consumer buys $\min\{\bar q,\max(a_i-p,0)\}$ or declines for utility zero.
+
+**1.a First degree.** Set $p=MC=4$ and cap each observed type at its efficient quantity $x_i=a_i-4$. Set the fee equal to the consumer's total surplus at that quantity:
+$$x_L=6,\quad A_L=W_L(6)=18,\qquad x_H=10,\quad A_H=W_H(10)=50.$$
+Thus the tariffs are $(18,4,6)$ and $(50,4,10)$. Profit is $40(18)+20(50)=1720$. Each type's utility is zero at its assigned plan, so the solution assumes acceptance when indifferent.
+
+**1.b Pooling.** If both types buy the same quantity, the fee is limited by low-type participation and profit is at most $60W_L(6)=1080$. Serving only high types earns at most $20W_H(10)=1000$. For $4\le p\le10$ with a cap covering both demands, let $x=10-p$ be low-type purchases. High-type purchases are $x+4$. Binding low-type participation gives $A=x^2/2$, so total profit is
+$$\Pi(x)=60(x^2/2)+(6-x)(60x+80)=480+280x-30x^2.$$
+The first-order condition gives $x=14/3$, hence $p=16/3$, $\bar q=26/3$, and $A=98/9$. The pooling tariff is $(98/9,16/3,26/3)$ and profit is $\Pi=3400/3$.
+
+**1.c Second degree.** Let $U_L,U_H$ be the net utilities. The high type can imitate the low plan and purchase $x_L$, which yields $4x_L$ more gross value than for the low type. Low-type participation and high-type incentive compatibility require $U_L\ge0$ and $U_H\ge U_L+4x_L$. Therefore
+$$\Pi\le40W_L(x_L)+20W_H(x_H)-80x_L.$$
+Maximizing gives $x_L=4$ and $x_H=10$. Set both per-unit prices to 4 and fees to leave $(U_L,U_H)=(0,16)$: $(A_L,p_L,\bar q_L)=(16,4,4)$ and $(A_H,p_H,\bar q_H)=(34,4,10)$. The low type gets $-16$ from the high plan and declines it. The high type gets 16 from either plan. Assuming ties favor the intended high plan, profit is $40(16)+20(34)=1320$.
+
+**1.d Value of information.** Buying information yields $1720-f$, compared with $1320$ without information. Buy when $1720-f\ge1320$, or $f\le400$. The firm is indifferent at $f=400$.
 
 > **Try it.** Why does the low type buy $x_L=4$ under the second-degree menu instead of its efficient $x=6$?
 >

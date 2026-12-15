@@ -31,10 +31,10 @@ These are your own notes, not an official topic list.
 | Path | Contents |
 | --- | --- |
 | [README.md](README.md) | This file |
-| [Study_Guide.md](Study_Guide.md) | Editable guide with step-by-step solutions, notation, and practice checks |
+| [Study_Guide.md](Study_Guide.md) | Original 2026 midterm and PS1–PS4 prompts, walkthroughs, and concise exam answers |
 | [Study_Guide.pdf](Study_Guide.pdf) | Printable guide with linked chapter navigation |
 | [Practice/Predicted_Final_Questions.pdf](Practice/Predicted_Final_Questions.pdf) | Unofficial five-question practice final based on the topics flagged in review |
-| [Practice/Predicted_Final_Walkthrough.pdf](Practice/Predicted_Final_Walkthrough.pdf) | Worked answer key with Bayesian best responses and both grim-trigger payoff paths |
+| [Practice/Predicted_Final_Walkthrough.pdf](Practice/Predicted_Final_Walkthrough.pdf) | Exact practice prompts, walkthroughs, and what to write for each subpart |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems in PS and midterm style |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made practice |
 | [Announcements/announcements.md](Announcements/announcements.md) | Sources checked for final exam details |
