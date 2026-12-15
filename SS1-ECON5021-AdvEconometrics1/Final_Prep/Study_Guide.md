@@ -301,3 +301,13 @@ Choose the model with the **lowest** value. The Nov 30 announcement asks whether
 
 - **Unit 4 Data Analysis Sample** (`Exercises/Unit 4 Data Analysis Sample v1.pdf`, added to Canvas Dec 14): 13 MCQ. Q1-5 ARCH(1) MLE on GS daily returns; Q6-8 a density f(x|theta) = (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1); Q9-13 exponential MLE, SE, z-test and p-value. Practice files, keys and variants A-C are in [Exam4_Unit4/](Exam4_Unit4/).
 - **Proofs and short answers:** [Proofs/ECON5021_Final_Proofs_Key.pdf](Proofs/ECON5021_Final_Proofs_Key.pdf) lists 28 proofs, derivations and short answers from Lectures 13-20 and the Lecture 14/15 short-answer pages, each with a short answer in blue. [Proofs/ECON5021_Final_Proofs_Questions.pdf](Proofs/ECON5021_Final_Proofs_Questions.pdf) is the blank version.
+
+## Updated Dec 15, 2026: new Unit 4 Data Analysis Sample (20 questions)
+
+- The instructor updated `Exercises/Unit 4 Data Analysis Sample v1.pdf` (same exam ID 26121400001; PDF compiled Dec 15, 12:26 PM PT; 8 pages). It now has **20 MCQ**, and the answer sheet covers 1-20. It replaces the Dec 14 version (13 MCQ), which is kept in git history.
+- Q1-5 ARCH(1) MLE, now on AAPL daily returns, Jul 07, 2024 to Dec 14, 2026: average return; alpha hat; unconditional variance omega/(1 - alpha); day of highest conditional volatility; next-day conditional sd.
+- Q6-9 new density f(x|theta) = sqrt(2)/(theta sqrt(pi)) exp(-x^2/(2 theta^2)), 6 observations: listed theta with the largest log-likelihood; log-likelihood at theta = 3.6; derivative of the log-likelihood at theta = 3.6 (-n/theta + sum(x^2)/theta^3); theta hat = sqrt(mean(x^2)). The old density (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1) is gone.
+- Q10-14 exponential MLE with 5 observations: log-likelihood at lambda = 0.89; lambda hat; SE; z and two-sided p for H0: lambda = 1.5.
+- Q15-20 new: two-component normal mixture on XLE daily returns, Dec 22, 2021 to Dec 15, 2026, component 1 fixed at N(-0.677, 2.85^2): sample average; log-likelihood if all returns come from component 1; pi1 hat; restricted maximum log-likelihood with mu2 = -0.677; LR = 2(LL_ur - LL_r) ~ chi^2(1); most stringent significance level. Fit it with logit(pi1) and log(sigma2) from several starting values.
+- Practice files, keys and self-made variants A-C (same 20 question types and function order) are in [Exam4_Unit4/](Exam4_Unit4/).
+- Question counts: the Dec 10 announcement gives Part A 15 computer MCQ, Part B 2-3 time-series short answers, and Part C 20-25 computer MCQ on maximum likelihood. The Unit 3 sample has 15 questions and the updated Unit 4 sample has 20.

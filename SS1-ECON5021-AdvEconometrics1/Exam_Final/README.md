@@ -42,6 +42,11 @@ Caveats:
   f(x|theta) = (2.1 x theta) x^(2.1-1) (1 - x^2.1)^(theta-1), so theta is the second parameter. In the Unit 4 sample
   f(x|theta) = (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1), so theta is the first. The gradient is therefore
   n/theta + sum(log(1 - x^2.1)).
+- **Update Dec 15, 2026:** the instructor updated the Unit 4 sample (same exam ID, compiled Dec 15, 12:26 PM PT).
+  It now has 20 questions, and its density is f(x|theta) = sqrt(2)/(theta sqrt(pi)) exp(-x^2/(2 theta^2)), which is
+  different again from this sample's density. It also adds an ARCH block on AAPL and a normal-mixture block on XLE.
+  The table above describes the Dec 14 Unit 4 sample (6 pages, 13 questions). The rebuilt Unit 4 practice is in
+  `../Final_Prep/Exam4_Unit4/`. This 19-question set is unchanged and still runs; treat it as extra practice.
 
 ## Files
 
