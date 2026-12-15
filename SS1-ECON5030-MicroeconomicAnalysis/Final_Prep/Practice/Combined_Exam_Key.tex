@@ -1,0 +1,440 @@
+% ECON 5030 predicted final and 2026 midterm with concise model responses.
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=0.95in,right=1.05in,top=1.25in,bottom=0.95in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={ECON 5030 Predicted Final and Midterm Answer Key}}
+
+\definecolor{studentblue}{HTML}{154FA3}
+\pagestyle{myheadings}
+\markright{}
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength\emergencystretch{2em}
+
+\newcommand{\ExamTitle}[2]{%
+  \pdfbookmark[0]{#1}{#2}%
+  \begin{center}
+    {\LARGE #1\par}
+    \vspace{0.45em}
+    Econ 5030
+  \end{center}
+  \vspace{0.3em}%
+}
+
+\newenvironment{ExamQuestions}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{2.42em}%
+    \setlength{\labelsep}{0.48em}%
+    \setlength{\labelwidth}{1.94em}%
+    \setlength{\itemsep}{0.6em}%
+    \setlength{\parsep}{0.2em}%
+    \setlength{\topsep}{0.55em}%
+    \renewcommand{\makelabel}[1]{\textbf{##1}\hfil}%
+  }%
+}{\end{list}}
+
+\newcommand{\ExamQuestion}[3]{%
+  \item[#1]\begin{minipage}[t]{\linewidth}%
+    #2\par\smallskip
+    \begingroup
+      \small\color{studentblue}%
+      \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+      \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+      #3\par
+    \endgroup
+  \end{minipage}%
+}
+
+\newcommand{\ExamGraph}[1]{%
+  \par\nopagebreak[2]\smallskip
+  \noindent\makebox[\linewidth][c]{\csname examgraph:#1\endcsname}\par
+}
+
+% Plot coordinates are scaled to a common 0--20 grid, with each exam's own labels.
+\newcommand{\ReactionSketch}[3]{%
+  \begin{tikzpicture}[x=.245cm,y=.147cm,studentblue,font=\scriptsize,>=stealth]
+    \draw[->] (0,0) -- (22,0) node[right] {$q_1$};
+    \draw[->] (0,0) -- (0,22) node[above] {$q_2$};
+    \draw[semithick] (0,20) -- (5,0);
+    \draw[semithick,dashed] (0,5) -- (20,0);
+    \node[left] at (0,20) {$#1$};
+    \node[below] at (5,0) {$#2$};
+    \node[left] at (0,5) {$#2$};
+    \node[below] at (20,0) {$#1$};
+    \fill (4,4) circle[radius=1.4pt];
+    \draw (8,7.7) -- (4.3,4.6);
+    \node[anchor=west,inner sep=0pt] at (8,7.7) {$(#3,#3)$};
+    \node[right] at (1.3,15.5) {$BR_1$};
+    \node[above] at (15.8,1.25) {$BR_2$};
+  \end{tikzpicture}%
+}
+\expandafter\def\csname examgraph:midterm-br\endcsname{\ReactionSketch{20}{5}{4}}
+\expandafter\def\csname examgraph:practice-br\endcsname{\ReactionSketch{30}{7.5}{6}}
+
+\newcommand{\MarketSketch}[5]{%
+  \begin{tikzpicture}[x=.275cm,y=.171cm,studentblue,font=\scriptsize,>=stealth]
+    \fill[studentblue!14] (8,8) -- (8,12) -- (10,10) -- cycle;
+    \draw[->] (0,0) -- (21.5,0) node[right] {$Q$};
+    \draw[->] (0,0) -- (0,21.5) node[above] {$p$};
+    \draw[semithick] (0,20) -- (20,0);
+    \draw[semithick,dashed] (0,0) -- (20,20) node[above left] {$MC=Q$};
+    \draw[densely dotted] (0,12) -- (8,12) -- (8,0);
+    \draw[densely dotted] (0,10) -- (10,10) -- (10,0);
+    \node[left] at (0,20) {$#1$};
+    \node[left] at (0,12) {$#3$};
+    \node[left] at (0,10) {$#4$};
+    \node[below] at (8,0) {$#2$};
+    \node[below] at (10,0) {$#4$};
+    \fill (8,12) circle[radius=1.4pt];
+    \fill (10,10) circle[radius=1.4pt];
+    \node[anchor=east] at (7.6,12.8) {$C$};
+    \node[anchor=west] at (10.15,10.05) {$E$};
+    \node[above right] at (14.5,6.8) {$P=#1-Q$};
+    \draw (11.0,2.75) -- (8.9,9.4);
+    \node[anchor=west] at (11.0,2.05) {$DWL=#5$};
+  \end{tikzpicture}%
+}
+\expandafter\def\csname examgraph:midterm-market\endcsname{\MarketSketch{20}{8}{12}{10}{4}}
+\expandafter\def\csname examgraph:practice-welfare\endcsname{\MarketSketch{30}{12}{18}{15}{9}}
+
+\newcommand{\BayesBranch}[5]{%
+  \draw (#1,#2) -- node[midway,fill=white,inner sep=0.7pt] {#5} (#3,#4);
+}
+\expandafter\def\csname examgraph:practice-bayes\endcsname{%
+  \begin{tikzpicture}[x=1.18cm,y=.85cm,studentblue,font=\scriptsize]
+    \node[above] at (3.5,3.25) {Nature};
+    \draw[dashed] (1.5,2.18) -- (5.5,2.18)
+      node[midway,above,inner sep=1pt] {Player 1};
+    \BayesBranch{3.5}{3.25}{1.5}{2.18}{\(\theta_2=1,\;3/4\)}
+    \BayesBranch{3.5}{3.25}{5.5}{2.18}{\(\theta_2=2,\;1/4\)}
+    \foreach \offset/\type in {0/1,4/2} {
+      \draw[dashed] ({\offset+.5},1.17) -- ({\offset+2.5},1.17)
+        node[midway,above,inner sep=1pt] {Player 2, type \type};
+      \BayesBranch{\offset+1.5}{2.18}{\offset+.5}{1.17}{\(h_1\)}
+      \BayesBranch{\offset+1.5}{2.18}{\offset+2.5}{1.17}{\(t_1\)}
+      \BayesBranch{\offset+.5}{1.17}{\offset}{.13}{\(h_2\)}
+      \BayesBranch{\offset+.5}{1.17}{\offset+1}{.13}{\(t_2\)}
+      \BayesBranch{\offset+2.5}{1.17}{\offset+2}{.13}{\(h_2\)}
+      \BayesBranch{\offset+2.5}{1.17}{\offset+3}{.13}{\(t_2\)}
+      \foreach \x/\y in {1.5/2.18,.5/1.17,2.5/1.17}
+        \fill ({\offset+\x},\y) circle[radius=1.2pt];
+    }
+    \fill (3.5,3.25) circle[radius=1.3pt];
+    \foreach \x/\payoff in {0/{(5,0)},1/{(2,3)},2/{(2,3)},3/{(5,0)},4/{(5,3)},5/{(2,0)},6/{(2,0)},7/{(5,3)}}
+      \node[below,inner sep=1pt] at (\x,.10) {\(\payoff\)};
+  \end{tikzpicture}%
+}
+
+
+\begin{document}
+
+\ExamTitle{Predicted Final}{predicted-final}
+
+\section{Bayesian game}
+
+\noindent Player 1 and Player 2 choose simultaneously. Player 1 chooses \(h_1\) or \(t_1\). Player 2 has a privately observed type \(\theta_2\in\{1,2\}\) and chooses \(h_2\) or \(t_2\). Nature selects type 1 with probability \(\mu=3/4\) and type 2 with probability \(1/4\). Player 1 knows these probabilities but does not observe Player 2\textquotesingle s type. Payoffs are listed as \((u_1,u_2)\).
+
+Player 1 receives 5 when the action labels match and 2 when they differ. Type 1 of Player 2 receives 3 when the actions differ and 0 when they match. Type 2 receives 3 when they match and 0 when they differ.
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{1.1}{Specify the Bayesian game, including each player\textquotesingle s information and the prior. Draw its game tree and mark the information sets. In one or two sentences, explain why Player 2 must specify a complete plan.}{%
+$N=\{1,2\}$ and $A_i=\{h_i,t_i\}$. Only Player 2 observes $\theta_2\in\{1,2\}$, with common prior $(3/4,1/4)$. Neither observes the other's action. A plan for Player 2 specifies an action for each possible type. Dashed lines join information sets.
+\ExamGraph{practice-bayes}}
+
+\ExamQuestion{1.2}{List both players\textquotesingle{} pure strategies. Construct the ex ante normal form. Show how to calculate at least one cell of expected payoffs.}{%
+$S_1=\{h_1,t_1\}$ and $S_2=\{HH,HT,TH,TT\}$, with the type-1 action first. For example, $(h_1,HT)$ gives $\frac34(5,0)+\frac14(2,0)=(17/4,0)$.
+\[
+\begin{array}{c|cccc}
+ &HH&HT&TH&TT\\ \hline
+h_1 &(5^{\bullet},3/4)&((17/4)^{\bullet},0)&(11/4,3^\star)&(2,9/4)\\
+t_1 &(2,9/4)&(11/4,3^\star)&((17/4)^{\bullet},0)&(5^{\bullet},3/4)
+\end{array}
+\]}
+
+\ExamQuestion{1.3}{Mark all best responses in the ex ante payoff matrix, using separate marks for Player 1 and Player 2. Is there a pure Nash equilibrium?}{%
+The dot marks Player 1's best response in each column. The star marks Player 2's best response in each row. No cell has both, so there is no pure NE.}
+
+\ExamQuestion{1.4}{Find all mixed strategy equilibria at this prior. Let \(x=\Pr(h_1)\), \(y=\Pr(h_2\mid\theta_2=1)\), and \(z=\Pr(h_2\mid\theta_2=2)\). State a concrete equilibrium as probabilities over complete plans, then verify that each player and each positive probability type is choosing a best response.}{%
+Let $r=(3y+z)/4$. Player 1's $h_1$-minus-$t_1$ payoff is $3(2r-1)$. Player 2's $h_2$-minus-$t_2$ payoffs are $3(1-2x)$ for type 1 and $3(2x-1)$ for type 2.
+\[
+\begin{aligned}
+x<\tfrac12 &\implies HT,\ r=\tfrac34 \implies x=1 \quad\text{(contradiction)},\\
+x>\tfrac12 &\implies TH,\ r=\tfrac14 \implies x=0 \quad\text{(contradiction)}.
+\end{aligned}
+\]
+All equilibria have $x=\tfrac12$ and $3y+z=2$, with $0\le y,z\le1$. For example, mix equally over $h_1,t_1$ and equally over $HH,TT$. Then $x=r=\tfrac12$ and every displayed payoff difference is zero.}
+
+\ExamQuestion{1.5}{Briefly explain how the equilibrium condition changes if \(0<\mu<1/2\).}{%
+For $0<\mu<1/2$, $HT$ gives $r=\mu<1/2$ and $TH$ gives $r=1-\mu>1/2$. Thus $(t_1,HT)$ and $(h_1,TH)$ are pure NE. Mixed NE have $x=1/2$ and $\mu y+(1-\mu)z=1/2$.}
+
+\end{ExamQuestions}
+
+\section{First-degree price discrimination}
+
+\noindent A monopolist sells a divisible good to two observable customer types. There are 25 customers of type \(L\) and 15 customers of type \(H\). Each customer of type \(L\) has inverse demand \(P_L(x)=12-x\), and each customer of type \(H\) has inverse demand \(P_H(x)=16-x\), where \(x\) is the amount purchased by one customer. The monopolist\textquotesingle s constant marginal cost is \(MC=4\). A two-part tariff is written \((A,p,\bar q)\), where \(A\) is a fixed entry fee, \(p\) is the price per unit, and \(\bar q\) is a quantity cap.
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{2.1}{For each type, find the efficient quantity and maximum total surplus created by serving one customer. Explain the condition used to find the efficient quantity.}{%
+$P_i(x_i^*)=MC=4$ gives $x_L^*=8$ and $x_H^*=12$. Surplus per buyer is $\tfrac12(12-4)(8)=32$ for $L$ and $\tfrac12(16-4)(12)=72$ for $H$.}
+
+\ExamQuestion{2.2}{The seller observes each customer\textquotesingle s type and may offer different tariffs. Find a tariff for each type that implements its efficient quantity and extracts all available surplus. Show how to choose the per-unit price, the cap, and the fee.}{%
+Set $p=4$, $\bar q_i=x_i^*$, and $A_i$ equal to surplus at that quantity. The tariffs $(A,p,\bar q)$ are $(32,4,8)$ and $(72,4,12)$, leaving each type zero net surplus.}
+
+\ExamQuestion{2.3}{Assume buyers accept when they are indifferent between buying and declining. Calculate the monopolist\textquotesingle s total profit, consumers\textquotesingle{} total surplus, total surplus, and deadweight loss under these tariffs. Explain why the quantities are efficient.}{%
+$\Pi=25(32)+15(72)=1880$, $CS=0$, and $TS=1880$. Each type buys until $P_i(x_i)=MC$, so $DWL=0$.}
+
+\ExamQuestion{2.4}{Now suppose type is hidden and the seller offers the same two tariffs from part 2.2 as a menu. A customer can decline either offer and receives utility zero. At \(p=4\), the utility before the entry fee for a type with inverse demand \(a-x\) who purchases \(x\) units is \(U(x)=\int_0^x(a-q)\,dq-4x\). The intended outcome is that type \(L\) selects its low cap and type \(H\) selects its high cap. Calculate the utility each type gets from its intended tariff and the other type\textquotesingle s tariff. Does this menu separate customers? State any tie assumption needed.}{%
+At $p=4$, $x=\min\{\bar q,a-4\}$. Thus $L$ buys 8 on either plan, and $H$ buys 8 on the low plan or 12 on the high plan. Utilities after fees are
+\[
+\begin{array}{c|ccc}
+ &\text{Low plan}&\text{High plan}&\text{Decline}\\ \hline
+ L&32-32=0&32-72=-40&0\\
+ H&64-32=32&72-72=0&0
+\end{array}
+\]
+If $L$ accepts at zero, both types choose the low plan. $H$ strictly prefers it, so the menu fails to separate.}
+
+\end{ExamQuestions}
+
+\section{Cournot, collusion, and grim trigger}
+
+\noindent Two identical firms choose quantities \(q_1,q_2\ge0\) simultaneously. Market inverse demand is \(P(Q)=30-Q\), where \(Q=q_1+q_2\). Each firm has cost \(C_i(q_i)=q_i^2\).
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{3.1}{Write the one-period game in normal form. Derive each firm\textquotesingle s best response, including the zero-output case. Sketch both best responses in the \((q_1,q_2)\) plane.}{%
+$N=\{1,2\}$, $S_i=[0,\infty)$, and $\pi_i=(30-q_i-q_j)q_i-q_i^2$. With $\pi_i'=30-q_j-4q_i$ and $\pi_i''=-4$, $BR_i(q_j)=\max\{0,(30-q_j)/4\}$.
+\ExamGraph{practice-br}}
+
+\ExamQuestion{3.2}{Find the Cournot Nash quantities, market price, and profit per firm.}{%
+$4q_1+q_2=q_1+4q_2=30\Rightarrow q_1=q_2=6$. Hence $(Q^N,P^N)=(12,18)$ and each firm earns $18(6)-6^2=72$. A zero-output firm would best respond positively to $BR_j(0)=7.5$, ruling out a corner.}
+
+\ExamQuestion{3.3}{The same game now repeats forever. Quantities are publicly observed after each period. Both firms use the same discount factor \(\delta\in(0,1)\). Find the total output that maximizes joint profit and split it equally. Find the profit per firm on that path. Find the best one-period deviation and the resulting profit when exactly one firm cheats.}{%
+Equal splitting minimizes cost at each $Q$. Joint profit is $(30-Q)Q-Q^2/2$, so $30-3Q=0$ gives $Q^M=10$ and $P^M=20$. Each sells 5 and earns $20(5)-5^2=75$. Against 5, $q_D=BR_i(5)=25/4$, giving $\pi_D=(75/4)(25/4)-(25/4)^2=625/8$.}
+
+\ExamQuestion{3.4}{Write a grim-trigger strategy as a rule for both kinds of history: no past deviation and at least one past deviation. Use permanent reversion to one-shot Cournot Nash play. Starting in the period when a firm considers cheating, show both payoff paths and calculate the minimum \(\delta\) for which the cartel is a subgame-perfect Nash equilibrium. Explain why the punishment is credible.}{%
+Play 5 if both have always played 5. After any deviation, play 6 forever.
+\[
+\begin{aligned}
+(75,75,75,\ldots)&:\quad V_C=\frac{75}{1-\delta},\\
+(625/8,72,72,\ldots)&:\quad V_D=\frac{625}{8}+\frac{72\delta}{1-\delta}.
+\end{aligned}
+\]
+$V_C\ge V_D\iff 600\ge625-49\delta\iff\delta\ge25/49$. In punishment, $BR_i(6)=6$ and deviating leaves the continuation unchanged. Thus grim trigger is SPNE exactly when $\delta\ge25/49$.}
+
+\ExamQuestion{3.5}{At \(\delta=1/2\), compare the two present values and decide whether a firm cheats while its rival follows the proposed strategy.}{%
+At $\delta=1/2$, $V_C=150$ and $V_D=625/8+72=150.125$. Cheating gains $1/8$.}
+
+\end{ExamQuestions}
+
+\Needspace{21\baselineskip}
+
+\section{Perfect competition, efficiency, and equity}
+
+\noindent Use the same demand and cost functions as in Question 3. Take as given that the one-period Cournot outcome is \(Q^C=12\) and \(P^C=18\). For the surplus and transfer questions, use one representative buyer with quasilinear preferences and two identical producer-owners. Quasilinear here means a dollar transferred changes that person\textquotesingle s welfare by one dollar without changing their willingness to pay for the good.
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{4.1}{Treat the firms as price takers and derive industry supply from each firm\textquotesingle s cost. Solve for the competitive price and quantity. Sketch demand and industry marginal cost. Label the two market outcomes and shade the deadweight-loss region under Cournot.}{%
+$p=2q_i$ gives $q_i=p/2$, so industry supply is $Q=p$. Then $30-Q=Q$ gives $(Q^*,P^*)=(15,15)$. With Cournot at $(12,18)$, $DWL=\tfrac12(15-12)(18-12)=9$.
+\ExamGraph{practice-welfare}}
+
+\ExamQuestion{4.2}{Calculate consumer surplus, producer surplus, and total surplus under both market structures. Who gains and who loses when the market moves to competition? Is the move itself a Pareto improvement? If costless lump-sum transfers are available, exhibit a transfer that makes all three people strictly better off.}{%
+\[
+\begin{array}{c|ccc}
+ &CS&PS&TS\\ \hline
+ \text{Cournot}&(30-18)12/2=72&18(12)-2(6^2)=144&216\\
+ \text{Competition}&(30-15)15/2=112.5&15(15)-2(7.5^2)=112.5&225
+\end{array}
+\]
+The buyer gains $40.5$ and each owner loses $15.75$, so the move alone is not a Pareto improvement. If the buyer transfers $18$ to each owner, the gains are $(4.5,2.25,2.25)$.}
+
+\ExamQuestion{4.3}{State the first welfare theorem and explain the logic behind it. What can you conclude about Pareto efficiency at a competitive equilibrium? Can you conclude the distribution is equitable? Explain using your results.}{%
+With continuous, locally nonsatiated preferences, every competitive equilibrium allocation is Pareto efficient in the course's competitive model. At equilibrium prices a Pareto improvement would cost more than aggregate income by consumer optimality and local nonsatiation. Feasibility and profit maximization give the opposite bound. Equity needs a separate criterion: here the efficient outcome raises total surplus while lowering producer surplus.}
+
+\ExamQuestion{4.4}{Suppose instead that each seller already holds six units, further production is impossible, and each unit has a reservation value of 12 to its seller. All 12 units sell at 18. Is there a deadweight loss relative to the best feasible allocation of this endowment? Explain what changes about the benchmark.}{%
+The feasible set contains only 12 units. Even the last unit is worth $18>12$, so selling all 12 exhausts the gains from trade and $DWL=0$. Units 13 through 15 were feasible only in the production model.}
+
+\end{ExamQuestions}
+
+\section{The revelation principle}
+
+\noindent One buyer privately values a single unit at \(v_L=2\) or \(v_H=6\), with common prior probabilities \(1/3\) and \(2/3\), respectively. Receiving the good and paying \(t\) gives the buyer utility \(v-t\). Declining gives zero.
+
+The seller offers two messages. \textbf{Pine} gives no unit and charges zero. \textbf{Oak} gives one unit for a payment of 4.
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{5.1}{Identify the type, the available messages, and the outcome rule.}{%
+The private type is $v\in\{2,6\}$ and messages are $\{\text{Pine},\text{Oak}\}$. In (allocation, payment) order, $g(\text{Pine})=(0,0)$ and $g(\text{Oak})=(1,4)$.}
+
+\ExamQuestion{5.2}{Compare Pine, Oak, and declining for each type. Find a pure-strategy Bayesian Nash equilibrium and state who receives the good and what they pay.}{%
+\[
+\begin{array}{c|ccc}
+ &\text{Pine}&\text{Oak}&\text{Decline}\\ \hline
+ v=2&0&-2&0\\
+ v=6&0&2&0
+\end{array}
+\]
+One pure BNE is $s^*(2)=\text{Pine}$ (no unit, no charge) and $s^*(6)=\text{Oak}$ (one unit for 4).}
+
+\ExamQuestion{5.3}{Construct a direct mechanism that reproduces those equilibrium outcomes. Compare truth and a false report for each type.}{%
+Set $g_D(\hat v)=g(s^*(\hat v))$, so reports 2 and 6 give $(0,0)$ and $(1,4)$. Truth versus lying gives $0>-2$ for type 2 and $2>0$ for type 6.}
+
+\ExamQuestion{5.4}{State the Bayesian revelation principle. Is truth-telling Bayesian incentive compatible? Is it dominant-strategy incentive compatible? Explain how having a single buyer affects the comparison.}{%
+Any outcome implemented in a pure BNE can be implemented by truthful reports in a direct BIC mechanism on the prior's support. A false report reproduces an available deviation in the original mechanism. Truth is BIC here and also DSIC, since there are no other reports to condition on.}
+
+\ExamQuestion{5.5}{Check individual rationality and explain how it differs from incentive compatibility.}{%
+IR holds: truthful utilities $0$ and $2$ meet the outside option of zero. IR compares participation with declining. IC compares truth with an alternative report.}
+
+\end{ExamQuestions}
+
+\clearpage
+
+\setcounter{section}{0}
+
+\renewcommand{\theHsection}{midterm.\arabic{section}}
+
+\ExamTitle{Midterm}{original-midterm}
+
+\section{Preferences}
+
+\noindent Consider an agent with preferences over \(X=[0,1]\times[0,1]\) defined as follows: For all \(x,x'\in X\),
+
+\[
+\begin{aligned}
+x &\succ x' \text{ if } x_1>x_1'\\
+x &\succ x' \text{ if } x_1=x_1' \text{ and } x_2>x_2'
+\end{aligned}
+\]
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{1.1}{Write the definition of complete preferences clearly demonstrate that these preferences are (or are not) complete on \(X\).}{%
+Completeness means $x\succeq y$ or $y\succeq x$ for every $x,y\in X$. Compare the first coordinates, then the second when the first tie. The larger coordinate at the first difference determines the ranking. If both coordinates agree, $x=y$ and $x\sim y$. Thus every pair is comparable.}
+
+\ExamQuestion{1.2}{Write the definition of transitive preferences clearly demonstrate are or are not transitive on \(X=\mathbb R^2\).}{%
+Transitivity means $x\succeq y$ and $y\succeq z$ imply $x\succeq z$. The comparisons imply $x_1\ge y_1\ge z_1$. If either inequality is strict, $x_1>z_1$, so $x\succ z$. If both are equalities, then $x_2\ge y_2\ge z_2$, so $x\succeq z$. Hence preferences are transitive on $\mathbb R^2$.}
+
+\ExamQuestion{1.3}{Does a utility function exist that represents these preferences on \(X\)? Clearly explain your answer.}{%
+No. If $u$ represented these preferences, then for every $t\in[0,1]$, $(t,1)\succ(t,0)$ and $I_t=(u(t,0),u(t,1))$ is a nonempty open interval. For $t<t'$, $(t',0)\succ(t,1)$, so $u(t',0)>u(t,1)$ and $I_t\cap I_{t'}=\varnothing$. Each $I_t$ contains a rational number, with distinct intervals containing distinct rationals. This would inject uncountable $[0,1]$ into countable $\mathbb Q$, a contradiction.}
+
+\end{ExamQuestions}
+
+\section{Game Theory, Timing and Strategies}
+
+\noindent Take a simple two player game with each player having two actions. Player 1's set of actions is \(\{a_1,b_1\}\). Player 2's set of actions is \(\{c_2,d_2\}\). The players' payoffs over the four possible action combinations are as follows:
+
+\[
+\begin{aligned}
+u_1(a_1,c_2)&=0  & u_2(a_1,c_2)&=5\\
+u_1(a_1,d_2)&=20 & u_2(a_1,d_2)&=0\\
+u_1(b_1,c_2)&=4  & u_2(b_1,c_2)&=0\\
+u_1(b_1,d_2)&=0  & u_2(b_1,d_2)&=10
+\end{aligned}
+\]
+
+
+
+\subsection{Part 1: sequential timing}
+
+\noindent Suppose this is a sequential choice game in which player 1 goes first, then player 2 observes player 1's choice and makes her choice.
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{2.1}{Write the Normal Form of the game and construct the Game matrix.}{%
+$I=\{1,2\}$, $S_1=\{a_1,b_1\}$, and $S_2=\{cc,cd,dc,dd\}$, where the first letter is player 2's action after $a_1$ and the second after $b_1$. Payoffs are induced by the action reached:
+\[
+\begin{array}{c|cccc}
+ & cc&cd&dc&dd\\\hline
+a_1&(0,5)&(0,5)&(20,0)&(20,0)\\
+b_1&(4,0)&(0,10)&(4,0)&(0,10)
+\end{array}
+\]}
+
+\ExamQuestion{2.2}{Find the set of strategies the remain after iterated deletion of strictly dominated strategies, and find the set of Nash Equilibrium.}{%
+$cd$ strictly dominates $dc$ for Player 2: $(5,10)>(0,0)$ in both rows. IDSDS leaves $\{a_1,b_1\}\times\{cc,cd,dd\}$.
+
+Let $\lambda=\Pr(a_1)$. If $0<\lambda<1$, Player 2's unique best response is $cd$. If $\lambda=0$, any weight on $dd$ makes $a_1$ profitable. If $\lambda=1$, any weight on $cc$ makes $b_1$ profitable. Against $cd$, both actions pay zero. Hence all NE are $(\lambda a_1+(1-\lambda)b_1,cd)$ for $\lambda\in[0,1]$.}
+
+\ExamQuestion{2.3}{Define Pareto efficiency. Evaluate all NE outcomes for Pareto efficiency.}{%
+Pareto efficiency means no feasible outcome makes one player strictly better off while leaving the other at least as well off. The NE payoff is $(0,5\lambda+10(1-\lambda))=(0,10-5\lambda)$. Only $\lambda=0$ is efficient: $(0,10)$ dominates all $\lambda>0$, and $10$ is attained for Player 2 only when Player 1 receives zero.}
+
+\end{ExamQuestions}
+
+\subsection{Part 2: simultaneous timing:}
+
+\noindent Suppose this is a simultaneous choice game.
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{2.4}{Write the Normal Form of the game and construct the Game matrix.}{%
+$I=\{1,2\}$, $S_1=\{a_1,b_1\}$, $S_2=\{c_2,d_2\}$. The normal-form matrix is
+\[
+\begin{array}{c|cc}
+ &c_2&d_2\\\hline
+a_1&(0,5)&(20,0)\\
+b_1&(4,0)&(0,10)
+\end{array}
+\]}
+
+\ExamQuestion{2.5}{Find the set of strategies the remain after iterated deletion of strictly dominated strategies, and find the set of \emph{all} Nash Equilibrium (including mixed strategies).}{%
+Both strategy sets survive IDSDS. No pure NE appears in the matrix.
+\[
+20(1-y)=4y,\qquad 5x=10(1-x)
+\quad\Longrightarrow\quad
+(x,y)=\bigl(\tfrac23,\tfrac56\bigr),
+\]
+where $x=\Pr(a_1)$ and $y=\Pr(c_2)$. This is the unique NE.}
+
+\end{ExamQuestions}
+
+\section{Duopoly}
+
+\noindent Let begin by considering a Cournot duopoly. Each firm \(i\) has the cost function \(C(q_i)=q_i^2\). Market inverse \(P(Q)=20-Q\).
+
+
+
+\begin{ExamQuestions}
+\ExamQuestion{3.1}{Write the profit of the arbitrary firm \(i\).}{%
+$\pi_i(q_i,q_j)=P(Q)q_i-C(q_i)=(20-q_i-q_j)q_i-q_i^2.$}
+
+\ExamQuestion{3.2}{Find the best response function for firm \(i\) and graph it on the \(q_i\times q_j\) plane.}{%
+$\partial\pi_i/\partial q_i=20-q_j-4q_i$ and $\partial^2\pi_i/\partial q_i^2=-4$, so $BR_i(q_j)=\max\{0,(20-q_j)/4\}$.
+\ExamGraph{midterm-br}}
+
+\ExamQuestion{3.3}{Find the Cournot equilibrium quantity \(q^c\) and market price \(p^c=P(2q^c)\)}{%
+Symmetry gives $q_1=q_2=q^c$. Then $q^c=(20-q^c)/4$, so $5q^c=20$ and $q^c=4$ each. Hence $Q^c=8$ and $p^c=20-8=12$.}
+
+\newpage
+\ExamQuestion{3.4}{Graph the market outcome on the \(p\times Q\) plane.}{%
+$P=20-Q$, industry $MC=Q$, and Cournot is $(Q,p)=(8,12)$.
+\ExamGraph{midterm-market}}
+
+\ExamQuestion{3.5}{Find an expression for the each firm's profits, the Consumer Surplus (CS),Total Surplus (TS) and Dead weight Loss (DWL).}{%
+Each firm earns $\pi_i^c=12(4)-4^2=32$. $CS=\frac12(20-12)(8)=32$, $PS=2(32)=64$, and $TS=CS+PS=96$. Efficient output solves $20-Q=Q$, so $Q^*=10$ and $TS^*=100$. Thus $DWL=100-96=\frac12(10-8)(12-8)=4$.}
+
+\ExamQuestion{3.6}{Use the numbers you calculated in 3.5 to compared to the perfect competition outcome to evaluate efficiency and equity in the market.}{%
+$20-Q=Q\Rightarrow (Q^*,p^*)=(10,10)$. Competition gives $(CS,PS,TS)=(50,50,100)$ versus Cournot $(32,64,96)$. Thus $DWL$ falls by $4$, consumers gain $18$, and producers lose $14$. Competition is more equal across the two groups by the surplus-gap criterion.}
+
+\ExamQuestion{3.6}{Now suppose that instead of firm's producing \(q^c\), they are instead endowed with \(q^c\) and have willingness to sell per unit if weakly less than \(2q^c\). How does this change your evaluation of efficiency and equity in the market?}{%
+Only $2q^c=8$ units are feasible. $P(8)=12>8\ge WTS$ for every endowed unit, so all units trade and $DWL=0$ relative to the endowment. At the clearing price $12$, $CS=32$ and $PS$ is revenue less the sellers' reservation values ($64$ if $WTS(Q)=Q$).}
+
+\end{ExamQuestions}
+
+\end{document}

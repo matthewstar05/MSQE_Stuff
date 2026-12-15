@@ -35,6 +35,7 @@ These are your own notes, not an official topic list.
 | [Study_Guide.pdf](Study_Guide.pdf) | Printable guide with linked chapter navigation |
 | [Practice/Predicted_Final_Questions.pdf](Practice/Predicted_Final_Questions.pdf) | Unofficial five-question practice final based on the topics flagged in review |
 | [Practice/Predicted_Final_Walkthrough.pdf](Practice/Predicted_Final_Walkthrough.pdf) | Exact practice prompts, walkthroughs, and what to write for each subpart |
+| [Practice/Combined_Exam_Key.pdf](Practice/Combined_Exam_Key.pdf) | Predicted final and 2026 midterm in exam layout, with concise blue answers |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems in PS and midterm style |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made practice |
 | [Announcements/announcements.md](Announcements/announcements.md) | Sources checked for final exam details |
@@ -67,4 +68,6 @@ for doc in Predicted_Final_Questions Predicted_Final_Walkthrough; do
     --pdf-engine=tectonic -o "$doc.pdf"
 done
 ```
+
+The [combined key source](Practice/Combined_Exam_Key.tex) builds with `tectonic Combined_Exam_Key.tex` from Practice.
 
