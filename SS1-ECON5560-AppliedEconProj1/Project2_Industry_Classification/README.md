@@ -2,6 +2,13 @@
 
 **Team:** Sydney, Matthew, Daniel (Finance option, assigned Nov 11, 2026)
 
+## Repo Contents
+
+- [`Project2_Proposal.md`](./Project2_Proposal.md) — Grant-style Project 2 proposal (Canvas submission draft), grounded in Chan, Lakonishok, & Swaminathan (2007), MSCI GICS Methodology (2024), Hoberg & Phillips (2016), and Vamvourellis et al. (2023), plus our original empirical pilot horse race across 140 S&P 500 firms.
+- [`pilot/pilot_horse_race.py`](./pilot/pilot_horse_race.py) — Reproducible empirical pilot comparing GICS (2/4/6/8-digit) and EDGAR SIC against 10-K Item 1 text-based networks and out-of-fold percentage-weighted classifications across 1Y/3Y/5Y daily and monthly returns.
+- [`pilot/gics_hierarchy.csv`](./pilot/gics_hierarchy.csv) — Complete 2024 MSCI 4-tier GICS code table (11 Sectors, 25 Industry Groups, 74 Industries, 163 Sub-Industries).
+- Pilot output tables: [`pilot/horse_race_metrics.csv`](./pilot/horse_race_metrics.csv), [`pilot/return_attribution_r2.csv`](./pilot/return_attribution_r2.csv), [`pilot/sector_breakdown.csv`](./pilot/sector_breakdown.csv), [`pilot/sample_soft_weights.csv`](./pilot/sample_soft_weights.csv), [`pilot/results_summary.json`](./pilot/results_summary.json).
+
 ## The ask (from the syllabus, Project 2 Options #7)
 
 Standard industry codes group firms in ways that often do not reflect who actually competes with whom. Build an alternative classification — from firm filings, product text, or financial characteristics — and show that it beats GICS at something measurable.

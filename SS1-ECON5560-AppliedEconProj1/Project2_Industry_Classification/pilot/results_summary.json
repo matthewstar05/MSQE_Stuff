@@ -1,0 +1,24 @@
+{
+  "n_universe_sp500_3sec": 145,
+  "n_valid_common": 140,
+  "sectors": {
+    "Information Technology": 73,
+    "Consumer Discretionary": 46,
+    "Energy": 21
+  },
+  "monthly_window": [
+    "2022-01",
+    "2026-12",
+    60
+  ],
+  "daily_window": [
+    "2021-12-16",
+    "2026-12-14",
+    1253
+  ],
+  "tau_tnic_g6": 0.22982244003282318,
+  "tau_tnic_g8": 0.25189435176856634,
+  "k_g6": 13,
+  "k_g8": 22,
+  "elapsed_sec": 13.02
+}
