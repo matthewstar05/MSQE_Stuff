@@ -1,6 +1,6 @@
 # ECON 5021 Final Prep: Unit 3 and Unit 4 exam
 
-Prepared Dec 13, 2026 for Matthew Suban; updated Dec 14, 2026 with the Unit 4 Data Analysis Sample.
+Prepared Dec 13, 2026 for Matthew Suban; updated Dec 14, 2026 with the Unit 4 Data Analysis Sample; updated Dec 15, 2026 with the 19-question Final Data Analysis sample.
 
 ## Final exam logistics
 
@@ -47,8 +47,19 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | [Exam4_Unit4/](Exam4_Unit4/) | Link to `Exam4/`: Part C (Unit 4) data analysis as practice R files, built from the instructor's Unit 4 Data Analysis Sample, with self-made variants A-C, solution keys, and exam-style PDFs |
 | [Practice/Unit 4 Data Analysis Sample v1.pdf](Practice/Unit%204%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 4 data analysis sample (13 MCQ, added to Canvas Dec 14) |
 | [Proofs/](Proofs/) | Exam-style proofs and short-answer set for Units 3 and 4: `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (short answers in blue, same layout as the 5030 combined exam key), 28 questions |
+| [Exam_Final_19Q/](Exam_Final_19Q/) | Link to `Exam_Final/`: self-made practice for the 19-question "ECON 5021 Final Data Analysis SAMPLE 26121000001" (from Downloads, not on Canvas), with variants A-C, solution keys and exam-style PDFs. See the note below. |
 
 The subfolders contain relative symbolic links, so the files are not duplicated. Earlier-unit
 material is included only because the Unit 1 and 2 exams show the computer MCQ and short-answer
 style. Per the Dec 10 announcement, the final covers Units 3 and 4.
 
+## Note on the Downloads "Final Data Analysis SAMPLE 26121000001" (added Dec 15, 2026)
+
+`~/Downloads/ECON 5021 Final Data Analysis SAMPLE 26121000001.pdf` is a 5-page iPhone scan that reached this Mac on
+Dec 14, 2026 at 10:43 AM PT through sharing (AirDrop or similar), not from Canvas. Its exam ID dates it to Dec 10,
+which is older than the Canvas Unit 3 sample (26121300001) and Unit 4 sample (26121400001). It is not listed on Canvas.
+It still looks like an instructor sample: the header, wording, layout and exam-ID scheme match the instructor's other
+data analysis papers, and every computed answer matches a printed choice. It has 19 questions: Unit 3 Q1-11, then the
+density block, then the exponential block. It leaves out the Unit 3 housing-starts block and the Unit 4 ARCH block, so
+it is not the full final format. Its density is parameterized differently from the Unit 4 sample (theta is the second
+parameter). Practice files built from it are in [Exam_Final_19Q/](Exam_Final_19Q/); the full reasoning is in its README.

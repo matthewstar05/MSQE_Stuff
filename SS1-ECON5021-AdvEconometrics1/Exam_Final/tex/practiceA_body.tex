@@ -1,0 +1,459 @@
+\item \multipart{1}{4}
+
+The k401ksubs dataset contains observations on individual financial wealth. Load the data into R using the wooldridge package and keep only the observations with age >= 30:\par
+
+\medskip
+\texttt{library(wooldridge)}\\
+\texttt{dat = wooldridge::k401ksubs}\\
+\texttt{dat = subset(dat, age >= 30)}
+\medskip
+
+Estimate the following OLS regression:
+\[nettfai = \beta_{0} + \beta_{1} inci + \beta_{2} agei + \beta_{3} malei + \beta_{4} e401ki + u_i\]
+
+The dependent variable nettfa measures net financial assets. The variable inc measures income, age is the individual's age, male is an indicator for being male, and e401k indicates eligibility for a 401(k) plan.\\
+
+What is the $R^2$ from the OLS regression above?
+
+\begin{opts}
+
+\item 0.1523
+
+
+\item \ca{0.1701}
+
+
+\item 0.1988
+
+
+\item 0.1264
+
+
+\item 0.1850
+
+\end{opts}
+
+\item Consider the Breusch-Pagan test for heteroskedasticity in the OLS regression above. What is the $R^2$ from the auxiliary regression used to construct the Breusch-Pagan test statistic?
+
+\par \textit{Hint: If the original regression omits observations due to missing values, you must remove those observations before estimating the auxiliary regression. Check whether na.action appears in names(lm\_output). If it does, use new\_data = old\_data[-lm\_output\$na.action, ] to remove the omitted observations.}
+
+\begin{opts}
+
+\item 0.01762
+
+
+\item 0.02511
+
+
+\item 0.01395
+
+
+\item \ca{0.02148}
+
+
+\item None of the above
+
+\end{opts}
+
+\item Consider the null hypothesis of homoskedasticity. What is the strongest conclusion we can draw using the Breusch-Pagan test?
+
+\begin{opts}
+
+\item We cannot reject the null hypothesis at the 10\% significance level.
+
+
+\item We can reject the null hypothesis at the 10\% significance level, but not at 5\%.
+
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+
+\item \ca{We can reject the null hypothesis at the 0.1\% significance level.}
+
+\end{opts}
+
+\item What is the heteroskedasticity-consistent standard error (HC0) for $\hat\beta_1$, without any degrees-of-freedom adjustment?
+
+\begin{opts}
+
+\item 0.07112
+
+
+\item 0.09305
+
+
+\item \ca{0.08040}
+
+
+\item 0.06420
+
+
+\item None of the above
+
+\end{opts}
+
+\item \multipart{5}{7}
+
+The jtrain dataset contains observations on manufacturing firms from 1987 to 1989. Load the data into R using the wooldridge package:\par
+
+\medskip
+\texttt{library(wooldridge)}\\
+\texttt{dat = wooldridge::jtrain}
+\medskip
+
+Consider the following regression for the logarithm of the firm's scrap rate:
+\[log(scrapi) = \beta_{0} +\beta_{1} d88i +\beta_{2} d89i +\beta_{3} granti +\beta_{4} grant\_1i +u_i\]
+
+The variables d88 and d89 are indicator variables for 1988 and 1989, respectively. The variable grant indicates whether the firm received a job-training grant in the current year, while grant\_1 indicates whether it received a grant in the previous year. The variable fcode identifies each firm, which may appear in multiple years. Estimate the model using firm fixed effects, with standard errors clustered at the firm level.\\
+
+What is the within-$R^2$ of the estimated model?
+
+\begin{opts}
+
+\item \ca{0.2010}
+
+
+\item 0.1766
+
+
+\item 0.2295
+
+
+\item 0.1548
+
+
+\item 0.2402
+
+\end{opts}
+
+\item What is the firm-clustered standard error for the estimated coefficient on grant?
+
+\begin{opts}
+
+\item 0.1219
+
+
+\item 0.1583
+
+
+\item 0.1672
+
+
+\item 0.1105
+
+
+\item \ca{None of the above}
+
+\end{opts}
+
+\item Consider the null hypothesis that the coefficient on grant equals zero. What is the strongest conclusion we can draw from the hypothesis test?
+
+\begin{opts}
+
+\item We cannot reject the null hypothesis at the 10\% significance level.
+
+
+\item \ca{We can reject the null hypothesis at the 10\% significance level, but not at 5\%.}
+
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+
+\item We can reject the null hypothesis at the 0.1\% significance level.
+
+\end{opts}
+
+\item \multipart{8}{11}
+
+The following code retrieves the annualized quarterly percentage growth rate of real private nonresidential fixed investment in the United States.\par
+
+\begin{lstlisting}
+library(fredr)
+fredr("PNFIC1",
+       observation_start = as.Date("2007-01-01"),
+       observation_end = as.Date("2025-12-31"),
+       units = "pca")
+\end{lstlisting}
+
+Estimate the following AR(1) model using these data:
+\[ y_t = \alpha + \rho y_{t-1} + \varepsilon_t \]
+
+What is the OLS estimate of $\rho$?
+
+\begin{opts}
+
+\item 0.3952
+
+
+\item 0.5527
+
+
+\item 0.4203
+
+
+\item \ca{0.4816}
+
+
+\item 0.5981
+
+\end{opts}
+
+\item Given the information above.\par The half-life of a shock is the number of quarters $h$ required for the effect of the shock to decrease by half:
+
+\[ \rho^h = 0.5 \]
+
+What is the estimated half-life?
+
+\begin{opts}
+
+\item 0.8146 quarters
+
+
+\item 1.1023 quarters
+
+
+\item \ca{0.9487 quarters}
+
+
+\item 1.2350 quarters
+
+
+\item None of the above
+
+\end{opts}
+
+\item Given the information above.\par Consider the null hypothesis $H_0: h = 0.75$, where $h$ is the half-life measured in quarters. What is the strongest conclusion we can draw from this hypothesis test?
+
+\begin{opts}
+
+\item \ca{We cannot reject the null hypothesis at the 10\% significance level.}
+
+
+\item We can reject the null hypothesis at the 10\% significance level, but not at 5\%.
+
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+
+\item We can reject the null hypothesis at the 0.1\% significance level.
+
+\end{opts}
+
+\item Given the information above.\par Assuming the AR(1) process is stationary and $E(\varepsilon_t) = 0$,
+
+\[ E(y_t) = \alpha + \rho E(y_{t-1}) \]
+
+What is the unconditional mean of the annualized quarterly growth rate of real private nonresidential fixed investment?
+
+\begin{opts}
+
+\item 3.214
+
+
+\item \ca{3.860}
+
+
+\item 4.402
+
+
+\item 2.975
+
+
+\item None of the above
+
+\end{opts}
+
+\item \multipart{12}{14}
+
+Suppose $x$ is a continuous random variable with probability density function
+\[f(x \mid \theta) = (3.2 \times \theta)\, x^{(3.2 - 1)} (1 - x^{3.2})^{(\theta - 1)}\]
+You observe six independent observations of $x$:
+\[\big(\, 0.41 \quad 0.62 \quad 0.30 \quad 0.55 \quad 0.72 \quad 0.48 \,\big)\]
+Using these observations, answer the following question.\\
+Which of the following values of $\theta$ produces the largest log-likelihood?
+
+\begin{opts}
+
+\item \ca{5.91}
+
+
+\item 3.40
+
+
+\item 7.80
+
+
+\item 4.60
+
+
+\item 2.10
+
+\end{opts}
+
+\item Given the information above.
+
+What is the gradient of the log-likelihood evaluated at $\theta$ = 1.2?
+
+\begin{opts}
+
+\item \(-3.9849\)
+
+
+\item 2.6150
+
+
+\item \ca{3.9849}
+
+
+\item 5.1207
+
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+What is the maximum likelihood estimate of $\theta$?
+
+\begin{opts}
+
+\item 4.8730
+
+
+\item \ca{5.9109}
+
+
+\item 6.4022
+
+
+\item 3.7518
+
+
+\item None of the Above
+
+\end{opts}
+
+\item \multipart{15}{19}
+
+Many workers quit their job after a short period of time. You have data from 8 workers which represents the number of years they were employed in their first job that is provided below
+\[X = \big(\, 0.30 \quad 1.10 \quad 0.25 \quad 0.62 \quad 1.45 \quad 0.08 \quad 0.91 \quad 0.40 \,\big)\]
+You assume that the years that individual $i$ will be employed in their first job ($x_i$) can be represented by an exponential distribution with rate parameter $\lambda$, such that
+\[f(x_i \mid \lambda) = \lambda e^{-\lambda x_i}\]
+Given this model,\\
+What is the value of the log likelihood derived from these 8 observations if $\lambda = 0.9$?
+
+\begin{opts}
+
+\item \(-6.2033\)
+
+
+\item \(-4.7150\)
+
+
+\item \ca{\(-5.4419\)}
+
+
+\item \(-3.9826\)
+
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+What is the maximum likelihood estimate of $\lambda$?
+
+\begin{opts}
+
+\item 1.2874
+
+
+\item 1.9033
+
+
+\item \ca{1.5656}
+
+
+\item 2.1140
+
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+What is the standard error of the maximum likelihood estimate of $\lambda$?
+
+\begin{opts}
+
+\item \ca{0.5535}
+
+
+\item 0.4102
+
+
+\item 0.6920
+
+
+\item 0.4877
+
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+Consider the null hypothesis that H0 : $\lambda$ = 1.5. Using the maximum likelihood estimates, what is the value of the z-statistic for this hypothesis test?
+
+\begin{opts}
+
+\item \ca{0.1184}
+
+
+\item \(-0.2451\)
+
+
+\item 0.3016
+
+
+\item \(-0.0917\)
+
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+Consider the null hypothesis that H0 : $\lambda$ = 1.5. Using the maximum likelihood estimates, what is the p-value for the two-sided hypothesis test?
+
+\begin{opts}
+
+\item 0.8124
+
+
+\item \ca{0.9057}
+
+
+\item 0.7641
+
+
+\item 0.9530
+
+
+\item None of the Above
+
+\end{opts}
