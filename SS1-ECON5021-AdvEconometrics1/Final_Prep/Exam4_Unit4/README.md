@@ -54,7 +54,7 @@ Each key opens with a "Syntax to memorize" block listing the functions in this o
 ## Answer keys
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Original | d | e | b | e | c | e | c | b | d | d | d | b | e | e | d | e | c | b | b | e |
+| Original | d | e | b | e | c | e | c | b | d | d | d | b | e | e | d | e | c | e | b | e |
 | A | c | d | a | e | b | c | b | a | e | c | b | d | e | c | a | d | a | c | e | e |
 | B | e | b | d | c | a | c | d | e | a | e | a | c | b | e | d | b | e | c | d | e |
 | C | a | c | e | b | d | d | e | c | d | a | d | e | a | c | e | c | b | d | e | e |
