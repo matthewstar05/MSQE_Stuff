@@ -1,8 +1,8 @@
 # ECON 5021 Unit 3 Data Analysis practice (Part A of the final)
 
-Built to match the Exam 2 layout in `Exam2/`: `practice_exam2_mcq_*`, `practice_exam2_frq_*` and
+Built to match the Exam 2 layout in `../../Exam2/`: `practice_exam2_mcq_*`, `practice_exam2_frq_*` and
 `practice_solutions_*` for the original and the variants A, B, C. Source: the instructor's
-`Exercises/Unit 3 Data Analysis Sample v1.pdf` (exam ID 26121300001, 15 questions).
+`../../Exercises/Unit 3 Data Analysis Sample v1.pdf` (exam ID 26121300001, 15 questions).
 
 | File | Contents |
 | --- | --- |
@@ -11,13 +11,13 @@ Built to match the Exam 2 layout in `Exam2/`: `practice_exam2_mcq_*`, `practice_
 | `practice_solutions_original.r` | Solution key: runs end to end, prints each answer, letter in the comment |
 | `practice_exam3_mcq_{A,B,C}.r`, `practice_exam3_frq_{A,B,C}.r` | Self-made variants with the same 15 question formats and different data and answers |
 | `practice_solutions_{A,B,C}.r` | Keys for the variants |
-| `DA_Original.pdf`, `DA_Practice{A,B,C}.pdf` | Printable exam-style PDFs (same style as `Exam2/DataAnalysis`) |
+| `DA_Original.pdf`, `DA_Practice{A,B,C}.pdf` | Printable exam-style PDFs (same style as `../../Exam2/DataAnalysis`) |
 | `DA_Original_Key.pdf`, `DA_Practice{A,B,C}_Key.pdf` | The same PDFs with the correct option highlighted |
 | `tex/` | LaTeX sources (`tectonic tex/DA_practiceA.tex`, run from `tex/`) |
 
 The keys are the assistant's, not the instructor's: no official key was posted for the sample.
 Questions 8-15 download data from FRED, so the keys need internet access. They use the same FRED
-key as `Scripts/fredr_example.R`.
+key as `../../Scripts/fredr_example.R`.
 
 ## Answer keys
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |

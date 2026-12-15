@@ -1,8 +1,8 @@
 # ECON 5021 Unit 4 Data Analysis practice (Part C of the final)
 
-Built in the same layout as `Exam3/`: `practice_exam4_mcq_*`, `practice_exam4_frq_*` and
+Built in the same layout as `../Exam3_Unit3/`: `practice_exam4_mcq_*`, `practice_exam4_frq_*` and
 `practice_solutions_*` for the original and the variants A, B, C. Source: the instructor's
-`Exercises/Unit 4 Data Analysis Sample v1.pdf` (exam ID 26121400001, 13 questions, added to the
+`../../Exercises/Unit 4 Data Analysis Sample v1.pdf` (exam ID 26121400001, 13 questions, added to the
 Canvas Unit 4 module on Dec 14, 2026).
 
 | File | Contents |
@@ -12,7 +12,7 @@ Canvas Unit 4 module on Dec 14, 2026).
 | `practice_solutions_original.r` | Solution key: runs end to end, prints each answer, letter in the comment |
 | `practice_exam4_mcq_{A,B,C}.r`, `practice_exam4_frq_{A,B,C}.r` | Self-made variants with the same 13 question formats and different data and answers |
 | `practice_solutions_{A,B,C}.r` | Keys for the variants |
-| `DA_Original.pdf`, `DA_Practice{A,B,C}.pdf` | Printable exam-style PDFs (same style as `Exam3/`) |
+| `DA_Original.pdf`, `DA_Practice{A,B,C}.pdf` | Printable exam-style PDFs (same style as `../Exam3_Unit3/`) |
 | `DA_Original_Key.pdf`, `DA_Practice{A,B,C}_Key.pdf` | The same PDFs with the correct option highlighted |
 | `tex/` | LaTeX sources (`tectonic tex/DA_PracticeA.tex`, run from `tex/`) |
 

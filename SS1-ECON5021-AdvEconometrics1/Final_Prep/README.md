@@ -43,15 +43,17 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | `Data/VT.rds`, `Data/LSAT.rds` | Links to the MLE applied-day data sets |
 | `Earlier_Unit_Prep/` | Links to Unit 1 and Unit 2 exam prep and the lecture short-answer folder (now including the Lecture 14 and 15 pages), for exam-format reference |
 | `Practice/Lecture_14_*`, `Practice/Lecture_15_*` | Links to the Part B short-answer questions and posted solutions |
-| [Exam3_Unit3/](Exam3_Unit3/) | Link to `Exam3/`: Part A data analysis as practice R files (original sample and self-made variants A-C, MCQ and free response), solution keys, and exam-style PDFs |
-| [Exam4_Unit4/](Exam4_Unit4/) | Link to `Exam4/`: Part C (Unit 4) data analysis as practice R files, built from the instructor's Unit 4 Data Analysis Sample, with self-made variants A-C, solution keys, and exam-style PDFs |
+| [Exam3_Unit3/](Exam3_Unit3/) | Unit 3 (Part A) data analysis: practice R files (original sample and self-made variants A-C, MCQ and free response), solution keys, and exam-style PDFs |
+| [Exam4_Unit4/](Exam4_Unit4/) | Unit 4 (Part C) data analysis: practice R files, built from the instructor's Unit 4 Data Analysis Sample, with self-made variants A-C, solution keys, and exam-style PDFs |
 | [Practice/Unit 4 Data Analysis Sample v1.pdf](Practice/Unit%204%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 4 data analysis sample (13 MCQ, added to Canvas Dec 14) |
 | [Proofs/](Proofs/) | Exam-style proofs and short-answer set for Units 3 and 4: `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (short answers in blue, same layout as the 5030 combined exam key), 28 questions |
 | [Exam_Final_19Q/](Exam_Final_19Q/) | Link to `Exam_Final/`: self-made practice for the 19-question "ECON 5021 Final Data Analysis SAMPLE 26121000001" (from Downloads, not on Canvas), with variants A-C, solution keys and exam-style PDFs. See the note below. |
 
-The subfolders contain relative symbolic links, so the files are not duplicated. Earlier-unit
-material is included only because the Unit 1 and 2 exams show the computer MCQ and short-answer
-style. Per the Dec 10 announcement, the final covers Units 3 and 4.
+`Lectures/`, `Data/`, `Earlier_Unit_Prep/`, `Exam_Final_19Q/`, and the instructor samples in `Practice/` are relative
+symbolic links, so those files are not duplicated. `Exam3_Unit3/` and `Exam4_Unit4/` are the Unit 3
+and Unit 4 data-analysis practice sets. Earlier-unit material is included only because the Unit 1
+and 2 exams show the computer MCQ and short-answer style. Per the Dec 10 announcement, the final
+covers Units 3 and 4.
 
 ## Note on the Downloads "Final Data Analysis SAMPLE 26121000001" (added Dec 15, 2026)
 

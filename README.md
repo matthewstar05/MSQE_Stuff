@@ -19,7 +19,7 @@ Folders are named `{term}-{course}`.
 
 **Semester 1 (Fall 2026)**
 - [SS1-ECON5015-ComputingMLEcon](SS1-ECON5015-ComputingMLEcon/) - Computing & ML for Economics: homework, in-class notebooks, lecture notes, quizzes, and midterm practice.
-- [SS1-ECON5021-AdvEconometrics1](SS1-ECON5021-AdvEconometrics1/) - Advanced Econometrics I: course info, lecture notes, in-class practice, R scripts, and Exam 1.
+- [SS1-ECON5021-AdvEconometrics1](SS1-ECON5021-AdvEconometrics1/) - Advanced Econometrics I: course info, lecture notes, in-class practice, R scripts, Exam 1, and final prep (Units 3 and 4).
 - [SS1-ECON5030-MicroeconomicAnalysis](SS1-ECON5030-MicroeconomicAnalysis/) - Microeconomic Analysis: course info, lecture notes, and numbered problem sets.
 - [SS1-ECON5040-DynamicStochasticModeling](SS1-ECON5040-DynamicStochasticModeling/) - Dynamic Stochastic Modeling: lectures, in-class notebooks, Problem Sets 1-9, midterm, final project, readings, and resources.
 - [SS1-ECON5560-AppliedEconProj1](SS1-ECON5560-AppliedEconProj1/) - Applied Economics Project: course info, project management, replication project, and deliverables.
