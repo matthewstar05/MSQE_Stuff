@@ -33,6 +33,8 @@ These are your own notes, not an official topic list.
 | [README.md](README.md) | This file |
 | [Study_Guide.md](Study_Guide.md) | Editable guide with step-by-step solutions, notation, and practice checks |
 | [Study_Guide.pdf](Study_Guide.pdf) | Printable guide with linked chapter navigation |
+| [Practice/Predicted_Final_Questions.pdf](Practice/Predicted_Final_Questions.pdf) | Unofficial five-question practice final based on the topics flagged in review |
+| [Practice/Predicted_Final_Walkthrough.pdf](Practice/Predicted_Final_Walkthrough.pdf) | Worked answer key with Bayesian best responses and both grim-trigger payoff paths |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems in PS and midterm style |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made practice |
 | [Announcements/announcements.md](Announcements/announcements.md) | Sources checked for final exam details |
@@ -51,5 +53,18 @@ pandoc Study_Guide.md -f markdown+gfm_auto_identifiers-smart \
   -V fontsize=11pt -V geometry='letterpaper,margin=0.85in' \
   -M colorlinks=true -V linkcolor=teal -V urlcolor=teal \
   --pdf-engine=tectonic -o Study_Guide.pdf
+```
+
+To rebuild the practice final and key, run this from the Final_Prep folder.
+
+```sh
+cd Practice
+for doc in Predicted_Final_Questions Predicted_Final_Walkthrough; do
+  pandoc "$doc.md" -f markdown+gfm_auto_identifiers-smart \
+    --shift-heading-level-by=-1 -H ../Study_Guide_Layout.tex -H Predicted_Final_Layout.tex \
+    -V fontsize=11pt -V geometry='letterpaper,margin=0.85in' \
+    -M colorlinks=true -V linkcolor=teal -V urlcolor=teal \
+    --pdf-engine=tectonic -o "$doc.pdf"
+done
 ```
 
