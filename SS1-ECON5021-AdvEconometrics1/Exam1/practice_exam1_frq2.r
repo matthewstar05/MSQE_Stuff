@@ -1,3 +1,7 @@
+# FRED setup so the fredr calls in this file run (added Dec 15, 2026)
+library(fredr)
+fredr_set_key("296957903c04db2287e557c017c3ad45")
+
 # ECON 5021 Unit 1 Data Analysis: Practice Exam 4 (free response)
 # 20 questions, 35 minutes. Type each commented code block on the blank lines under it,
 # then write the code that answers each question. Key: practice_solutions.r

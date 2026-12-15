@@ -1,3 +1,7 @@
+# FRED setup so the fredr calls in this file run (added Dec 15, 2026)
+library(fredr)
+fredr_set_key("296957903c04db2287e557c017c3ad45")
+
 # ECON 5021 Unit 3 Data Analysis: Practice B (multiple choice)
 # 15 questions. Type each commented code block on the blank lines under it,
 # then write the code that answers each question. Key: practice_solutions_B.r
