@@ -296,3 +296,8 @@ Choose the model with the **lowest** value. The Nov 30 announcement asks whether
 - Part B short answers: `Exercises/Short_Answers/Lecture_14_*` and `Lecture_15_*`, plus `Practice/PartB_Short_Answers_Worked.md`
 - Self-made practice: `Practice/`
 
+
+## Added Dec 14, 2026
+
+- **Unit 4 Data Analysis Sample** (`Exercises/Unit 4 Data Analysis Sample v1.pdf`, added to Canvas Dec 14): 13 MCQ. Q1-5 ARCH(1) MLE on GS daily returns; Q6-8 a density f(x|theta) = (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1); Q9-13 exponential MLE, SE, z-test and p-value. Practice files, keys and variants A-C are in [Exam4_Unit4/](Exam4_Unit4/).
+- **Proofs and short answers:** [Proofs/ECON5021_Final_Proofs_Key.pdf](Proofs/ECON5021_Final_Proofs_Key.pdf) lists 28 proofs, derivations and short answers from Lectures 13-20 and the Lecture 14/15 short-answer pages, each with a short answer in blue. [Proofs/ECON5021_Final_Proofs_Questions.pdf](Proofs/ECON5021_Final_Proofs_Questions.pdf) is the blank version.

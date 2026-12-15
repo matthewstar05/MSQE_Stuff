@@ -1,0 +1,64 @@
+% ECON 5021 final (Unit 3 and Unit 4): every proof / derivation / short-answer question, exam style.
+% Layout mirrors SS1-ECON5030-MicroeconomicAnalysis/Final_Prep/Practice/Combined_Exam_Key.tex
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=0.95in,right=1.05in,top=1.25in,bottom=0.95in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{studentblue}{HTML}{154FA3}
+\pagestyle{myheadings}
+\markright{}
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength\emergencystretch{2em}
+
+\newif\ifanswers
+\answersfalse
+\ifdefined\ANSWERS \answerstrue \fi
+
+\newcommand{\ExamTitle}[2]{%
+  \begin{center}
+    {\LARGE #1\par}
+    \vspace{0.45em}
+    Econ 5021\par
+    \vspace{0.2em}
+    {\normalsize #2}
+  \end{center}
+  \vspace{0.3em}%
+}
+
+\newenvironment{ExamQuestions}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{2.42em}%
+    \setlength{\labelsep}{0.48em}%
+    \setlength{\labelwidth}{1.94em}%
+    \setlength{\itemsep}{0.6em}%
+    \setlength{\parsep}{0.2em}%
+    \setlength{\topsep}{0.55em}%
+    \renewcommand{\makelabel}[1]{\textbf{##1}\hfil}%
+  }%
+}{\end{list}}
+
+% \src{...}: small gray source note after a question
+\newcommand{\src}[1]{{\footnotesize\color{black!55} [#1]}}
+
+% \ExamQuestion{label}{question}{answer}
+\newcommand{\ExamQuestion}[3]{%
+  \item[#1]\begin{minipage}[t]{\linewidth}%
+    #2\par
+    \ifanswers
+      \smallskip
+      \begingroup
+        \small\color{studentblue}%
+        \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+        \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+        #3\par
+      \endgroup
+    \else
+      \vspace{1.1in}%
+    \fi
+  \end{minipage}%
+}

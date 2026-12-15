@@ -1,0 +1,169 @@
+\ExamTitle{Final Exam Proofs and Short Answers}{Unit 3 (time series) and Unit 4 (maximum likelihood).\ifanswers\ Answers in blue.\fi}
+
+\noindent\small Each question is a proof, derivation or short answer that can appear on the final, taken from the lecture notes (Lectures 13--20), the Lecture 14 and 15 short-answer pages on Canvas, and the self-made Part B practice in \texttt{Final\_Prep/Practice}. The source is given in brackets. The blue text is a short model answer written by the assistant, not by the instructor; where Canvas posted a solution, the blue answer follows it. Notation follows the lecture notes.\normalsize
+
+\section{Unit 3, Lecture 13: Extensions of the LRM}
+
+\begin{ExamQuestions}
+\ExamQuestion{1.1}{Starting from $b=\beta+(X'X)^{-1}X'\varepsilon$, derive the sandwich form of $\operatorname{Var}(b\mid X)$ for the generalized LRM. \src{Lecture 13.4}}{%
+\[
+\begin{aligned}
+\operatorname{Var}(b\mid X)&=E[(b-\beta)(b-\beta)'\mid X]=E[(X'X)^{-1}X'\varepsilon\varepsilon'X(X'X)^{-1}\mid X]\\
+&=(X'X)^{-1}X'E(\varepsilon\varepsilon'\mid X)X(X'X)^{-1}.
+\end{aligned}
+\]}
+
+\ExamQuestion{1.2}{Why can we not estimate $\Sigma=E(\varepsilon\varepsilon'\mid X)$ by $\hat\Sigma=ee'$? \src{Lecture 13.18}}{%
+OLS imposes $X'e=0$, so $(X'X)^{-1}X'ee'X(X'X)^{-1}=0$. Some restrictions on the off-diagonal elements of $\Sigma$ are needed (e.g. non-autocorrelation, or zero correlation across clusters).}
+
+\ExamQuestion{1.3}{Write the fixed effects model in matrix form and show how partialling out the group indicators gives the within (demeaned) regression. \src{Lecture 13.25--13.26}}{%
+$Y=X\beta+D\alpha+\varepsilon$, with $D$ the matrix of group indicators. The best predictor from group indicators alone is the group mean, so $M_D=I-D(D'D)^{-1}D'$ demeans within groups:
+\[
+M_DY=M_DX\beta+M_D\varepsilon\quad\Rightarrow\quad y_{it}-\bar y_i=(x_{it}-\bar x_i)'\beta+(\varepsilon_{it}-\bar\varepsilon_i),
+\]
+since $M_DD=0$.}
+
+\ExamQuestion{1.4}{State and explain the two corollaries of fixed effects identification. \src{Lecture 13.27}}{%
+Corollary 1: a group with one observation has $y_{it}-\bar y_i=0$ and $x_{it}-\bar x_i=0$, so it adds nothing to the SSE and does not help estimate $\beta$. Corollary 2: a variable constant within groups has $x_{it}-\bar x_i=0$, so it is collinear with the fixed effects and cannot be included.}
+\end{ExamQuestions}
+
+\section{Unit 3, Lecture 14: Analysis of Time Series (Part B short answers)}
+
+\begin{ExamQuestions}
+\ExamQuestion{2.1}{Consider $y_t=x_t'\beta+\varepsilon_t$ with mean independence $E(\varepsilon_t\mid x_t)=E(\varepsilon_t)$. Let $X$ be the full matrix of regressors for $T$ observations.
+(a) State strict exogeneity in equation form and explain its practical meaning.
+(b) Explain why, with randomly sampled cross-sectional data, mean independence implies strict exogeneity.
+(c) In a regression of bank loan defaults $y_t$ on lending standards $x_t$, explain how strict exogeneity could fail even if mean independence holds.
+(d) Assuming weak dependence, if mean independence holds but strict exogeneity does not, what follows for the unbiasedness and consistency of OLS? What changes if mean independence also fails? \src{Lecture 14 short answer Q1; Lectures 14.10--14.13}}{%
+(a) $E(\varepsilon_t\mid X)=E(\varepsilon_t)$ for all $t$: the period-$t$ error is mean independent of the regressors in every period (past, present and future). It rules out feedback from current errors to future regressors.
+
+(b) With a random sample, observation $i$'s error is unrelated to other observations' regressors, so conditioning on all of $X$ adds nothing beyond $x_i$.
+
+(c) If a default shock today leads banks to tighten lending standards later, $\varepsilon_t$ is correlated with $x_{t+1}$. Mean independence from the current $x_t$ can hold while strict exogeneity fails.
+
+(d) OLS can be biased in finite samples, but with weak dependence it is still consistent and asymptotically normal. If mean independence also fails, OLS is inconsistent.}
+
+\ExamQuestion{2.2}{For the process $\{\ldots,y_{t-1},y_t,y_{t+1},\ldots\}$: (a) what does strictly stationary mean? (b) covariance stationary? (c) weak dependence? \src{Lecture 14 short answer Q2; Lectures 14.15--14.17}}{%
+(a) For any $k$, times $t_1,\ldots,t_k$ and shift $h$, $(y_{t_1},\ldots,y_{t_k})\stackrel{d}{=}(y_{t_1+h},\ldots,y_{t_k+h})$.
+
+(b) $E(y_t)=\mu$ constant, $\operatorname{Var}(y_t)=\sigma^2$ constant, and $\operatorname{Cov}(y_t,y_{t-h})=\gamma_h$ depends only on the lag $h$.
+
+(c) Observations far apart in time become nearly independent: $\operatorname{Cov}(y_t,y_{t+h})\to0$ as $h\to\infty$. With stationarity it lets the LLN and CLT apply to time-series data.}
+
+\ExamQuestion{2.3}{Covariance is linear in both arguments. For the AR(1) $y_t=\alpha+\rho y_{t-1}+\varepsilon_t$ with i.i.d. mean-zero $\varepsilon_t$, and $y_t$ covariance stationary:
+(a) Substitute the AR(1) into $\operatorname{Cov}(y_t,y_{t-1})$, expand into three terms, evaluate each, and simplify.
+(b) Show $\operatorname{Cor}(y_t,y_{t-1})=\rho$.
+(c) Show $\operatorname{Cor}(y_t,y_{t-2})=\rho^2$. \src{Lecture 14 short answer Q3 (posted solution)}}{%
+(a) $\operatorname{Cov}(y_t,y_{t-1})=\operatorname{Cov}(\alpha+\rho y_{t-1}+\varepsilon_t,\,y_{t-1})=\operatorname{Cov}(\alpha,y_{t-1})+\rho\operatorname{Cov}(y_{t-1},y_{t-1})+\operatorname{Cov}(\varepsilon_t,y_{t-1})=0+\rho\operatorname{Var}(y_{t-1})+0=\rho\operatorname{Var}(y_t)$, using covariance stationarity.
+
+(b) $\operatorname{Cor}(y_t,y_{t-1})=\dfrac{\rho\operatorname{Var}(y_t)}{\sqrt{\operatorname{Var}(y_t)\operatorname{Var}(y_{t-1})}}=\rho$.
+
+(c) $\operatorname{Cov}(y_t,y_{t-2})=\rho\operatorname{Cov}(y_{t-1},y_{t-2})=\rho^2\operatorname{Var}(y_t)$, so $\operatorname{Cor}(y_t,y_{t-2})=\rho^2$.}
+
+\ExamQuestion{2.4}{Explain why OLS estimation of the AR(1) $y_t=\rho y_{t-1}+\varepsilon_t$ is biased in finite samples but consistent when $|\rho|<1$. \src{Lecture 14.19; self-made Part B practice B2}}{%
+$y_{t-1}$ is uncorrelated with the current $\varepsilon_t$, but it depends on the past disturbance $\varepsilon_{t-1}$, so strict exogeneity fails and OLS is biased in finite samples. When $|\rho|<1$ the process is stationary and weakly dependent, so a time-series LLN applies and OLS is consistent. The bias is worse when $|\rho|$ is close to 1.}
+\end{ExamQuestions}
+
+\section{Unit 3, Lecture 15: Persistence (Part B short answers)}
+
+\begin{ExamQuestions}
+\ExamQuestion{3.1}{For $y_t=\alpha+\rho y_{t-1}+\varepsilon_t$, show that a shock $s$ periods ago contributes $\rho^s\varepsilon_{t-s}$ to $y_t$, and derive the half-life $h=\ln(0.5)/\ln(\rho)$ for $0<\rho<1$. \src{Lectures 15.9--15.11; self-made Part B practice B3}}{%
+Substitute $y_{t-1}=\alpha+\rho y_{t-2}+\varepsilon_{t-1}$: $y_t=\alpha(1+\rho)+\rho^2y_{t-2}+\rho\varepsilon_{t-1}+\varepsilon_t$. Repeating, $\varepsilon_{t-s}$ enters as $\rho^s\varepsilon_{t-s}$. The half-life solves $\rho^h=0.5$; take logs: $h\ln\rho=\ln 0.5$, so $h=\ln(0.5)/\ln(\rho)$.}
+
+\ExamQuestion{3.2}{Derive the unconditional mean $\mu=\alpha/(1-\rho)$ of a stationary AR(1), and the mean-reversion form $y_t-\mu=\rho(y_{t-1}-\mu)+\varepsilon_t$. Interpret $\rho$. \src{Lectures 15.12, 15.14; self-made Part B practice B4}}{%
+Stationarity gives $E(y_t)=E(y_{t-1})=\mu$. Then $\mu=\alpha+\rho\mu$, so $\mu=\alpha/(1-\rho)$. Subtract $\mu=\alpha+\rho\mu$ from the AR(1): $y_t-\mu=\rho(y_{t-1}-\mu)+\varepsilon_t$. So $\rho$ is the share of last period's deviation from the long-run mean that persists.}
+
+\ExamQuestion{3.3}{Consider $y_t=\alpha+\rho_1y_{t-1}+\rho_2y_{t-2}+\varepsilon_t$ with independent mean-zero disturbances, and $\mu_t=E(y_t)$.
+(a) Derive $\mu_t$ in terms of the parameters and previous expected values of $y$.
+(b) Show that $\rho_1$ measures how the predicted deviation of $y_t$ from its mean changes with the deviation of $y_{t-1}$ from its mean, holding the deviation of $y_{t-2}$ fixed. \src{Lecture 15 short answer Q1 (posted solution: See lecture notes)}}{%
+(a) Take expectations: $\mu_t=\alpha+\rho_1\mu_{t-1}+\rho_2\mu_{t-2}$, since $E(\varepsilon_t)=0$.
+
+(b) Under stationarity $\mu=\alpha+\rho_1\mu+\rho_2\mu$. Subtract from the AR(2): $y_t-\mu=\rho_1(y_{t-1}-\mu)+\rho_2(y_{t-2}-\mu)+\varepsilon_t$. The predicted deviation is $\rho_1(y_{t-1}-\mu)+\rho_2(y_{t-2}-\mu)$, so holding $y_{t-2}-\mu$ fixed, it changes by $\rho_1$ per unit of $y_{t-1}-\mu$.}
+
+\ExamQuestion{3.4}{Let $y_t$ follow a random walk with drift $\alpha$, with i.i.d. mean-zero $\varepsilon_t$, $\operatorname{Var}(\varepsilon_t)=\sigma^2$, and $y_0$ fixed.
+(a) Write the model. (b) What is the half-life of a shock, and what does it imply?
+(c) Express $y_t$ in terms of $y_0$, $\alpha$ and $\varepsilon_1,\ldots,\varepsilon_t$.
+(d) Explain why the process is not covariance stationary even if $\alpha=0$, using $E(y_t)$ and $\operatorname{Var}(y_t)$. \src{Lecture 15 short answer Q2}}{%
+(a) $y_t=\alpha+y_{t-1}+\varepsilon_t$.
+
+(b) It is the AR(1) with $\rho=1$, and $1^h=1\neq0.5$ for every $h$: the half-life is infinite and a shock permanently shifts all future $y_t$.
+
+(c) $y_1=\alpha+y_0+\varepsilon_1$, $y_2=y_0+2\alpha+\varepsilon_1+\varepsilon_2$, so $y_t=y_0+t\alpha+\sum_{s=1}^t\varepsilon_s$.
+
+(d) $E(y_t)=y_0+t\alpha$ and $\operatorname{Var}(y_t)=\operatorname{Var}(\sum_{s=1}^t\varepsilon_s)=t\sigma^2$. Even if $\alpha=0$, the variance grows with $t$, so it is not constant.}
+
+\ExamQuestion{3.5}{Consider $\mathrm{sales}_t=\alpha+\beta\,\mathrm{stock}_t+\varepsilon_t$.
+(a) How could a spurious regression arise, and why might $\hat\beta$ be significant with no meaningful relationship?
+(b) Detrend each variable by regressing it on a constant and $t$. Show that the OLS slope $\hat\delta_1$ from regressing detrended sales on detrended stock equals $\hat\beta$ from $\mathrm{sales}_t=\alpha+\beta\,\mathrm{stock}_t+\kappa t+\varepsilon_t$.
+(c) Does a linear time trend necessarily remove spurious regression? \src{Lecture 15 short answer Q3; Lecture 15.19}}{%
+(a) If both series trend over time, one can appear strongly related to the other through the common trend; trending series are not weakly dependent, so usual inference fails.
+
+(b) Let $Z=[\mathbf 1\ \ t]$ and $M_t=I-Z(Z'Z)^{-1}Z'$. Multiply the model by $M_t$: $M_tY=M_tX\beta+M_t\varepsilon$, since $M_t\mathbf 1=0$ and $M_tt=0$. $M_tY$ and $M_tX$ are the detrended variables, so by partialling out, $\hat\delta_1=\hat\beta$.
+
+(c) No. It removes only a linear trend; stochastic trends or nonlinear trends can leave a spurious correlation.}
+\end{ExamQuestions}
+
+\section{Unit 3, Lectures 16--17: Inference, Dynamic Models, VARs}
+
+\begin{ExamQuestions}
+\ExamQuestion{4.1}{Write the Newey--West HAC estimator of the middle matrix of the OLS covariance matrix, define the score, and give the weights. What do HAC standard errors change? \src{Lecture 16.11}}{%
+With $g_t=x_t\hat\varepsilon_t$,
+\[
+\hat\Sigma=\sum_{t=1}^Tg_tg_t'+\sum_{s=1}^Lw_s\sum_{t=s+1}^T(g_tg_{t-s}'+g_{t-s}g_t'),\qquad w_s=1-\frac{s}{L+1}.
+\]
+HAC standard errors account for heteroskedasticity and serial correlation; they change the standard errors, not the OLS coefficients.}
+
+\ExamQuestion{4.2}{For the FDL(2) $y_t=\alpha+\delta_0x_t+\delta_1x_{t-1}+\delta_2x_{t-2}+\varepsilon_t$, define the impact propensity, the delayed effects, the cumulative effect after $s$ periods, and the long-run propensity. \src{Lectures 16.14--16.16}}{%
+$\delta_0$ is the impact propensity (contemporaneous effect of a one-unit increase in $x_t$); $\delta_1,\delta_2$ are the effects one and two periods later after a one-time change. Cumulative effect $D_s=\sum_{j=0}^s\delta_j$, so $D_0=\delta_0$, $D_1=\delta_0+\delta_1$, $D_2=\delta_0+\delta_1+\delta_2$. The long-run propensity is $LRP=\sum_{j=0}^q\delta_j$: the permanent effect of a permanent one-unit increase in $x$.}
+
+\ExamQuestion{4.3}{Explain the simultaneity problem in a structural VAR(1), and derive the reduced-form VAR from $B_0z_t=\alpha+B_1z_{t-1}+\varepsilon_t$. \src{Lectures 17.6--17.8}}{%
+Each equation has contemporaneous values of the other variables as regressors; a shock to one variable moves the others, so $\operatorname{Cov}(\varepsilon_{1t},\mathrm{unemp}_t)\neq0$ and OLS is generally inconsistent. Multiply by $B_0^{-1}$: $z_t=B_0^{-1}\alpha+B_0^{-1}B_1z_{t-1}+B_0^{-1}\varepsilon_t$, i.e. $z_t=c+A_1z_{t-1}+e_t$ with $c=B_0^{-1}\alpha$, $A_1=B_0^{-1}B_1$, $e_t=B_0^{-1}\varepsilon_t$. Only lagged regressors remain, so OLS can be used.}
+
+\ExamQuestion{4.4}{Explain the Cholesky decomposition of $\Sigma=\operatorname{Var}(e_t)$ and its role, write the IRF of a VAR(1) at horizons $0,1,2,h$, and give the effect of a one-standard-deviation monetary policy shock $\eta=(0,0,1)'$ on impact under the ordering (infl, unemp, FFR). How is a counterfactual forecast built? \src{Lectures 17.12--17.19}}{%
+$\Sigma=PP'$ with $P$ lower triangular, and $e_t=P\eta_t$ with $\operatorname{Var}(\eta_t)=I$. The ordering restricts contemporaneous effects and identifies the shocks. $IRF(0)=P\eta$, $IRF(1)=A_1P\eta$, $IRF(2)=A_1^2P\eta$, $IRF(h)=A_1^hP\eta$. On impact FFR rises by $p_{33}$, with no contemporaneous effect on inflation or unemployment. Counterfactual: $\hat z^{\text{shock}}_{T+h}=\hat z^{\text{baseline}}_{T+h}+IRF(h)$.}
+\end{ExamQuestions}
+
+\section{Unit 4, Lecture 18: Maximum Likelihood Estimation}
+
+\begin{ExamQuestions}
+\ExamQuestion{5.1}{For $n$ independent observations, write the likelihood and log-likelihood, and give two reasons to maximize the log-likelihood. \src{Lectures 18.7, 18.10--18.11}}{%
+$L(\theta)=\prod_{i=1}^nf(x_i\mid\theta)$, $LL(\theta)=\sum_{i=1}^n\ln f(x_i\mid\theta)$, $\hat\theta=\arg\max_\theta LL(\theta)$. (1) A product of many small densities can underflow to zero. (2) Sums are easier to differentiate. The log is strictly increasing, so the maximum is unchanged.}
+
+\ExamQuestion{5.2}{For the exponential distribution $f(x_i\mid\lambda)=\lambda e^{-\lambda x_i}$ with $n$ independent observations, derive the log-likelihood, the MLE $\hat\lambda$, and its standard error. \src{Lectures 18.8--18.11; Unit 4 Data Analysis Sample Q9--Q13}}{%
+$LL(\lambda)=\sum_i(\ln\lambda-\lambda x_i)=n\ln\lambda-\lambda\sum_ix_i$. FOC: $n/\lambda-\sum_ix_i=0$, so $\hat\lambda=n/\sum_ix_i=1/\bar x$. Second derivative $-n/\lambda^2$, so $I(\lambda)=n/\lambda^2$ and $SE(\hat\lambda)=\hat\lambda/\sqrt n$.}
+
+\ExamQuestion{5.3}{Write the normal log-likelihood for $n$ i.i.d. observations and give the MLEs of $\mu$ and $\sigma^2$. Why is the MLE of the variance biased? \src{Lectures 18.5, 18.13--18.15}}{%
+$LL(\mu,\sigma^2)=-\tfrac n2\ln(2\pi)-\tfrac n2\ln\sigma^2-\tfrac{1}{2\sigma^2}\sum_i(x_i-\mu)^2$. FOCs give $\hat\mu=\bar x$ and $\hat\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. It divides by $n$ instead of $n-1$, so $E(\hat\sigma^2)=\tfrac{n-1}{n}\sigma^2<\sigma^2$.}
+
+\ExamQuestion{5.4}{For the ARCH(1) $r_t=\mu+\varepsilon_t$, $\varepsilon_t\sim N(0,\sigma_t^2)$, $\sigma_t^2=\omega+\alpha\varepsilon_{t-1}^2$, write the (conditional) log-likelihood, explain how the restrictions $\omega>0$ and $0<\alpha<1$ are imposed in estimation, and give the one-step volatility forecast. \src{Lectures 18.19--18.21; Unit 4 Data Analysis Sample Q1--Q5}}{%
+$LL=\sum_t\left[-\tfrac12\ln(2\pi)-\tfrac12\ln\sigma_t^2-\tfrac{(r_t-\mu)^2}{2\sigma_t^2}\right]$ with $\sigma_t^2=\omega+\alpha(r_{t-1}-\mu)^2$, computed with \texttt{dnorm}. Reparameterize: $\omega=\exp(\text{par[2]})$, $\alpha=\exp(\text{par[3]})/(1+\exp(\text{par[3]}))$, and optimize over unrestricted parameters. Forecast: $\hat\sigma^2_{T+1}=\hat\omega+\hat\alpha e_T^2$. The stationary unconditional variance is $\omega/(1-\alpha)$.}
+\end{ExamQuestions}
+
+\section{Unit 4, Lecture 19: Numerical Optimization}
+
+\begin{ExamQuestions}
+\ExamQuestion{6.1}{State the bisection algorithm for maximizing a univariate log-likelihood. \src{Lecture 19.9}}{%
+Choose $\theta_1,\theta_2$ bracketing the maximum with $g(\theta_1)>0$, $g(\theta_2)<0$. Set $\theta=(\theta_1+\theta_2)/2$ and compute $g(\theta)$. If $g(\theta)\approx0$, stop. If $g(\theta)>0$ set $\theta_1=\theta$; otherwise set $\theta_2=\theta$. Repeat.}
+
+\ExamQuestion{6.2}{Derive the Newton--Raphson update from the second-order Taylor approximation of $LL(\theta)$, and list its drawbacks. \src{Lectures 19.16--19.20}}{%
+$Q(\theta)=LL(\theta^{(0)})+g(\theta^{(0)})'(\theta-\theta^{(0)})+\tfrac12(\theta-\theta^{(0)})'H(\theta^{(0)})(\theta-\theta^{(0)})$. Set $\partial Q/\partial\theta=g(\theta^{(0)})+H(\theta^{(0)})(\theta-\theta^{(0)})=0$: $\theta^{(1)}=\theta^{(0)}-H(\theta^{(0)})^{-1}g(\theta^{(0)})$. Drawbacks: may fail to converge; deriving $g$ and $H$ takes time; numerical $H$ is expensive. BFGS approximates the inverse Hessian instead.}
+
+\ExamQuestion{6.3}{Write the Rasch (1PL) probability of a correct answer and its log-likelihood. \src{Lectures 19.12, 20.1}}{%
+$p_j(\theta)=\dfrac{\exp(\theta-b_j)}{1+\exp(\theta-b_j)}$, with ability $\theta$ and known difficulty $b_j$. $LL(\theta)=\sum_{j=1}^J\ln[y_jp_j(\theta)+(1-y_j)(1-p_j(\theta))]$.}
+\end{ExamQuestions}
+
+\section{Unit 4, Lecture 20: Inference with Maximum Likelihood}
+
+\begin{ExamQuestions}
+\ExamQuestion{7.1}{Derive the likelihood ratio statistic from the likelihood ratio, give its distribution, and state when it applies. \src{Lectures 20.5, 20.7}}{%
+$LR=-2\ln\dfrac{L(\hat\theta_{\text{restricted}})}{L(\hat\theta_{MLE})}=-2[LL(\hat\theta_{\text{restricted}})-LL(\hat\theta_{MLE})]=2[LL(\hat\theta_{MLE})-LL(\hat\theta_{\text{restricted}})]\sim\chi^2(q)$, where $q$ is the number of restrictions. Only for nested models.}
+
+\ExamQuestion{7.2}{Give the asymptotic distribution of the MLE, define the information matrix, and explain how standard errors and a $z$-test for $H_0:\theta_k=a_k$ are obtained in practice. \src{Lectures 20.9--20.11}}{%
+$\hat\theta\overset{a}{\sim}N(\theta_0,I(\theta_0)^{-1})$, $I(\theta_0)=-E_0[\partial^2LL(\theta_0)/\partial\theta\,\partial\theta']$. In practice $\widehat{\operatorname{Var}}(\hat\theta)=-H(\hat\theta)^{-1}$ from \texttt{optim(..., hessian=TRUE)}; SEs are square roots of the diagonal. $Z=(\hat\theta_k-a_k)/SE(\hat\theta_k)\sim N(0,1)$, $p=2\cdot\text{pnorm}(-|Z|)$.}
+
+\ExamQuestion{7.3}{For a two-component normal mixture $y\sim\pi N(\mu_1,\sigma_1^2)+(1-\pi)N(\mu_2,\sigma_2^2)$, explain how to test $H_0:\mu_1=\mu_2$ with the sampling distribution of the MLE. \src{Lectures 20.15, 20.18}}{%
+Let $\gamma=\mu_1-\mu_2$, $\hat\gamma=\hat\mu_1-\hat\mu_2$, $H_0:\gamma=0$. $\operatorname{Var}(\hat\gamma)=\operatorname{Var}(\hat\mu_1)+\operatorname{Var}(\hat\mu_2)-2\operatorname{Cov}(\hat\mu_1,\hat\mu_2)$, using the inverse negative Hessian; $Z=\hat\gamma/SE(\hat\gamma)$. An LR test comparing the restricted and unrestricted models is the alternative.}
+
+\ExamQuestion{7.4}{Write AIC and BIC, say when they are used, and how the preferred model is chosen. \src{Lecture 20.20}}{%
+$AIC=-2LL(\hat\theta)+2K$, $BIC=-2LL(\hat\theta)+K\ln n$, with $K$ parameters and $n$ observations. They compare models when the LR test does not apply (non-nested models); choose the model with the lowest AIC or BIC.}
+\end{ExamQuestions}

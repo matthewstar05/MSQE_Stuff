@@ -220,3 +220,15 @@ Canvas: https://canvas.calpoly.edu/courses/194701/discussion_topics/974765
 > Part C: Computer based 20-25 multiple choice maximum likelihood (75 minutes)
 >
 > I'll have all of the short-answers that might show up in Part B by the end of today.
+
+
+---
+
+## Re-check on Dec 14, 2026 (about 10:50 PM PT)
+
+Read directly from Canvas through the signed-in Arc session. No new announcements have been posted since "Final Exam / Course Grading" (Dec 10, 2:46 PM PT); Canvas still lists 16. Gmail has no newer 5021 announcement either.
+
+New course material since the Dec 13 sync:
+
+- **"Unit 4 Data Analysis Sample v1.pdf"** (exam ID 26121400001), added to the Canvas Unit 4 module (file created Dec 14, 12:29 PM PT). It has 13 computer-based multiple choice questions on maximum likelihood: 1-5 estimate an ARCH(1) for Goldman Sachs daily returns (average return, MLE of alpha, unconditional variance, day of highest conditional volatility, next-day conditional sd forecast); 6-8 use the density f(x|theta) = (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1) (largest log-likelihood on a grid, gradient at theta = 1.3, MLE of theta); 9-13 use the exponential distribution for years in a first job (log-likelihood at lambda = 1.21, MLE of lambda, its standard error, z-statistic and p-value for H0: lambda = 1.4). Saved as Exercises/Unit 4 Data Analysis Sample v1.pdf and linked in Final_Prep/Practice/. No official key is posted. Practice files are in Exam4/ (linked as Final_Prep/Exam4_Unit4).
+- The Unit 3 Data Analysis Sample, the lecture notes and the short-answer pages are unchanged since Dec 13 (Unit 3 sample last updated Dec 13, 3:14 PM PT). No new short-answer pages, and no Unit 4 short answers, are posted.

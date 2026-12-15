@@ -1,0 +1,258 @@
+\item \multipart{1}{5}
+
+The following R code retrieves daily stock returns for Amazon (AMZN) from Yahoo Finance, expressed as percentage points. The sample covers June 16, 2024 through December 14, 2026.
+
+\medskip
+\texttt{library(quantmod)}\\
+\texttt{library(dplyr)}\\
+\texttt{prices = getSymbols("AMZN",}\\
+\texttt{  from = as.Date("2024-06-16"),}\\
+\texttt{  to = as.Date("2026-12-14"),}\\
+\texttt{  auto.assign = FALSE)}\\
+\texttt{returns = 100*as.vector(dailyReturn(Ad(prices)))}\\
+\texttt{n = length(returns)}\\
+\texttt{dat = data.frame(}\\
+\texttt{  date = as.Date(index(prices))[3:n],}\\
+\texttt{  r = returns[3:n],}\\
+\texttt{  lr = lag(returns)[3:n]}\\
+\texttt{)}
+\medskip
+
+Consider the following ARCH(1) model for daily stock returns:
+\[
+\begin{aligned}
+r_t &= \mu + \varepsilon_t, \\
+\varepsilon_t &\sim N(0, \sigma_t^2), \\
+\sigma_t^2 &= \omega + \alpha \varepsilon_{t-1}^2,
+\end{aligned}
+\]
+where $\mu$ is the expected daily return, $\sigma_t^2$ is the conditional variance, $\omega > 0$, and $0 < \alpha < 1$. Estimate the parameters of this ARCH(1) model by maximum likelihood using the data you constructed.\\
+
+What is the average return in the sample you constructed?
+
+\begin{opts}
+\item 0.0491 percent
+
+\item 0.0812 percent
+
+\item \ca{0.0747 percent}
+
+\item 0.0663 percent
+
+\item 0.0905 percent
+
+\end{opts}
+
+\item Given the information above.
+
+What is the maximum likelihood estimate of $\alpha$?
+
+\begin{opts}
+\item 0.2987
+
+\item 0.4126
+
+\item 0.3345
+
+\item 0.3891
+
+\item \ca{0.3615}
+
+\end{opts}
+
+\item Given the information above.
+
+Assuming the return process is stationary, what is the estimated unconditional variance of daily stock returns?
+
+\begin{opts}
+\item 4.627
+
+\item 5.512
+
+\item 4.903
+
+\item \ca{5.076}
+
+\item 5.348
+
+\end{opts}
+
+\item Given the information above.
+
+On which trading day in the sample does the ARCH(1) model predict the highest conditional volatility?
+
+\begin{opts}
+\item \ca{August 03, 2026}
+
+\item April 10, 2025
+
+\item April 04, 2025
+
+\item November 07, 2024
+
+\item July 31, 2026
+
+\end{opts}
+
+\item Given the information above.
+
+Using the last observed daily return in the sample, what is the predicted conditional standard deviation of the following trading day's return?
+
+\begin{opts}
+\item \ca{1.889}
+
+\item 2.046
+
+\item 1.752
+
+\item 1.968
+
+\item 2.151
+
+\end{opts}
+
+\item \multipart{6}{8}
+
+Suppose $x$ is a continuous random variable with probability density function
+\[f(x \mid \theta) = (\theta \times 3.1)\, x^{(\theta - 1)} (1 - x^{\theta})^{(3.1 - 1)}\]
+You observe eight independent observations of $x$:
+\[\big(\, 0.44 \quad 0.71 \quad 0.58 \quad 0.36 \quad 0.63 \quad 0.52 \quad 0.69 \quad 0.47 \,\big)\]
+Using these observations, answer the following question.\\
+Which of the following values of $\theta$ produces the largest log-likelihood?
+
+\begin{opts}
+\item 2.4
+
+\item \ca{3.0}
+
+\item 3.6
+
+\item 4.2
+
+\item 1.9
+
+\end{opts}
+
+\item Given the information above.
+
+What is the gradient of the log-likelihood evaluated at $\theta$ = 2.2?
+
+\begin{opts}
+\item 1.8743
+
+\item \ca{2.3572}
+
+\item \(-2.3572\)
+
+\item 3.0415
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+What is the maximum likelihood estimate of $\theta$?
+
+\begin{opts}
+\item \ca{2.8956}
+
+\item 3.1042
+
+\item 2.6731
+
+\item 3.3418
+
+\item None of the Above
+
+\end{opts}
+
+\item \multipart{9}{13}
+
+Many workers quit their job after a short period of time. You have data from 9 workers which represents the number of years they were employed in their first job that is provided below
+\[X = \big(\, 0.08 \quad 0.55 \quad 1.42 \quad 0.31 \quad 0.9 \quad 2.05 \quad 0.12 \quad 0.66 \quad 1.1 \,\big)\]
+You assume that the years that individual $i$ will be employed in their first job ($x_i$) can be represented by an exponential distribution with rate parameter $\lambda$, such that
+\[f(x_i \mid \lambda) = \lambda e^{-\lambda x_i}\]
+Given this model,\\
+What is the value of the log likelihood derived from these 9 observations if $\lambda = 0.7$?
+
+\begin{opts}
+\item \ca{\(-8.2431\)}
+
+\item \(-7.6815\)
+
+\item \(-8.9107\)
+
+\item \(-7.2043\)
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+What is the maximum likelihood estimate of $\lambda$?
+
+\begin{opts}
+\item 1.3905
+
+\item 1.1264
+
+\item \ca{1.2517}
+
+\item 1.0853
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+What is the standard error of the maximum likelihood estimate of $\lambda$?
+
+\begin{opts}
+\item \ca{0.4172}
+
+\item 0.4636
+
+\item 0.3718
+
+\item 0.3945
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+Consider the null hypothesis that H0 : $\lambda$ = 0.6. Using the maximum likelihood estimates, what is the value of the z-statistic for this hypothesis test?
+
+\begin{opts}
+\item 1.4027
+
+\item 1.6893
+
+\item \ca{1.5620}
+
+\item 1.4771
+
+\item None of the Above
+
+\end{opts}
+
+\item Given the information above.
+
+Consider the null hypothesis that H0 : $\lambda$ = 0.6. Using the maximum likelihood estimates, what is the p-value for the two-sided hypothesis test?
+
+\begin{opts}
+\item 0.1346
+
+\item \ca{0.1183}
+
+\item 0.0972
+
+\item 0.1509
+
+\item None of the Above
+
+\end{opts}

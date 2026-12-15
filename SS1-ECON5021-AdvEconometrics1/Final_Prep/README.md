@@ -1,6 +1,6 @@
 # ECON 5021 Final Prep: Unit 3 and Unit 4 exam
 
-Prepared Dec 13, 2026 for Matthew Suban.
+Prepared Dec 13, 2026 for Matthew Suban; updated Dec 14, 2026 with the Unit 4 Data Analysis Sample.
 
 ## Final exam logistics
 
@@ -17,7 +17,7 @@ Prepared Dec 13, 2026 for Matthew Suban.
 | Coding | "You will have to code everything up from scratch during the exam, so please don't plan on preparing code." | Announcement Sep 17 |
 | Allowed materials | The syllabus exam policy: students may not "use outside resources, or use generative AI or code-generation tools." No announcement says a cheat sheet is allowed, so no cheat sheet was drafted. | Syllabus |
 | Practice material | "Unit 3 Data Analysis Sample v1.pdf" (15 computer-based MCQ; file updated Dec 13, 3:14 PM PT) is now in the Canvas Unit 3 module and saved as `Exercises/Unit 3 Data Analysis Sample v1.pdf`. No official key is posted. | Canvas Unit 3 module; announcement Dec 6 |
-| Part B short answers | The Dec 10 announcement promised all Part B short answers. Canvas now has short-answer pages with solutions for Lecture 14 (Time Series) and Lecture 15 (Persistence) in the Unit 3 module, saved in `Exercises/Short_Answers/`. Several posted solutions say only "See lecture notes." No Lecture 13, 16 or 17 pages and no Unit 4 practice are posted. | Canvas Unit 3 module; announcement Dec 10 |
+| Part B short answers | The Dec 10 announcement promised all Part B short answers. Canvas now has short-answer pages with solutions for Lecture 14 (Time Series) and Lecture 15 (Persistence) in the Unit 3 module, saved in `Exercises/Short_Answers/`. Several posted solutions say only "See lecture notes." No Lecture 13, 16 or 17 pages are posted. The Unit 4 module now has "Unit 4 Data Analysis Sample v1.pdf" (13 MCQ, added Dec 14). | Canvas Unit 3 and Unit 4 modules; announcement Dec 10 |
 
 ## What's covered
 
@@ -44,6 +44,9 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | `Earlier_Unit_Prep/` | Links to Unit 1 and Unit 2 exam prep and the lecture short-answer folder (now including the Lecture 14 and 15 pages), for exam-format reference |
 | `Practice/Lecture_14_*`, `Practice/Lecture_15_*` | Links to the Part B short-answer questions and posted solutions |
 | [Exam3_Unit3/](Exam3_Unit3/) | Link to `Exam3/`: Part A data analysis as practice R files (original sample and self-made variants A-C, MCQ and free response), solution keys, and exam-style PDFs |
+| [Exam4_Unit4/](Exam4_Unit4/) | Link to `Exam4/`: Part C (Unit 4) data analysis as practice R files, built from the instructor's Unit 4 Data Analysis Sample, with self-made variants A-C, solution keys, and exam-style PDFs |
+| [Practice/Unit 4 Data Analysis Sample v1.pdf](Practice/Unit%204%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 4 data analysis sample (13 MCQ, added to Canvas Dec 14) |
+| [Proofs/](Proofs/) | Exam-style proofs and short-answer set for Units 3 and 4: `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (short answers in blue, same layout as the 5030 combined exam key), 28 questions |
 
 The subfolders contain relative symbolic links, so the files are not duplicated. Earlier-unit
 material is included only because the Unit 1 and 2 exams show the computer MCQ and short-answer
