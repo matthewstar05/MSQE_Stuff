@@ -1,0 +1,326 @@
+\needspace{7\baselineskip}\item \multipart{1}{4}
+
+The k401ksubs dataset contains observations on individual financial wealth. Load the data into R using the wooldridge package:\par
+
+\medskip
+\texttt{library(wooldridge)}\\
+\texttt{dat = wooldridge::k401ksubs}
+\medskip
+
+
+Estimate the following OLS regression:
+\[nettfai = \beta_{0} + \beta_{1} inci + \beta_{2} agei + \beta_{3} fsizei + \beta_{4} e401ki + u_i\]
+
+The dependent variable nettfa measures net financial assets. The variable inc measures income, age is the individual's age, fsize is family size, and e401k indicates eligibility for a 401(k) plan.\\
+
+What is the $R^2$ from the OLS regression above?
+
+\begin{opts}
+
+\item \ca{0.1753}
+
+\item 0.1928
+
+\item 0.1578
+
+\item 0.1402
+
+\item 0.1453
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Consider the Breusch-Pagan test for heteroskedasticity in the OLS regression above. What is the $R^2$ from the auxiliary regression used to construct the Breusch-Pagan test statistic?
+
+\par \textit{Hint: If the original regression omits observations due to missing values, you must remove those observations before estimating the auxiliary regression. Check whether na.action appears in names(lm\_output). If it does, use new\_data = old\_data[-lm\_output\$na.action, ] to remove the omitted observations.}
+
+\begin{opts}
+
+\item 0.02750
+
+\item \ca{0.02115}
+
+\item 0.01753
+
+\item 0.01481
+
+\item 0.01798
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Consider the null hypothesis of homoskedasticity. What is the strongest conclusion we can draw using the Breusch-Pagan test?
+
+\begin{opts}
+
+\item We cannot reject the null hypothesis at the 10\% significance level.
+
+\item We can reject the null hypothesis at the 10\% significance level, but not at 5\%.
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+\item \ca{We can reject the null hypothesis at the 0.1\% significance level.}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item What is the heteroskedasticity-consistent standard error (HC0) for $\hat\beta_1$, without any degrees-of-freedom adjustment?
+
+\begin{opts}
+
+\item 0.02630
+
+\item 0.08373
+
+\item 0.09345
+
+\item 0.06579
+
+\item \ca{None of the above}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item \multipart{5}{7}
+
+The crime4 dataset contains observations on 90 North Carolina counties from 1981 to 1987. Load the data into R using the wooldridge package:\par
+
+\medskip
+\texttt{library(wooldridge)}\\
+\texttt{dat = wooldridge::crime4}
+\medskip
+
+
+Consider the following regression for the logarithm of the county crime rate:
+\[lcrmrteit = \beta_{0} +\beta_{1} lprbarrit +\beta_{2} lprbconvit +\beta_{3} lprbprisit +\beta_{4} lavgsenit +\beta_{5} lpolpcit +...+u_it\]
+
+The variables lprbarr, lprbconv and lprbpris are the logarithms of the probabilities of arrest, conviction and prison, and lavgsen is the logarithm of the average sentence. The variable lpolpc is the logarithm of police per capita. The model also includes year indicators for 1983 through 1987. The variable county identifies each county, which appears in multiple years. Estimate the model using county fixed effects, with standard errors clustered at the county level.\\
+
+What is the within-$R^2$ of the estimated model?
+
+\begin{opts}
+
+\item 0.4990
+
+\item \ca{0.4339}
+
+\item 0.3688
+
+\item 0.3254
+
+\item 0.4839
+
+\end{opts}
+
+\needspace{7\baselineskip}\item What is the county-clustered standard error for the estimated coefficient on lpolpc?
+
+\begin{opts}
+
+\item 0.0929
+
+\item 0.1140
+
+\item \ca{0.0845}
+
+\item 0.0760
+
+\item 0.1014
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Consider the null hypothesis that the coefficient on lpolpc equals zero. What is the strongest conclusion we can draw from the hypothesis test?
+
+\begin{opts}
+
+\item We cannot reject the null hypothesis at the 10\% significance level.
+
+\item We can reject the null hypothesis at the 10\% significance level, but not at 5\%.
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+\item \ca{We can reject the null hypothesis at the 0.1\% significance level.}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item \multipart{8}{11}
+
+The following code retrieves the annualized quarterly percentage growth rate of real private fixed investment in the United States.\par
+
+\begin{lstlisting}
+library(fredr)
+fredr("FPIC1",
+       observation_start = as.Date("2007-01-01"),
+       observation_end = as.Date("2019-12-31"),
+       units = "pca")
+\end{lstlisting}
+
+Estimate the following AR(1) model using these data:
+\[ y_t = \alpha + \rho y_{t-1} + \varepsilon_t \]
+
+What is the OLS estimate of $\rho$?
+
+\begin{opts}
+
+\item 0.6399
+
+\item 0.8111
+
+\item 0.5333
+
+\item \ca{0.7111}
+
+\item 0.8533
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.\par The half-life of a shock is the number of quarters $h$ required for the effect of the shock to decrease by half:
+
+\[ \rho^h = 0.5 \]
+
+What is the estimated half-life?
+
+\begin{opts}
+
+\item 2.2359 quarters
+
+\item 2.5326 quarters
+
+\item \ca{2.0326 quarters}
+
+\item 2.9325 quarters
+
+\item 1.8294 quarters
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.\par Consider the null hypothesis $H_0: h = 1.37$, where $h$ is the half-life measured in quarters. What is the strongest conclusion we can draw from this hypothesis test?
+
+\begin{opts}
+
+\item \ca{We cannot reject the null hypothesis at the 10\% significance level.}
+
+\item We can reject the null hypothesis at the 10\% significance level, but not at 5\%.
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+\item We can reject the null hypothesis at the 0.1\% significance level.
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.\par Assuming the AR(1) process is stationary and $E(\varepsilon_t) = 0$,
+
+\[ E(y_t) = \alpha + \rho E(y_{t-1}) \]
+
+What is the unconditional mean of the annualized quarterly growth rate of real private fixed investment?
+
+\begin{opts}
+
+\item 3.068
+
+\item 2.056
+
+\item 2.812
+
+\item \ca{2.556}
+
+\item 2.045
+
+\end{opts}
+
+\needspace{7\baselineskip}\item \multipart{12}{15}
+
+The following R code retrieves monthly data on housing starts growth and building permits growth in the South from FRED, both expressed as a percent change from 1 year ago, and merges the series by date. The sample covers January 01, 2000 through October 01, 2026.\par
+
+\begin{lstlisting}
+library(fredr)
+library(dplyr)
+
+starts_data = fredr("HOUSTS",
+  observation_start = as.Date("2000-01-01"),
+  observation_end = as.Date("2026-10-01"),
+  frequency = "m",
+  units = "pc1") %>%
+  select(date, value) %>%
+  rename(starts = value)
+
+permits_data = fredr("PERMITS",
+  observation_start = as.Date("2000-01-01"),
+  observation_end = as.Date("2026-10-01"),
+  frequency = "m",
+  units = "pc1") %>%
+  select(date, value) %>%
+  rename(permits = value)
+
+dat = inner_join(starts_data, permits_data, by = "date")
+\end{lstlisting}
+
+Using these data, estimate the time-series regression model
+\[ starts_t = \alpha + \beta \text{permits}_t + \varepsilon_t \]
+
+where startst represents South housing starts growth and permitst represents South building permits growth.\\
+
+According to the OLS estimates, a 10-percentage-point increase in South building permits growth is associated with what change in South housing starts growth?
+
+\begin{opts}
+
+\item 11.340 percentage points
+
+\item 0.872 percentage points
+
+\item 10.468 percentage points
+
+\item \ca{8.723 percentage points}
+
+\item 7.851 percentage points
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.\par Consider the null hypothesis $H_0: \beta = 1$. What is the $t$-statistic for this hypothesis using conventional OLS standard errors, assuming the disturbances are homoskedastic and serially uncorrelated?
+
+\begin{opts}
+
+\item -1.907
+
+\item -4.178
+
+\item -3.262
+
+\item -3.814
+
+\item \ca{None of the above}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.\par Compute the autocorrelation function (ACF) of the OLS residuals. What is the first positive lag at which the sample autocorrelation falls within the 95\% confidence interval around zero?
+
+\begin{opts}
+
+\item \ca{2}
+
+\item 1
+
+\item 3
+
+\item 5
+
+\item 4
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.\par Consider the null hypothesis $H_0: \beta = 1$. What is the $t$-statistic for this hypothesis using heteroskedasticity and autocorrelation consistent (HAC) standard errors?
+
+\begin{opts}
+
+\item -2.610
+
+\item -4.078
+
+\item -3.178
+
+\item -3.962
+
+\item \ca{None of the above}
+
+\end{opts}

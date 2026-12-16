@@ -36,22 +36,24 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice: computer-style MCQ, time-series short answer, MLE |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions, with numbers checked in R |
 | [Practice/Unit 3 Data Analysis Sample v1.pdf](Practice/Unit%203%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 3 data analysis sample (15 MCQ) |
-| [Practice/Unit3_Sample_Worked_Solutions.md](Practice/Unit3_Sample_Worked_Solutions.md) | My worked solutions to the sample (not official) |
+| [Practice/Unit3_Sample_Worked_Solutions.md](Practice/Unit3_Sample_Worked_Solutions.md) | My worked solutions to the Unit 3 sample (not official) |
+| [Practice/Unit4_Sample_Worked_Solutions.md](Practice/Unit4_Sample_Worked_Solutions.md) | My worked solutions to the updated 20-question Unit 4 sample (not official) |
 | [Practice/PartB_Short_Answers_Worked.md](Practice/PartB_Short_Answers_Worked.md) | My worked answers to the Lecture 14 and 15 short answers where the posted solution is blank |
 | [Announcements/announcements.md](Announcements/announcements.md) | All 16 Canvas announcements, oldest first, with a summary for the final |
 | `Lectures/lectureECON5021.pdf` | Link to the course lecture notes (all lectures) |
 | `Data/VT.rds`, `Data/LSAT.rds` | Links to the MLE applied-day data sets |
 | `Earlier_Unit_Prep/` | Links to Unit 1 and Unit 2 exam prep and the lecture short-answer folder (now including the Lecture 14 and 15 pages), for exam-format reference |
 | `Practice/Lecture_14_*`, `Practice/Lecture_15_*` | Links to the Part B short-answer questions and posted solutions |
+| [Data_Analysis/](Data_Analysis/) | Consolidated Part A + Part C (35-question) data-analysis hub: combined practice exams/keys (Original + A–C), runnable R scripts, and the 4-page [Data Analysis Study Guide](Data_Analysis/ECON5021_Final_DA_StudyGuide.pdf) |
 | [Exam3_Unit3/](Exam3_Unit3/) | Unit 3 (Part A) data analysis: practice R files (original sample and self-made variants A-C, MCQ and free response), solution keys, and exam-style PDFs |
 | [Exam4_Unit4/](Exam4_Unit4/) | Unit 4 (Part C) data analysis: practice R files, built from the instructor's updated 20-question Unit 4 Data Analysis Sample, with self-made variants A-C, solution keys, and exam-style PDFs |
 | [Practice/Unit 4 Data Analysis Sample v1.pdf](Practice/Unit%204%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 4 data analysis sample (updated version, 20 MCQ, compiled Dec 15; replaces the Dec 14 version with 13 MCQ) |
-| [Proofs/](Proofs/) | Exam-style proofs and short-answer set for Units 3 and 4: `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (short answers in blue, same layout as the 5030 combined exam key), 28 questions |
-| [Exam_Final_19Q/](Exam_Final_19Q/) | Link to `Exam_Final/`: self-made practice for the 19-question "ECON 5021 Final Data Analysis SAMPLE 26121000001" (from Downloads, not on Canvas), with variants A-C, solution keys and exam-style PDFs. See the note below. |
+| [Proofs/](Proofs/) | Exam-style proofs and short-answer set for Units 3 and 4: `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (minimal, vertically spaced short answers in blue), 28 questions |
+| [Exam_Final_19Q/](Exam_Final_19Q/) | Self-made practice for the 19-question "ECON 5021 Final Data Analysis SAMPLE 26121000001" (from Downloads, not on Canvas), moved into `Final_Prep/`, with variants A-C, solution keys and exam-style PDFs. See the note below. |
 
-`Lectures/`, `Data/`, `Earlier_Unit_Prep/`, `Exam_Final_19Q/`, and the instructor samples in `Practice/` are relative
-symbolic links, so those files are not duplicated. `Exam3_Unit3/` and `Exam4_Unit4/` are the Unit 3
-and Unit 4 data-analysis practice sets. Earlier-unit material is included only because the Unit 1
+`Lectures/`, `Data/`, `Earlier_Unit_Prep/`, and the instructor samples in `Practice/` are relative
+symbolic links, so those files are not duplicated. `Data_Analysis/` consolidates `Exam3_Unit3/` (Part A)
+and `Exam4_Unit4/` (Part C) into full 35-question practice runs alongside `Exam_Final_19Q/`. Earlier-unit material is included only because the Unit 1
 and 2 exams show the computer MCQ and short-answer style. Per the Dec 10 announcement, the final
 covers Units 3 and 4.
 
@@ -68,6 +70,6 @@ parameter). Practice files built from it are in [Exam_Final_19Q/](Exam_Final_19Q
 
 ## Updated Unit 4 Data Analysis Sample (Dec 15, 2026)
 
-The Unit 4 Data Analysis Sample was updated by the instructor. The new file (same exam ID 26121400001, compiled Dec 15, 2026, 12:26 PM PT, 8 pages, supplied by Matthew) has 20 multiple choice questions: 1-5 ARCH(1) on AAPL; 6-9 a new density f(x|theta) = sqrt(2)/(theta sqrt(pi)) exp(-x^2/(2 theta^2)); 10-14 exponential MLE (5 observations); 15-20 a new two-component normal mixture on XLE with an LR test. It replaces the Dec 14 version (13 questions: ARCH on GS, density (theta x 4.3), exponential), which remains in git history. `Final_Prep/Exam4_Unit4/` was rebuilt from the new sample: original plus self-made variants A-C, with the same 20 question types and function order. `Final_Prep/Exam3_Unit3/` (Unit 3, 15 questions) is unchanged and its keys still run.
+The Unit 4 Data Analysis Sample was updated by the instructor. The new file (same exam ID 26121400001, compiled Dec 15, 2026, 12:26 PM PT, 8 pages, supplied by Matthew) has 20 multiple choice questions: 1-5 ARCH(1) on AAPL; 6-9 a new density f(x|theta) = sqrt(2)/(theta sqrt(pi)) exp(-x^2/(2 theta^2)); 10-14 exponential MLE (5 observations); 15-20 a new two-component normal mixture on XLE with an LR test. It replaces the Dec 14 version (13 questions: ARCH on GS, density (theta x 4.3), exponential), which remains in git history. `Final_Prep/Exam4_Unit4/` was rebuilt from the new sample: original plus self-made variants A-C, with the same 20 question types and function order. `Final_Prep/Exam3_Unit3/` (Unit 3, 15 questions) is unchanged and its keys still run. Both unit sets are now also consolidated into full 35-question Part A + Part C exams with an R study guide in [Data_Analysis/](Data_Analysis/), and worked solutions to the updated Unit 4 sample are in [Practice/Unit4_Sample_Worked_Solutions.md](Practice/Unit4_Sample_Worked_Solutions.md).
 
 Announced format (Dec 10 announcement): Part A, 15 computer-based MCQ (30 min); Part B, 2-3 time-series short answers (25 min); Part C, 20-25 computer-based MCQ on maximum likelihood (75 min). Parts A and B are the Unit 3 exam and Part C is Unit 4.

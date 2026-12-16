@@ -30,13 +30,14 @@
   \vspace{0.3em}%
 }
 
+\setlength{\jot}{4pt}
 \newenvironment{ExamQuestions}{%
   \begin{list}{}{%
     \setlength{\leftmargin}{2.42em}%
     \setlength{\labelsep}{0.48em}%
     \setlength{\labelwidth}{1.94em}%
-    \setlength{\itemsep}{0.6em}%
-    \setlength{\parsep}{0.2em}%
+    \setlength{\itemsep}{0.75em}%
+    \setlength{\parsep}{0.25em}%
     \setlength{\topsep}{0.55em}%
     \renewcommand{\makelabel}[1]{\textbf{##1}\hfil}%
   }%
@@ -50,11 +51,11 @@
   \item[#1]\begin{minipage}[t]{\linewidth}%
     #2\par
     \ifanswers
-      \smallskip
+      \medskip
       \begingroup
         \small\color{studentblue}%
-        \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
-        \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+        \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
+        \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
         #3\par
       \endgroup
     \else

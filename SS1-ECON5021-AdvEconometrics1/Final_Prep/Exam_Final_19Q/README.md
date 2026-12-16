@@ -1,6 +1,6 @@
 # ECON 5021 Final Data Analysis practice (19-question combined sample)
 
-Built in the same layout as `../Final_Prep/Exam3_Unit3/` and `../Final_Prep/Exam4_Unit4/`: `practice_final_mcq_*`, `practice_final_frq_*` and
+Built in the same layout as `../Exam3_Unit3/` and `../Exam4_Unit4/`: `practice_final_mcq_*`, `practice_final_frq_*` and
 `practice_solutions_*` for the original and the self-made variants A, B, C. Source:
 `~/Downloads/ECON 5021 Final Data Analysis SAMPLE 26121000001.pdf` (19 questions; an iPhone scan, not in the repo).
 
@@ -37,7 +37,7 @@ Caveats:
 - It is not the full final format. It has 19 questions: Unit 3 Q1-11, then the density block, then the exponential
   block. It leaves out the Unit 3 housing-starts block (Unit 3 Q12-15) and the Unit 4 ARCH block (Unit 4 Q1-5). The
   announced final has 15 Part A questions and 20-25 Part C questions. So use it as extra practice in the same
-  question style, and keep `../Final_Prep/Exam3_Unit3/` and `../Final_Prep/Exam4_Unit4/` as the main sets for the full blocks.
+  question style, and keep `../Exam3_Unit3/` and `../Exam4_Unit4/` as the main sets for the full blocks.
 - **The density block is parameterized differently from the Unit 4 sample.** Here
   f(x|theta) = (2.1 x theta) x^(2.1-1) (1 - x^2.1)^(theta-1), so theta is the second parameter. In the Unit 4 sample
   f(x|theta) = (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1), so theta is the first. The gradient is therefore
@@ -46,7 +46,7 @@ Caveats:
   It now has 20 questions, and its density is f(x|theta) = sqrt(2)/(theta sqrt(pi)) exp(-x^2/(2 theta^2)), which is
   different again from this sample's density. It also adds an ARCH block on AAPL and a normal-mixture block on XLE.
   The table above describes the Dec 14 Unit 4 sample (6 pages, 13 questions). The rebuilt Unit 4 practice is in
-  `../Final_Prep/Exam4_Unit4/`. This 19-question set is unchanged and still runs; treat it as extra practice.
+  `../Exam4_Unit4/`. This 19-question set is unchanged and still runs; treat it as extra practice.
 
 ## Files
 
@@ -57,7 +57,7 @@ Caveats:
 | `practice_solutions_original.r` | Solution key: runs end to end, prints each answer, letter in the comment |
 | `practice_final_mcq_{A,B,C}.r`, `practice_final_frq_{A,B,C}.r` | Self-made variants with the same 19 question formats in the same order, with different data and answers |
 | `practice_solutions_{A,B,C}.r` | Keys for the variants |
-| `DA_Original.pdf`, `DA_Practice{A,B,C}.pdf` | Printable exam-style PDFs (same style as `../Final_Prep/Exam3_Unit3/`) |
+| `DA_Original.pdf`, `DA_Practice{A,B,C}.pdf` | Printable exam-style PDFs (same style as `../Exam3_Unit3/`) |
 | `DA_Original_Key.pdf`, `DA_Practice{A,B,C}_Key.pdf` | The same PDFs with the correct option highlighted |
 | `tex/` | LaTeX sources (`tectonic tex/DA_PracticeA.tex`, run from `tex/`) |
 | `gen_exam_final.py` | Script that writes the R files and LaTeX bodies from the question data |
@@ -93,7 +93,7 @@ at 0.7 = 5.0190 (e, none of the above; -5.0190 is listed as d); theta_hat 2.3542
 = -3.3043; lambda_hat 2.1505; SE 0.8780; z = 0.3993; p = 0.6897.
 
 Notes:
-- Q10 (test of the half-life): the key uses the delta method, as in `../Final_Prep/Exam3_Unit3/`. For the original, testing the
+- Q10 (test of the half-life): the key uses the delta method, as in `../Exam3_Unit3/`. For the original, testing the
   equivalent restriction on rho directly gives p = 0.082 (b) instead of p = 0.169 (a). For A, B and C both tests give
   (a). No official key is available to settle which one is intended.
 - Original Q13: the gradient is +5.0190, and the printed choices include -5.0190 but not +5.0190, so the answer is

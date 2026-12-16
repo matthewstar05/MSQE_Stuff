@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate Exam_Final practice files (R practice files, solution keys, LaTeX bodies) for the
-19-question 'ECON 5021 Final Data Analysis SAMPLE 26121000001'. Run from Exam_Final/."""
+"""Generate Final_Prep/Exam_Final_19Q practice files (R practice files, solution keys, LaTeX bodies) for the
+19-question 'ECON 5021 Final Data Analysis SAMPLE 26121000001'. Run from Final_Prep/Exam_Final_19Q/."""
 import os
 
 OUT = os.path.dirname(os.path.abspath(__file__))

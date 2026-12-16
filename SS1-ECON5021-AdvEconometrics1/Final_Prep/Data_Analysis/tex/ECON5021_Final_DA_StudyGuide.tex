@@ -1,0 +1,307 @@
+\documentclass[9.5pt]{article}
+\usepackage[letterpaper,margin=0.6in,top=0.68in,bottom=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage[italic]{mathastext}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\itshape\small ECON 5021 Final Data Analysis Study Guide (Unit 3 + Unit 4)}
+\fancyhead[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt}
+\setlist{itemsep=1pt,topsep=1.5pt}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,showstringspaces=false,language=R,
+  commentstyle=\color{black!50},breaklines=true,frame=single,rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3},xleftmargin=2pt,xrightmargin=2pt,aboveskip=2pt,belowskip=2pt}
+\newtcolorbox{trap}{colback=red!4,colframe=red!50!black,boxrule=0.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\footnotesize}
+\newtcolorbox{tip}{colback=green!5,colframe=green!40!black,boxrule=0.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\footnotesize}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+
+{\Large\bfseries ECON 5021 Final Data Analysis Study Guide}\\[1pt]
+{\small Operational R manual for the computer-based final: \textbf{Part A} (Unit 3, 15 MCQ, 30 min) + \textbf{Part C} (Unit 4, 20--25 MCQ, 75 min). Built from \code{Unit 3 Sample (26121300001)}, updated \code{Unit 4 Sample (26121400001, 20Q)}, \code{Exam\_Final\_19Q}, and Lectures 13--20.}
+
+\section*{1. Exam Map: All 35 Question Types at a Glance}
+\begin{center}\scriptsize
+\begin{tabular}{@{}clll@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{Part A (Unit 3: LRM Extensions \& Time Series, Q1--15)}}\\ \midrule
+Q & Topic & Core R Call / Formula & Primary Trap\\ \midrule
+1 & OLS $R^2$ & \code{summary(m)\$r.squared} & check \code{subset(...)} if asked\\
+2 & BP aux $R^2$ & \code{lm(resid(m)\^{}2 \textasciitilde\ ..., data=new\_data)} & drop \code{m\$na.action} rows before aux fit\\
+3 & BP conclusion & \code{LM = nobs(aux)*R2\_aux; pchisq(LM, K, lower.tail=F)} & df = $K$ regressors (not $n-1$); map $p$ to level\\
+4 & HC0 SE & \code{sqrt(vcovHC(m, type="HC0")["x","x"])} & \code{HC0} (no df adj), NOT conventional SE / HC1\\
+5 & FE within-$R^2$ & \code{r2(fe, "wr2")} (\code{fixest::feols}) & \code{"wr2"} (within), NOT \code{"r2"} (overall)\\
+6 & Cluster SE & \code{coeftable(fe)["x", "Std. Error"]} & pass \code{cluster = \textasciitilde{}id} (or \code{vcov = \textasciitilde{}id})\\
+7 & Cluster $t$-test & \code{coeftable(fe)["x", c("t value","Pr(>|t|)")] } & \code{fixest} uses $t_{G-1}$ df; map $p$ to level\\
+8 & AR(1) $\hat\rho$ & \code{lm(y[-1] \textasciitilde\ y[-n])} (\code{fredr}) & check \code{units="pca"} / \code{"lin"} \& exact dates\\
+9 & Half-life $h$ & \code{log(0.5)/log(rho)} & defined only if $0 < \hat\rho < 1$\\
+10 & Test $H_0: h=h_0$ & delta SE $|\ln 0.5 / (\rho(\ln\rho)^2)|\,se(\hat\rho)$, $t_{n-2}$ & delta method on $h$ vs direct test on $\rho_0 = 0.5^{1/h_0}$\\
+11 & AR(1) mean & \code{alpha / (1 - rho)} & stationary mean, NOT \code{mean(y)}\\
+12 & Scaled slope & \code{10 * coef(m)["x"]} & multiply by 10; units are \textbf{percentage points}\\
+13 & Conv. $t$-stat & \code{(b - 1) / summary(m)\$coef["x","Std. Error"]} & $H_0:\beta=1$, NOT $\beta=0$; \code{None of the above} common\\
+14 & Resid ACF lag & \code{which(abs(acf(resid(m),plot=F)\$acf[-1]) <= band)[1]} & drop lag 0 (\code{[-1]}); band $= \pm 1.96/\sqrt{n}$\\
+15 & HAC $t$-stat & \code{(b - 1) / sqrt(vcovHAC(m)["x","x"])} & \code{vcovHAC} defaults (prewhitened NW) vs \code{prewhite=F}\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Part C (Unit 4: Maximum Likelihood Estimation, Q16--35)}}\\ \midrule
+16 & Sample mean & \code{mean(dat\$r)} & build \code{dat} with \code{[3:n]} \& \code{dplyr::lag} first\\
+17 & ARCH(1) $\hat\alpha$ & \code{optim(..., llfun)} + BFGS polish & enforce $\omega=e^{p_2}$, $\alpha=\text{plogis}(p_3)$\\
+18 & ARCH uncond.\ var & \code{mle\_omega / (1 - mle\_alpha)} & $\hat\omega/(1-\hat\alpha)$, NOT sample \code{var(dat\$r)}\\
+19 & Peak cond.\ vol day & \code{dat\$date[which.max(cond\_sd)]} & uses lagged shock \code{dat\$lr - mle\_mu}, not \code{r}\\
+20 & Next-day $\hat\sigma_{T+1}$ & \code{sqrt(omega + alpha*(tail(dat\$r,1) - mu)\^{}2)} & uses last \textbf{observed} residual $e_T = r_T - \hat\mu$\\
+21 & Density grid $LL$ & \code{sapply(grid, ll)} & pick largest (least negative) log-likelihood\\
+22 & Density $LL(\theta_0)$ & \code{ll(theta\_0)} & sum of $\ln f(x_i\mid\theta_0)$, NOT product\\
+23 & Score $LL'(\theta_0)$ & \code{numDeriv::grad(ll, theta\_0)} (or analytic) & watch sign (maximizing $+LL$, not $-LL$)\\
+24 & Density MLE $\hat\theta$ & \code{optimize(ll, c(1e-3, 50), maximum=T)\$max} & matches analytic $\sqrt{\overline{x^2}}$ for half-normal\\
+25 & Exp $LL(\lambda_0)$ & \code{sum(dexp(X, rate=lam0, log=TRUE))} & \code{dexp} takes \code{rate} $\lambda$, NOT mean $1/\lambda$\\
+26 & Exp MLE $\hat\lambda$ & \code{length(X) / sum(X)} & $1/\bar{X}$, NOT $\bar{X}$\\
+27 & Exp $SE(\hat\lambda)$ & \code{lam\_hat / sqrt(n)} or \code{sqrt(1/optim\$hessian)} & \code{optim} minimizes $-LL$, so \textbf{NO minus sign} on Hessian\\
+28 & Exp $z$-statistic & \code{(lam\_hat - lam0) / se} & normal $z$, NOT $t$\\
+29 & Exp 2-sided $p$ & \code{2 * pnorm(-abs(z))} & multiply by 2 (two-sided); check \code{None of the above}\\
+30 & Mix sample mean & \code{mean(returns)} where \code{returns = returns[2:n]} & drop day 1 (\code{[2:n]}), do NOT use \code{[3:n]} here\\
+31 & Comp-1 $LL$ & \code{sum(dnorm(returns, mu1, sig1, log=TRUE))} & \code{dnorm} uses \textbf{sd} $\sigma_1$, NOT variance $\sigma_1^2$\\
+32 & Mixture $\hat\pi_1$ & multi-start BFGS on $(\text{logit }\pi_1, \mu_2, \ln\sigma_2)$ & avoid $\hat\pi_1 \to 1$ boundary collapse via multi-start\\
+33 & Restricted $LL_r$ & multi-start BFGS with $\mu_2 = \mu_1$ fixed & re-optimize $(\pi_1, \sigma_2)$; never just plug $\mu_2=\mu_1$ into UR\\
+34 & LR statistic & \code{2 * (LL\_u - LL\_r)} & $2(LL_{ur} - LL_r) \ge 0$ (flipped sign gives negative LR)\\
+35 & LR conclusion & \code{pchisq(LR, df = 1, lower.tail = FALSE)} & map $p$ to strictest $\alpha\in\{10\%,5\%,1\%,0.1\%\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{2. Setup: Type This First (and Check Package Order!)}
+\begin{lstlisting}
+library(wooldridge); library(sandwich); library(fixest); library(fredr)
+library(dplyr); library(quantmod)
+fredr_set_key("296957903c04db2287e557c017c3ad45")
+
+# Helper for "What is the strongest conclusion..." questions (Q3, Q7, Q10, Q35)
+conclusion = function(p) {
+  if (p > 0.10) "fail to reject at 10%"
+  else if (p > 0.05) "reject at 10%, not 5%"
+  else if (p > 0.01) "reject at 5%, not 1%"
+  else if (p > 0.001) "reject at 1%, not 0.1%"
+  else "reject at 0.1%"
+}
+\end{lstlisting}
+\begin{trap}
+\textbf{Critical \code{lag()} Masking Trap:} \code{stats::lag(x)} on a plain numeric vector (\code{returns}) returns \code{x} \emph{unshifted} (only adding a \code{tsp} attribute), which makes \code{dat\$lr == dat\$r}, sending $\hat\alpha \to 1$ and $\hat\omega \to 0$! Always attach \code{library(dplyr)} or explicitly write \code{dplyr::lag(returns)[3:n]} and verify \code{head(dat)} shows \code{lr[t] == r[t-1]}.
+\end{trap}
+
+\clearpage
+\section*{3. Master R Skeleton --- Part A (Unit 3: Q1--15)}
+\begin{lstlisting}
+# ---- BLOCK A1 (Q1-4): OLS, Breusch-Pagan, HC0 SE ----
+dat = wooldridge::<dataset1>                     # add subset(...) if specified
+m = lm(<y> ~ <x1> + <x2> + <x3> + <x4>, data = dat)
+summary(m)$r.squared                             # Q1
+u2 = resid(m)^2
+new_data = if (!is.null(m$na.action)) dat[-m$na.action, ] else dat
+aux = lm(u2 ~ <x1> + <x2> + <x3> + <x4>, data = cbind(new_data, u2 = u2))
+summary(aux)$r.squared                           # Q2
+LM = nobs(aux) * summary(aux)$r.squared
+pchisq(LM, df = <K_regressors>, lower.tail = FALSE)   # Q3 -> conclusion()
+sqrt(vcovHC(m, type = "HC0")["<var>", "<var>"])       # Q4
+
+# ---- BLOCK A2 (Q5-7): Fixed Effects + Clustered SE ----
+dat = wooldridge::<panel_data>
+fe = feols(<y_expr> ~ <x_vars> | <id>, data = dat, cluster = ~<id>)
+r2(fe, "wr2")                                    # Q5 (within-R2)
+ct = coeftable(fe)
+ct["<var>", c("Std. Error", "t value", "Pr(>|t|)")]   # Q6 SE, Q7 p-value
+
+# ---- BLOCK A3 (Q8-11): FRED AR(1), Half-Life, Mean ----
+y = fredr("<SERIES>", observation_start = as.Date("<start>"),
+          observation_end = as.Date("<end>"), units = "<pca|lin>")$value
+n = length(y); ar = lm(y[-1] ~ y[-n])
+rho = coef(ar)[2]; alpha = coef(ar)[1]; se_rho = summary(ar)$coefficients[2, 2]
+rho                                              # Q8
+h = log(0.5) / log(rho); h                       # Q9
+se_h = abs(-log(0.5) / (rho * log(rho)^2)) * se_rho
+t_h = (h - <h0>) / se_h
+2 * pt(-abs(t_h), df = df.residual(ar))          # Q10 (delta method)
+alpha / (1 - rho)                                # Q11 (unconditional mean)
+
+# ---- BLOCK A4 (Q12-15): Merged FRED TS, Residual ACF, HAC ----
+s1 = fredr("<S1>", observation_start=as.Date("<d1>"), observation_end=as.Date("<d2>"),
+           frequency="m", units="pc1") %>% select(date, value) %>% rename(y = value)
+s2 = fredr("<S2>", observation_start=as.Date("<d1>"), observation_end=as.Date("<d2>"),
+           frequency="m", units="pc1") %>% select(date, value) %>% rename(x = value)
+dat = inner_join(s1, s2, by = "date")
+m = lm(y ~ x, data = dat); b = coef(m)["x"]
+10 * b                                           # Q12 (change for +10 pp)
+(b - 1) / summary(m)$coefficients["x", "Std. Error"]   # Q13 (conventional t for beta=1)
+ac = acf(resid(m), plot = FALSE, lag.max = 36)$acf[-1]
+which(abs(ac) <= qnorm(0.975) / sqrt(nobs(m)))[1]      # Q14 (first lag inside 95% band)
+(b - 1) / sqrt(vcovHAC(m)["x", "x"])                   # Q15 (HAC t for beta=1)
+\end{lstlisting}
+
+\section*{4. Part A Rules \& Traps}
+\begin{multicols}{2}
+\begin{trap}
+\textbf{BP NAs \& HC0:} If \code{lm} drops missing rows, \code{resid(m)} has length $n_{\text{used}} < \text{nrow(dat)}$; removing \code{m\$na.action} keeps \code{u2} aligned. Use \code{type="HC0"} literally (no $n/(n-K)$ adjustment). Conventional SE and \code{HC1} are common distractors.
+\end{trap}
+\begin{trap}
+\textbf{Half-life $H_0: h = h_0$ (Q10):} Delta method uses $dh/d\rho = -\ln(0.5)/(\rho(\ln\rho)^2)$ with $df = n_{\text{AR}}-2$. Direct test $H_0: \rho = 0.5^{1/h_0}$ gives a slightly different $p$-value (\code{Unit 3 Sample}: \code{c} delta vs \code{b} direct). Check both if an answer seems borderline.
+\end{trap}
+\end{multicols}
+\begin{tip}
+\textbf{ACF \& HAC Details:} \code{acf(...)\$acf[1]} is always lag 0 ($=1.0$); slice \code{[-1]} so index 1 is lag 1. Compare $|r_k| \le \text{\code{qnorm(0.975)}}/\sqrt{\text{\code{nobs(m)}}}$ (or read the dashed blue lines on \code{acf(resid(m))}). For Q15, \code{vcovHAC(m)} defaults to Newey-West with automatic bandwidth and AR(1) prewhitening; \code{NeweyWest(m, prewhite = FALSE)} turns off prewhitening.
+\end{tip}
+
+\clearpage
+\section*{5. Master R Skeleton --- Part C (Unit 4 MLE: Q16--35)}
+\begin{lstlisting}
+# ---- BLOCK C1 (Q16-20): ARCH(1) by MLE ----
+prices = getSymbols("<TICKER>", from = as.Date("<d1>"), to = as.Date("<d2>"), auto.assign = FALSE)
+returns = 100 * as.vector(dailyReturn(Ad(prices))); n = length(returns)
+dat = data.frame(date = as.Date(index(prices))[3:n], r = returns[3:n], lr = dplyr::lag(returns)[3:n])
+mean(dat$r)                                      # Q16
+llfun = function(par) {
+  m = par[1]; om = exp(par[2]); alph = plogis(par[3])
+  sig2 = om + alph * (dat$lr - m)^2
+  -sum(log(dnorm(dat$r, mean = m, sd = sqrt(sig2))))
+}
+res = optim(c(mean(dat$r), log(var(dat$r)), 0), llfun, control = list(maxit=10000, reltol=1e-14))
+res = optim(res$par, llfun, method = "BFGS", control = list(maxit=10000, reltol=1e-15))
+mu = res$par[1]; omega = exp(res$par[2]); alpha = plogis(res$par[3])
+alpha                                            # Q17
+omega / (1 - alpha)                              # Q18 (unconditional variance)
+cond_sd = sqrt(omega + alpha * (dat$lr - mu)^2)
+dat$date[which.max(cond_sd)]                     # Q19 (peak conditional vol date)
+sqrt(omega + alpha * (tail(dat$r, 1) - mu)^2)    # Q20 (next-day conditional sd forecast)
+
+# ---- BLOCK C2 (Q21-24): Custom Density (Grid, LL, Score, MLE) ----
+x = c(<...>)
+ll = function(theta) sum(log(<f(x | theta)>))    # write analytic log-density directly for safety
+sapply(c(<grid_vals>), ll)                       # Q21 (pick largest)
+ll(<theta0>)                                     # Q22
+numDeriv::grad(ll, <theta0>)                     # Q23 (or analytic dLL/dtheta; e.g. -n/t + sum(x^2)/t^3)
+optimize(ll, c(0.01, 50), maximum = TRUE)$maximum # Q24 (or closed-form sqrt(mean(x^2)))
+
+# ---- BLOCK C3 (Q25-29): Exponential MLE & z-Test ----
+X = c(<...>); nobs = length(X)
+sum(dexp(X, rate = <lam0_eval>, log = TRUE))     # Q25
+lam_hat = nobs / sum(X); lam_hat                 # Q26
+se = lam_hat / sqrt(nobs); se                    # Q27 (check: sqrt(1/optim(1, nll, method="BFGS", hessian=T)$hessian))
+z = (lam_hat - <lam0_test>) / se; z              # Q28
+2 * pnorm(-abs(z))                               # Q29
+
+# ---- BLOCK C4 (Q30-35): Two-Component Normal Mixture & LR Test ----
+prices = getSymbols("<TICKER>", from = as.Date("<d1>"), to = as.Date("<d2>"), auto.assign = FALSE)
+returns = 100 * as.vector(dailyReturn(Ad(prices))); returns = returns[2:length(returns)]
+mu1 = <mu1>; sigma1 = <sig1>
+mean(returns)                                    # Q30
+sum(dnorm(returns, mu1, sigma1, log = TRUE))     # Q31 (all from component 1)
+
+nll_u = function(p) {
+  pi1 = plogis(p[1]); mu2 = p[2]; s2 = exp(p[3])
+  -sum(log(pi1 * dnorm(returns, mu1, sigma1) + (1 - pi1) * dnorm(returns, mu2, s2)))
+}
+nll_r = function(p) {
+  pi1 = plogis(p[1]); s2 = exp(p[2])
+  -sum(log(pi1 * dnorm(returns, mu1, sigma1) + (1 - pi1) * dnorm(returns, mu1, s2)))
+}
+best_u = NULL
+for (pi0 in c(.03,.1,.25,.5,.75,.9,.97)) for (m0 in c(-3,-1,0,.5,1.5,3)) for (s0 in c(.4,1,2,3.5,6)) {
+  fit = try(optim(c(qlogis(pi0), m0, log(s0)), nll_u, method="BFGS", control=list(maxit=5000, reltol=1e-13)), silent=T)
+  if (!inherits(fit,"try-error") && is.finite(fit$value)) {
+    p1 = plogis(fit$par[1]); s2 = exp(fit$par[3])
+    if (p1 > 1e-3 && p1 < 1-1e-3 && s2 > 0.01 && s2 < 100 && (is.null(best_u) || fit$value < best_u$value)) best_u = fit
+  }
+}
+best_u = optim(best_u$par, nll_u, method="BFGS", control=list(maxit=5000, reltol=1e-15))
+plogis(best_u$par[1])                            # Q32 (pi1 hat)
+LL_u = -best_u$value
+
+best_r = NULL
+for (pi0 in c(.02,.1,.3,.5,.7,.9,.98)) for (s0 in c(.3,.7,1.2,2,3,5,8)) {
+  fit = try(optim(c(qlogis(pi0), log(s0)), nll_r, method="BFGS", control=list(maxit=5000, reltol=1e-13)), silent=T)
+  if (!inherits(fit,"try-error") && is.finite(fit$value)) {
+    p1 = plogis(fit$par[1]); s2 = exp(fit$par[2])
+    if (p1 > 1e-3 && p1 < 1-1e-3 && s2 > 0.01 && s2 < 100 && (is.null(best_r) || fit$value < best_r$value)) best_r = fit
+  }
+}
+best_r = optim(best_r$par, nll_r, method="BFGS", control=list(maxit=5000, reltol=1e-15))
+LL_r = -best_r$value; LL_r                       # Q33 (restricted LL)
+LR = 2 * (LL_u - LL_r); LR                       # Q34
+pchisq(LR, df = 1, lower.tail = FALSE)           # Q35 -> conclusion()
+\end{lstlisting}
+
+\section*{6. Part C Rules \& Critical Traps}
+\begin{trap}
+\textbf{Hessian Sign Trap (Lecture 20.10 vs 20.19):} In theory, $\widehat{\operatorname{Var}}(\hat\theta) = -H(\hat\theta)^{-1}$ where $H$ is the Hessian of $+LL$. Because \code{optim(..., function(p) -ll(p), hessian = TRUE)} \emph{minimizes the negative log-likelihood}, \code{res\$hessian} is \textbf{already} $-H(\hat\theta)$! Therefore:
+\[
+\widehat{\operatorname{Var}}(\hat\theta) = \text{\code{solve(res\$hessian)}} \qquad (\text{NO minus sign!})
+\]
+Negating \code{res\$hessian} yields negative diagonal entries and \code{NaN} standard errors. Also note: if \code{par} was transformed ($\omega=e^{\text{par}[2]}$), \code{solve(res\$hessian)} gives covariance for the \emph{transformed} \code{par} unless you re-evaluate \code{optim} on untransformed parameters or apply the delta method.
+\end{trap}
+
+\begin{multicols}{2}
+\begin{trap}
+\textbf{Mixture Degeneracy Trap:} Single starting values in \code{nll\_r} (and sometimes \code{nll\_u}) frequently converge to the boundary $\hat\pi_1 \to 1$ (returning the single-component $LL$ from Q31!) or $\hat\sigma_2 \to 0$. Always loop over a starting grid and filter \code{1e-3 < pi1 < 1 - 1e-3} and \code{0.01 < sigma2 < 100}.
+\end{trap}
+\begin{trap}
+\textbf{ARCH Forecast vs Sample Max (Q19 vs Q20):} Q19 maximizes $\hat\sigma_t$ across the sample using \code{dat\$lr} (so the peak date is the day \emph{after} the big shock). Q20 forecasts $\hat\sigma_{T+1}$ using the \textbf{last observed return} \code{e\_T = tail(dat\$r, 1) - mu}. Never use \code{tail(dat\$lr, 1)} for Q20!
+\end{trap}
+\end{multicols}
+
+\begin{tip}
+\textbf{Convergence Polish:} Run Nelder-Mead (\code{optim} default, robust from rough starts) followed by \code{method="BFGS"} with \code{control = list(maxit = 10000, reltol = 1e-15)}, or double-check with \code{nlm(...)}. For ARCH(1), tight convergence matters (e.g., AAPL $\hat\omega/(1-\hat\alpha) = 2.9894 \approx 2.990$).
+\end{tip}
+
+\section*{7. Likely Final Twists \& Lecture Extras (Lectures 17--20)}
+\textbf{1. Other Custom Densities (\code{Exam\_Final\_19Q} \& Dec 14 sample):} Watch parameter order!
+\begin{itemize}[leftmargin=*]
+\item $f(x\mid\theta) = (a\theta)x^{a-1}(1-x^a)^{\theta-1}$ (\code{Exam\_Final\_19Q}): $\theta$ is the \emph{second} exponent $\Rightarrow LL(\theta)=n\ln(a\theta)+(a-1)\sum\ln x_i + (\theta-1)\sum\ln(1-x_i^a)$, $LL'(\theta)=n/\theta + \sum\ln(1-x_i^a)$, $\hat\theta = -n/\sum\ln(1-x_i^a)$.
+\item $f(x\mid\theta) = (\theta b)x^{\theta-1}(1-x^\theta)^{b-1}$ (Dec 14 U4): $\theta$ is the \emph{first} exponent $\Rightarrow$ use \code{numDeriv::grad(ll, th0)} and \code{optimize(ll, ...)}!
+\end{itemize}
+
+\textbf{2. Testing $H_0:\mu_1 = \mu_2$ in a 2-Component Mixture via $z$-Test (Lecture 20.18--19):} If both components are estimated freely ($\text{par}=(\text{logit }\pi_1,\mu_1,\ln\sigma_1,\mu_2,\ln\sigma_2)$), define $\hat\gamma = \hat\mu_1 - \hat\mu_2$:
+\begin{lstlisting}
+V = solve(res$hessian)
+gam_hat = res$par[2] - res$par[4]
+gam_se  = sqrt(V[2, 2] + V[4, 4] - 2 * V[2, 4])   # DO NOT drop -2*Cov(mu1, mu2)!
+z = gam_hat / gam_se;  2 * pnorm(-abs(z))
+\end{lstlisting}
+
+\textbf{3. 3-Component Normal Mixture \& AIC/BIC (Lecture 20.20--23, \code{Data/VT.rds}):}
+\begin{lstlisting}
+par2coef = function(par) {
+  d = exp(par[1]) + exp(par[2]) + 1
+  p1 = exp(par[1])/d; p2 = exp(par[2])/d; p3 = 1 - p1 - p2
+  list(pr = c(p1, p2, p3), mu = par[3:5], sig = exp(par[6:8]))
+}
+AIC = -2 * LL + 2 * K;   BIC = -2 * LL + K * log(n)   # lowest AIC / BIC wins (non-nested!)
+\end{lstlisting}
+
+\textbf{4. Rasch 1PL Ability Model (Lecture 19.11--13, \code{Data/LSAT.rds}):} For known item difficulties $b$ and student answers $y\in\{0,1\}^J$:
+\begin{lstlisting}
+llfun = function(th) { p = exp(th - b) / (1 + exp(th - b)); sum(log(y * p + (1 - y) * (1 - p))) }
+res = optim(0, function(th) -llfun(th), method = "BFGS", hessian = TRUE)
+\end{lstlisting}
+
+\section*{8. Consolidated Practice Inventory in \code{Final\_Prep/}}
+\begin{center}\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+File / Folder & Scope & Variants & Notes\\ \midrule
+\code{Data\_Analysis/ECON5021\_Final\_DA\_*\{,\_Key\}.pdf} & 35Q (Part A + Part C) & Original, A, B, C & Full simulated computer exam\\
+\code{Data\_Analysis/practice\_final\_da\_\{mcq,frq,solutions\}\_*.r} & 35Q combined scripts & Original, A, B, C & Run from blank/FRQ; check key\\
+\code{Exam3\_Unit3/}, \code{Exam4\_Unit4/} & Unit-only (15Q / 20Q) & Original, A, B, C & Same questions split by unit\\
+\code{Exam\_Final\_19Q/} & 19Q (Q1--11 + beta-like + exp) & Original, A, B, C & Extra density-parameterization drill\\
+\code{Practice/Unit\{3,4\}\_Sample\_Worked\_Solutions.md} & Step-by-step walkthroughs & Original samples & Code, numbers, trap notes\\
+\code{Proofs/ECON5021\_Final\_Proofs\_\{Questions,Key\}.pdf} & Part B (28 short answers) & --- & Derivations \& theory\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Target pace:} Part A (15Q) in $<20$ min; Part C (20Q) in $<45$ min (leaves time to verify \code{nobs(m)}, \code{dplyr::lag}, and multi-start convergence).
+
+\end{document}

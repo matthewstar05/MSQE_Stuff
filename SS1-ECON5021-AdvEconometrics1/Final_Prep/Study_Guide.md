@@ -292,9 +292,11 @@ Choose the model with the **lowest** value. The Nov 30 announcement asks whether
 - Lectures 13-20: `Final_Prep/Lectures/lectureECON5021.pdf`
 - Data: `Final_Prep/Data/VT.rds`, `Final_Prep/Data/LSAT.rds`
 - Format reference for computer MCQ and short answer: `Final_Prep/Earlier_Unit_Prep/Exam2_Unit2/` (Unit 2 practice exams and keys). These cover Unit 2 content, but they show the exam style.
-- Instructor's Unit 3 sample: `Final_Prep/Practice/Unit 3 Data Analysis Sample v1.pdf`, with my worked solutions `Practice/Unit3_Sample_Worked_Solutions.md`
+- Instructor's Unit 3 sample: `Final_Prep/Practice/Unit 3 Data Analysis Sample v1.pdf`, with worked solutions `Practice/Unit3_Sample_Worked_Solutions.md`
+- Instructor's Unit 4 sample (updated 20Q): `Final_Prep/Practice/Unit 4 Data Analysis Sample v1.pdf`, with worked solutions `Practice/Unit4_Sample_Worked_Solutions.md`
+- Consolidated Data Analysis hub (Part A Q1-15 + Part C Q16-35): [Data_Analysis/](Data_Analysis/) (`ECON5021_Final_DA_StudyGuide.pdf`, `ECON5021_Final_DA_*.pdf`, `practice_final_da_*.r`)
 - Part B short answers: `Exercises/Short_Answers/Lecture_14_*` and `Lecture_15_*`, plus `Practice/PartB_Short_Answers_Worked.md`
-- Self-made practice: `Practice/`
+- Extra 19Q drill & proofs: [Exam_Final_19Q/](Exam_Final_19Q/), [Proofs/](Proofs/)
 
 
 ## Added Dec 14, 2026
@@ -309,5 +311,5 @@ Choose the model with the **lowest** value. The Nov 30 announcement asks whether
 - Q6-9 new density f(x|theta) = sqrt(2)/(theta sqrt(pi)) exp(-x^2/(2 theta^2)), 6 observations: listed theta with the largest log-likelihood; log-likelihood at theta = 3.6; derivative of the log-likelihood at theta = 3.6 (-n/theta + sum(x^2)/theta^3); theta hat = sqrt(mean(x^2)). The old density (theta x 4.3) x^(theta-1) (1 - x^theta)^(4.3-1) is gone.
 - Q10-14 exponential MLE with 5 observations: log-likelihood at lambda = 0.89; lambda hat; SE; z and two-sided p for H0: lambda = 1.5.
 - Q15-20 new: two-component normal mixture on XLE daily returns, Dec 22, 2021 to Dec 15, 2026, component 1 fixed at N(-0.677, 2.85^2): sample average; log-likelihood if all returns come from component 1; pi1 hat; restricted maximum log-likelihood with mu2 = -0.677; LR = 2(LL_ur - LL_r) ~ chi^2(1); most stringent significance level. Fit it with logit(pi1) and log(sigma2) from several starting values.
-- Practice files, keys and self-made variants A-C (same 20 question types and function order) are in [Exam4_Unit4/](Exam4_Unit4/).
+- Practice files, keys and self-made variants A-C (same 20 question types and function order) are in [Exam4_Unit4/](Exam4_Unit4/), and consolidated 35-question Part A + Part C exams and an operational R study guide are in [Data_Analysis/](Data_Analysis/) (with worked solutions in [Practice/Unit4_Sample_Worked_Solutions.md](Practice/Unit4_Sample_Worked_Solutions.md)).
 - Question counts: the Dec 10 announcement gives Part A 15 computer MCQ, Part B 2-3 time-series short answers, and Part C 20-25 computer MCQ on maximum likelihood. The Unit 3 sample has 15 questions and the updated Unit 4 sample has 20.

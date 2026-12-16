@@ -1,0 +1,414 @@
+\needspace{7\baselineskip}\item \multipart{16}{20}
+
+The following R code retrieves daily stock returns for Microsoft (MSFT) from Yahoo Finance, expressed as percentage points. The sample covers January 03, 2023 through December 14, 2026.
+
+\medskip
+\texttt{library(quantmod)}\\
+\texttt{library(dplyr)}\\
+\vspace{0.6em}\\
+\texttt{prices = getSymbols("MSFT",}\\
+\texttt{\ \ from = as.Date("2023-01-03"),}\\
+\texttt{\ \ to = as.Date("2026-12-14"),}\\
+\texttt{\ \ auto.assign = FALSE)}\\
+\vspace{0.6em}\\
+\texttt{returns = 100*as.vector(dailyReturn(Ad(prices)))}\\
+\texttt{n = length(returns)}\\
+\texttt{dat = data.frame(}\\
+\texttt{\ \ date = as.Date(index(prices))[3:n],}\\
+\texttt{\ \ r = returns[3:n],}\\
+\texttt{\ \ lr = lag(returns)[3:n]}\\
+\texttt{)}
+\medskip
+
+Consider the following ARCH(1) model for daily stock returns:
+\[
+\begin{aligned}
+r_t &= \mu + \varepsilon_t, \\
+\varepsilon_t &\sim N(0, \sigma_t^2), \\
+\sigma_t^2 &= \omega + \alpha \varepsilon_{t-1}^2,
+\end{aligned}
+\]
+
+where $\mu$ is the expected daily return, $\sigma_t^2$ is the conditional variance, $\omega$ > 0, and 0 < $\alpha$ < 1. Estimate the parameters of this ARCH(1) model by maximum likelihood using the data you constructed.\\
+
+What is the average return in the sample you constructed?
+
+\begin{opts}
+\item 0.07872 percent
+
+\item 0.08646 percent
+
+\item \ca{0.08322 percent}
+
+\item 0.10819 percent
+
+\item 0.06242 percent
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the maximum likelihood estimate of $\alpha$?
+
+\begin{opts}
+\item 0.0821
+
+\item 0.0526
+
+\item 0.0953
+
+\item \ca{0.0657}
+
+\item 0.0394
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Assuming the return process is stationary, what is the estimated unconditional variance of daily stock returns?
+
+\begin{opts}
+\item \ca{2.825}
+
+\item 2.639
+
+\item 1.681
+
+\item 3.248
+
+\item 2.401
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+On which trading day in the sample does the ARCH(1) model predict the highest conditional volatility?
+
+\begin{opts}
+\item January 30, 2026
+
+\item April 10, 2025
+
+\item May 02, 2025
+
+\item April 27, 2023
+
+\item \ca{July 31, 2026}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Using the last observed daily return in the sample, what is the predicted conditional standard deviation of the following trading day's return?
+
+\begin{opts}
+\item 1.874
+
+\item \ca{1.629}
+
+\item 1.681
+
+\item 1.336
+
+\item 2.118
+
+\end{opts}
+
+\needspace{7\baselineskip}\item \multipart{21}{24}
+
+Suppose x is a continuous random variable with probability density function
+\[f(x \mid \theta) = \frac{\sqrt{2}}{\theta \sqrt{\pi}} \exp\left(-\frac{x^2}{2 \times \theta^2}\right)\]
+
+You observe 6 independent observations of x:
+\[\big(\, 2.104 \quad 4.512 \quad 1.037 \quad 5.286 \quad 0.663 \quad 3.418 \,\big)\]
+
+Using these observations, answer the following question.
+
+Which of the following values of $\theta$ produces the largest log-likelihood?
+
+\begin{opts}
+\item 2.41
+
+\item 2.78
+
+\item \ca{3.12}
+
+\item 3.55
+
+\item 3.97
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the value of the log-likelihood evaluated at $\theta$ = 2.9?
+
+\begin{opts}
+\item \(-9.33\)
+
+\item \ca{\(-11.66\)}
+
+\item \(-14.58\)
+
+\item \(-13.86\)
+
+\item \(-9.76\)
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the derivative of the log-likelihood evaluated at $\theta$ = 2.9?
+
+\begin{opts}
+\item \ca{0.6341}
+
+\item \(-0.6341\)
+
+\item 0.3170
+
+\item 0.8877
+
+\item 0.7841
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the maximum likelihood estimate of $\theta$?
+
+\begin{opts}
+\item 2.837
+
+\item 2.344
+
+\item 1.879
+
+\item 3.978
+
+\item \ca{3.315}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item \multipart{25}{29}
+
+Many workers quit their job after a short period of time. You have data from 6 workers which represents the number of years they were employed in their first job that is provided below
+\[X = \big(\, 0.12 \quad 0.45 \quad 0.03 \quad 1.10 \quad 0.62 \quad 0.27 \,\big)\]
+
+You assume that the years that individual i will be employed in their first job ($x_i$ ) can be represented by an exponential distribution with rate parameter $\lambda$, such that
+\[f(x_i \mid \lambda) = \lambda e^{-\lambda x_i}\]
+
+Given this model,\\
+
+What is the value of the log likelihood derived from these 6 observations if $\lambda$ = 0.75?
+
+\begin{opts}
+\item \(-2.5680\)
+
+\item \(-4.9526\)
+
+\item \ca{\(-3.6686\)}
+
+\item \(-4.7686\)
+
+\item None of the Above
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the maximum likelihood estimate of $\lambda$?
+
+\begin{opts}
+\item 0.4317
+
+\item \ca{2.3166}
+
+\item 3.0116
+
+\item 1.7375
+
+\item None of the Above
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the standard error of the maximum likelihood estimate of $\lambda$?
+
+\begin{opts}
+\item 0.3861
+
+\item 0.8944
+
+\item 1.3240
+
+\item \ca{0.9457}
+
+\item None of the Above
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Consider the null hypothesis that H0 : $\lambda$ = 1.2. Using the maximum likelihood estimates, what is the value of the z-statistic for this hypothesis test?
+
+\begin{opts}
+\item \(-1.1807\)
+
+\item 2.8920
+
+\item 1.7710
+
+\item 1.4807
+
+\item \ca{None of the Above}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Consider the null hypothesis that H0 : $\lambda$ = 1.2. Using the maximum likelihood estimates, what is the p-value for the two-sided hypothesis test?
+
+\begin{opts}
+\item 0.1189
+
+\item 0.7623
+
+\item \ca{0.2377}
+
+\item 0.3091
+
+\item None of the Above
+
+\end{opts}
+
+\needspace{7\baselineskip}\item \multipart{30}{35}
+
+The following R code retrieves daily returns for Financial Select Sector SPDR Fund (XLF) from Yahoo Finance, expressed as percentage points. The sample covers December 22, 2021 through December 15, 2026.
+
+\medskip
+\texttt{library(quantmod)}\\
+\texttt{prices = getSymbols("XLF",}\\
+\texttt{\ \ from = as.Date("2021-12-22"),}\\
+\texttt{\ \ to = as.Date("2026-12-15"),}\\
+\texttt{\ \ auto.assign = FALSE)}\\
+\vspace{0.6em}\\
+\texttt{returns = 100*as.vector(dailyReturn(Ad(prices)))}\\
+\texttt{n = length(returns)}\\
+\texttt{returns = returns[2:n]}
+\medskip
+
+Suppose we model daily XLF returns, $r_t$ , using a mixture of two normal distributions. We know that the first component has mean $\mu_1$ = $-$0.500 and standard deviation $\sigma_1$ = 2, but its mixing probability $\pi_1$ is unknown. Specifically,
+\[r_t \sim \pi_1 N(-0.500, 2^2) + \pi_2 N(\mu_2, \sigma_2^2),\]
+
+where $\pi_1$ + $\pi_2$ = 1.
+
+What is the sample average daily return for XLF?
+
+\begin{opts}
+\item \ca{0.03951 percent}
+
+\item 0.05531 percent
+
+\item 0.02173 percent
+
+\item 0.07451 percent
+
+\item 0.01151 percent
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Assume that all observed returns come from the normal distribution
+\[r_t \sim N(-0.500, 2^2).\]
+
+What is the value of the log-likelihood under this assumption?
+
+\begin{opts}
+\item \(-1948\)
+
+\item \(-1878\)
+
+\item \(-2040\)
+
+\item \ca{\(-2265\)}
+
+\item \(-2446\)
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Maximize the log-likelihood for the two-component normal mixture, assuming that the first component has distribution N($-$0.500, 2$^2$). What is the estimated mixing probability $\hat\pi_1$ for this component?
+
+\begin{opts}
+\item \ca{0.1821}
+
+\item 0.1423
+
+\item 0.8179
+
+\item 0.2458
+
+\item 0.1275
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Re-estimate the model imposing the restriction $\mu_2$ = $-$0.500. What is the maximized value of the log-likelihood for this restricted model?
+
+\begin{opts}
+\item \(-1878\)
+
+\item \(-2265\)
+
+\item \ca{\(-2040\)}
+
+\item \(-1948\)
+
+\item \(-1836\)
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+Consider the null hypothesis H0 : $\mu_2$ = $-$0.500. The likelihood ratio test statistic is
+\[LR = 2\left(LL(\hat\theta_{ur}) - LL(\hat\theta_r)\right) \sim \chi^2_1,\]
+
+where $\hat\theta_{ur}$ and $\hat\theta_r$ are the unrestricted and restricted maximum likelihood estimates, respectively.
+
+What is the value of the likelihood ratio test statistic?
+
+\begin{opts}
+\item 161.4
+
+\item 387.3
+
+\item 274.3
+
+\item 362.8
+
+\item \ca{322.8}
+
+\end{opts}
+
+\needspace{7\baselineskip}\item Given the information above.
+
+What is the most stringent significance level at which we can reject the null hypothesis H0 : $\mu_2$ = $-$0.500 using a likelihood ratio test?
+
+\begin{opts}
+\item We cannot reject the null hypothesis at the 10\% significance level.
+
+\item We can reject the null hypothesis at the 10\% significance level, but not at 5\%.
+
+\item We can reject the null hypothesis at the 5\% significance level, but not at 1\%.
+
+\item We can reject the null hypothesis at the 1\% significance level, but not at 0.1\%.
+
+\item \ca{We can reject the null hypothesis at the 0.1\% significance level.}
+
+\end{opts}
+
