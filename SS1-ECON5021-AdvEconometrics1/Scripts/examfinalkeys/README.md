@@ -4,9 +4,9 @@ RStudio addins that insert the universal ECON 5021 Final Exam data-analysis fram
 
 ## Shortcuts (RStudio only: `com.rstudio.desktop`)
 
-Hold **`Shift + Tab`**, then press the question key (tapping `Shift + Tab` alone still unindents normally):
+Hold **`Shift + \` (the `|` key)**, then press the question key (tapping `|` alone still types `|`):
 
-| Keys (`Shift+Tab` + ...) | Questions | Coverage |
+| Keys (`\|` + ...) | Questions | Coverage |
 |---|---|---|
 | `1 2 3 4 5 6 7 8 9 0` | Q1 – Q10 | Part A: OLS/BP/HC0 (1–4), FE/Cluster (5–7), FRED AR(1) (8–10) |
 | `Q W E R T Y U I O P` | Q11 – Q20 | Part A mean + FRED merge/ACF/HAC (11–15), Part C ARCH(1) (16–20, U4 Q1–Q5) |
