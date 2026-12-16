@@ -1,0 +1,10 @@
+Package: examfinalkeys
+Title: ECON 5021 Final Data Analysis Skeleton Inserts for RStudio
+Version: 0.1.0
+Description: RStudio addins that insert the universal ECON 5021 Final Exam
+    data-analysis skeleton for each question (Q1-Q35: Part A Q1-Q15 + Part C
+    Q16-Q35) at the cursor. Bound to Shift+Tab + {1-0, Q-P, A-;, Z-B} via
+    Karabiner-Elements (RStudio only).
+License: file LICENSE
+Encoding: UTF-8
+Imports: rstudioapi

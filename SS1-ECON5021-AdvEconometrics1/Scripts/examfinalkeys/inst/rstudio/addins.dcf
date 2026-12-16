@@ -1,0 +1,174 @@
+Name: Final Q01 (U3 Q1) - OLS R-squared
+Description: Insert the Final Exam Q1 (Unit 3 Q1) framework at the cursor.
+Binding: q1
+Interactive: false
+
+Name: Final Q02 (U3 Q2) - BP auxiliary R-squared
+Description: Insert the Final Exam Q2 (Unit 3 Q2) framework at the cursor.
+Binding: q2
+Interactive: false
+
+Name: Final Q03 (U3 Q3) - BP LM test
+Description: Insert the Final Exam Q3 (Unit 3 Q3) framework at the cursor.
+Binding: q3
+Interactive: false
+
+Name: Final Q04 (U3 Q4) - HC0 standard error
+Description: Insert the Final Exam Q4 (Unit 3 Q4) framework at the cursor.
+Binding: q4
+Interactive: false
+
+Name: Final Q05 (U3 Q5) - FE within-R-squared
+Description: Insert the Final Exam Q5 (Unit 3 Q5) framework at the cursor.
+Binding: q5
+Interactive: false
+
+Name: Final Q06 (U3 Q6) - Clustered standard error
+Description: Insert the Final Exam Q6 (Unit 3 Q6) framework at the cursor.
+Binding: q6
+Interactive: false
+
+Name: Final Q07 (U3 Q7) - Clustered t-test
+Description: Insert the Final Exam Q7 (Unit 3 Q7) framework at the cursor.
+Binding: q7
+Interactive: false
+
+Name: Final Q08 (U3 Q8) - FRED AR(1) rho
+Description: Insert the Final Exam Q8 (Unit 3 Q8) framework at the cursor.
+Binding: q8
+Interactive: false
+
+Name: Final Q09 (U3 Q9) - AR(1) half-life
+Description: Insert the Final Exam Q9 (Unit 3 Q9) framework at the cursor.
+Binding: q9
+Interactive: false
+
+Name: Final Q10 (U3 Q10) - Half-life hypothesis test
+Description: Insert the Final Exam Q10 (Unit 3 Q10) framework at the cursor.
+Binding: q10
+Interactive: false
+
+Name: Final Q11 (U3 Q11) - AR(1) unconditional mean
+Description: Insert the Final Exam Q11 (Unit 3 Q11) framework at the cursor.
+Binding: q11
+Interactive: false
+
+Name: Final Q12 (U3 Q12) - Merged FRED TS +10pp effect
+Description: Insert the Final Exam Q12 (Unit 3 Q12) framework at the cursor.
+Binding: q12
+Interactive: false
+
+Name: Final Q13 (U3 Q13) - Conventional OLS t-stat (beta = 1)
+Description: Insert the Final Exam Q13 (Unit 3 Q13) framework at the cursor.
+Binding: q13
+Interactive: false
+
+Name: Final Q14 (U3 Q14) - First residual ACF lag inside 95% band
+Description: Insert the Final Exam Q14 (Unit 3 Q14) framework at the cursor.
+Binding: q14
+Interactive: false
+
+Name: Final Q15 (U3 Q15) - HAC t-stat (beta = 1)
+Description: Insert the Final Exam Q15 (Unit 3 Q15) framework at the cursor.
+Binding: q15
+Interactive: false
+
+Name: Final Q16 (U4 Q1) - ARCH(1) data setup and average return
+Description: Insert the Final Exam Q16 (Unit 4 Q1) framework at the cursor.
+Binding: q16
+Interactive: false
+
+Name: Final Q17 (U4 Q2) - ARCH(1) MLE alpha
+Description: Insert the Final Exam Q17 (Unit 4 Q2) framework at the cursor.
+Binding: q17
+Interactive: false
+
+Name: Final Q18 (U4 Q3) - ARCH(1) unconditional variance
+Description: Insert the Final Exam Q18 (Unit 4 Q3) framework at the cursor.
+Binding: q18
+Interactive: false
+
+Name: Final Q19 (U4 Q4) - ARCH(1) peak conditional volatility day
+Description: Insert the Final Exam Q19 (Unit 4 Q4) framework at the cursor.
+Binding: q19
+Interactive: false
+
+Name: Final Q20 (U4 Q5) - ARCH(1) next-day conditional sd forecast
+Description: Insert the Final Exam Q20 (Unit 4 Q5) framework at the cursor.
+Binding: q20
+Interactive: false
+
+Name: Final Q21 (U4 Q6) - Custom density grid log-likelihood
+Description: Insert the Final Exam Q21 (Unit 4 Q6) framework at the cursor.
+Binding: q21
+Interactive: false
+
+Name: Final Q22 (U4 Q7) - Custom density log-likelihood at theta0
+Description: Insert the Final Exam Q22 (Unit 4 Q7) framework at the cursor.
+Binding: q22
+Interactive: false
+
+Name: Final Q23 (U4 Q8) - Custom density derivative at theta0
+Description: Insert the Final Exam Q23 (Unit 4 Q8) framework at the cursor.
+Binding: q23
+Interactive: false
+
+Name: Final Q24 (U4 Q9) - Custom density MLE
+Description: Insert the Final Exam Q24 (Unit 4 Q9) framework at the cursor.
+Binding: q24
+Interactive: false
+
+Name: Final Q25 (U4 Q10) - Exponential log-likelihood at lambda0
+Description: Insert the Final Exam Q25 (Unit 4 Q10) framework at the cursor.
+Binding: q25
+Interactive: false
+
+Name: Final Q26 (U4 Q11) - Exponential MLE of lambda
+Description: Insert the Final Exam Q26 (Unit 4 Q11) framework at the cursor.
+Binding: q26
+Interactive: false
+
+Name: Final Q27 (U4 Q12) - Exponential SE of lambda_hat
+Description: Insert the Final Exam Q27 (Unit 4 Q12) framework at the cursor.
+Binding: q27
+Interactive: false
+
+Name: Final Q28 (U4 Q13) - Exponential z-statistic
+Description: Insert the Final Exam Q28 (Unit 4 Q13) framework at the cursor.
+Binding: q28
+Interactive: false
+
+Name: Final Q29 (U4 Q14) - Exponential two-sided p-value
+Description: Insert the Final Exam Q29 (Unit 4 Q14) framework at the cursor.
+Binding: q29
+Interactive: false
+
+Name: Final Q30 (U4 Q15) - Normal mixture setup and average return
+Description: Insert the Final Exam Q30 (Unit 4 Q15) framework at the cursor.
+Binding: q30
+Interactive: false
+
+Name: Final Q31 (U4 Q16) - Mixture component-1 log-likelihood
+Description: Insert the Final Exam Q31 (Unit 4 Q16) framework at the cursor.
+Binding: q31
+Interactive: false
+
+Name: Final Q32 (U4 Q17) - Unrestricted 2-component mixture MLE
+Description: Insert the Final Exam Q32 (Unit 4 Q17) framework at the cursor.
+Binding: q32
+Interactive: false
+
+Name: Final Q33 (U4 Q18) - Restricted mixture MLE (mu2 = mu1)
+Description: Insert the Final Exam Q33 (Unit 4 Q18) framework at the cursor.
+Binding: q33
+Interactive: false
+
+Name: Final Q34 (U4 Q19) - Mixture likelihood ratio statistic
+Description: Insert the Final Exam Q34 (Unit 4 Q19) framework at the cursor.
+Binding: q34
+Interactive: false
+
+Name: Final Q35 (U4 Q20) - Mixture LR test p-value
+Description: Insert the Final Exam Q35 (Unit 4 Q20) framework at the cursor.
+Binding: q35
+Interactive: false
