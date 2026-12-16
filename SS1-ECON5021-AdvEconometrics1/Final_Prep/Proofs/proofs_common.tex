@@ -1,65 +1,51 @@
-% ECON 5021 final (Unit 3 and Unit 4): every proof / derivation / short-answer question, exam style.
-% Layout mirrors SS1-ECON5030-MicroeconomicAnalysis/Final_Prep/Practice/Combined_Exam_Key.tex
-\documentclass[12pt]{article}
-\usepackage[letterpaper,left=0.95in,right=1.05in,top=1.25in,bottom=0.95in,headheight=14pt,headsep=18pt]{geometry}
+% ECON 5021 final, Part B: the six Canvas short-answer questions (Lecture 14 Q1-Q3, Lecture 15 Q1-Q3).
+% Key: red = minimum answer to memorize, blue = optional steps / reasoning.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.7in,bottom=0.75in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
-\usepackage{needspace}
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 
-\definecolor{studentblue}{HTML}{154FA3}
-\pagestyle{myheadings}
-\markright{}
-\widowpenalty=8000
-\clubpenalty=8000
+\definecolor{keyred}{HTML}{C0161A}
+\definecolor{keyblue}{HTML}{154FA3}
+\pagestyle{plain}
+\setlength\parindent{0pt}
 \setlength\emergencystretch{2em}
+\setlength{\jot}{3pt}
+\setlist{topsep=2pt,itemsep=5pt,parsep=1pt,leftmargin=1.6em}
 
 \newif\ifanswers
 \answersfalse
 \ifdefined\ANSWERS \answerstrue \fi
 
-\newcommand{\ExamTitle}[2]{%
-  \begin{center}
-    {\LARGE #1\par}
-    \vspace{0.45em}
-    Econ 5021\par
-    \vspace{0.2em}
-    {\normalsize #2}
-  \end{center}
-  \vspace{0.3em}%
-}
+\newcommand{\R}[1]{{\color{keyred}#1}}
+\newcommand{\B}[1]{{\color{keyblue}#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Cor}{Cor}
 
-\setlength{\jot}{4pt}
-\newenvironment{ExamQuestions}{%
-  \begin{list}{}{%
-    \setlength{\leftmargin}{2.42em}%
-    \setlength{\labelsep}{0.48em}%
-    \setlength{\labelwidth}{1.94em}%
-    \setlength{\itemsep}{0.75em}%
-    \setlength{\parsep}{0.25em}%
-    \setlength{\topsep}{0.55em}%
-    \renewcommand{\makelabel}[1]{\textbf{##1}\hfil}%
-  }%
-}{\end{list}}
-
-% \src{...}: small gray source note after a question
+% \src{...}: small gray note
 \newcommand{\src}[1]{{\footnotesize\color{black!55} [#1]}}
 
-% \ExamQuestion{label}{question}{answer}
-\newcommand{\ExamQuestion}[3]{%
-  \item[#1]\begin{minipage}[t]{\linewidth}%
-    #2\par
-    \ifanswers
-      \medskip
-      \begingroup
-        \small\color{studentblue}%
-        \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
-        \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
-        #3\par
-      \endgroup
-    \else
-      \vspace{1.1in}%
-    \fi
-  \end{minipage}%
+% \Part{label}{question}{answer}
+\newcommand{\Part}[3]{%
+  \item[\textbf{#1}] #2\par
+  \ifanswers
+    \begingroup
+      \setlength{\abovedisplayskip}{3pt plus 1pt}%
+      \setlength{\belowdisplayskip}{3pt plus 1pt}%
+      \setlength{\abovedisplayshortskip}{2pt}%
+      \setlength{\belowdisplayshortskip}{2pt}%
+      \vspace{1pt}#3\par
+    \endgroup
+  \else
+    \vspace{1.0in}%
+  \fi
+}
+
+\newcommand{\Question}[2]{%
+  \par\medskip
+  {\large\bfseries #1}\quad\src{#2}\par\smallskip
 }

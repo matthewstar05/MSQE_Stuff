@@ -48,7 +48,7 @@ The instructor did not state lecture ranges for each unit. Lecture 13 is grouped
 | [Exam3_Unit3/](Exam3_Unit3/) | Unit 3 (Part A) data analysis: practice R files (original sample and self-made variants A-C, MCQ and free response), solution keys, and exam-style PDFs |
 | [Exam4_Unit4/](Exam4_Unit4/) | Unit 4 (Part C) data analysis: practice R files, built from the instructor's updated 20-question Unit 4 Data Analysis Sample, with self-made variants A-C, solution keys, and exam-style PDFs |
 | [Practice/Unit 4 Data Analysis Sample v1.pdf](Practice/Unit%204%20Data%20Analysis%20Sample%20v1.pdf) | Instructor's Unit 4 data analysis sample (updated version, 20 MCQ, compiled Dec 15; replaces the Dec 14 version with 13 MCQ) |
-| [Proofs/](Proofs/) | Exam-style proofs and short-answer set for Units 3 and 4: `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (minimal, vertically spaced short answers in blue), 28 questions |
+| [Proofs/](Proofs/) | Part B short answers: the only six questions that can appear (Canvas Lecture 14 Q1-Q3 and Lecture 15 Q1-Q3). `ECON5021_Final_Proofs_Questions.pdf` (blank) and `ECON5021_Final_Proofs_Key.pdf` (minimum answer in red, optional reasoning in blue, following the Canvas solutions) |
 | [Exam_Final_19Q/](Exam_Final_19Q/) | Self-made practice for the 19-question "ECON 5021 Final Data Analysis SAMPLE 26121000001" (from Downloads, not on Canvas), moved into `Final_Prep/`, with variants A-C, solution keys and exam-style PDFs. See the note below. |
 
 `Lectures/`, `Data/`, `Earlier_Unit_Prep/`, and the instructor samples in `Practice/` are relative
