@@ -2,115 +2,263 @@
 # Placeholders are ALL CAPS; insert_skeleton() selects the first code placeholder.
 
 snippets = list(
-  q1 = 'library(wooldridge); dat = wooldridge::DATASET   # add subset(dat, ...) if needed
+  q1 = '# Q1: OLS R-squared
+library(wooldridge)
+dat = wooldridge::DATASET
 m = lm(OUTCOME ~ X1 + X2 + X3 + X4, data = dat)
 summary(m)$r.squared
 ',
-  q2 = 'u2 = resid(m)^2; new_data = if (!is.null(m$na.action)) dat[-m$na.action, ] else dat
-aux = lm(update(formula(m), u2 ~ .), data = cbind(new_data, u2 = u2))
+  q2 = '# Q2: Breusch-Pagan auxiliary R-squared
+u2 = resid(m)^2
+new_data = if (!is.null(m$na.action)) dat[-m$na.action, ] else dat
+aux_formula = update(formula(m), u2 ~ .)
+aux = lm(aux_formula, data = cbind(new_data, u2 = u2))
 summary(aux)$r.squared
 ',
-  q3 = 'LM = nobs(aux) * summary(aux)$r.squared
-c(LM = LM, p = pchisq(LM, df = length(coef(aux)) - 1, lower.tail = FALSE))   # <=.001 e | .01 d | .05 c | .10 b | > a
+  q3 = '# Q3: Breusch-Pagan test p-value
+LM = nobs(aux) * summary(aux)$r.squared
+df_bp = length(coef(aux)) - 1
+p_bp = pchisq(LM, df = df_bp, lower.tail = FALSE)
+p_bp
 ',
-  q4 = 'sqrt(diag(sandwich::vcovHC(m, type = "HC0")))["VAR"]
+  q4 = '# Q4: HC0 standard error
+library(sandwich)
+v = "VAR"
+se_hc0 = sqrt(vcovHC(m, type = "HC0")[v, v])
+se_hc0
 ',
-  q5 = 'library(wooldridge); library(fixest); dat = wooldridge::DATASET
+  q5 = '# Q5: Fixed effects within R-squared
+library(wooldridge)
+library(fixest)
+dat = wooldridge::DATASET
 fe = feols(OUTCOME ~ X_VARS | CLUSTER_ID, data = dat, cluster = ~CLUSTER_ID)
 r2(fe, "wr2")
 ',
-  q6 = 'fixest::coeftable(fe)["VAR", "Std. Error"]
+  q6 = '# Q6: Clustered standard error
+ct = coeftable(fe)
+ct["VAR", "Std. Error"]
 ',
-  q7 = 'fixest::coeftable(fe)["VAR", c("t value", "Pr(>|t|)")]   # <=.001 e | .01 d | .05 c | .10 b | > a
+  q7 = '# Q7: Clustered t-test p-value
+ct = coeftable(fe)
+ct["VAR", "Pr(>|t|)"]
 ',
-  q8 = 'library(fredr); fredr_set_key("296957903c04db2287e557c017c3ad45")
-y = fredr("SERIES", observation_start = as.Date("START_DATE"), observation_end = as.Date("END_DATE"), units = "UNITS")$value
-n = length(y); ar = lm(y[-1] ~ y[-n]); rho = unname(coef(ar)[2]); alpha = unname(coef(ar)[1]); se_rho = summary(ar)$coefficients[2, 2]; rho
+  q8 = '# Q8: AR(1) rho estimate
+library(fredr)
+fredr_set_key("296957903c04db2287e557c017c3ad45")
+y = fredr("SERIES",
+  observation_start = as.Date("START_DATE"),
+  observation_end = as.Date("END_DATE"),
+  units = "UNITS")$value
+n = length(y)
+ar = lm(y[-1] ~ y[-n])
+rho = unname(coef(ar)[2])
+alpha = unname(coef(ar)[1])
+se_rho = summary(ar)$coefficients[2, "Std. Error"]
+rho
 ',
-  q9 = '(h = log(0.5) / log(rho))
+  q9 = '# Q9: AR(1) half-life
+h = log(0.5) / log(rho)
+h
 ',
-  q10 = 'se_h = abs(-log(0.5) / (rho * log(rho)^2)) * se_rho; t_h = (h - H0) / se_h
-c(t = t_h, p = 2 * pt(-abs(t_h), df = df.residual(ar)))   # <=.001 e | .01 d | .05 c | .10 b | > a
+  q10 = '# Q10: AR(1) half-life test p-value
+h0 = H0
+se_h = abs(-log(0.5) / (rho * log(rho)^2)) * se_rho
+t_h = (h - h0) / se_h
+p_h = 2 * pt(-abs(t_h), df = df.residual(ar))
+p_h
 ',
-  q11 = 'alpha / (1 - rho)
+  q11 = '# Q11: AR(1) unconditional mean
+alpha / (1 - rho)
 ',
-  q12 = 'library(fredr); library(dplyr); fredr_set_key("296957903c04db2287e557c017c3ad45")
-d1 = as.Date("START_DATE"); d2 = as.Date("END_DATE")
-s1 = fredr("Y_SERIES", observation_start = d1, observation_end = d2, frequency = "m", units = "pc1") %>% select(date, value) %>% rename(y = value)
-s2 = fredr("X_SERIES", observation_start = d1, observation_end = d2, frequency = "m", units = "pc1") %>% select(date, value) %>% rename(x = value)
-m = lm(y ~ x, data = inner_join(s1, s2, by = "date")); b = unname(coef(m)["x"]); 10 * b   # edit 10 if pp != 10
+  q12 = '# Q12: Merged FRED slope effect
+library(fredr)
+library(dplyr)
+fredr_set_key("296957903c04db2287e557c017c3ad45")
+d1 = as.Date("START_DATE")
+d2 = as.Date("END_DATE")
+s1 = fredr("Y_SERIES", observation_start = d1, observation_end = d2, frequency = "m", units = "pc1") %>%
+  select(date, value) %>%
+  rename(y = value)
+s2 = fredr("X_SERIES", observation_start = d1, observation_end = d2, frequency = "m", units = "pc1") %>%
+  select(date, value) %>%
+  rename(x = value)
+dat = inner_join(s1, s2, by = "date")
+m = lm(y ~ x, data = dat)
+b = unname(coef(m)["x"])
+10 * b
 ',
-  q13 = '(b - 1) / summary(m)$coefficients["x", "Std. Error"]   # edit 1 if H0 beta != 1
+  q13 = '# Q13: Conventional OLS t-statistic
+se_conv = summary(m)$coefficients["x", "Std. Error"]
+(b - 1) / se_conv
 ',
-  q14 = 'ac = acf(resid(m), plot = FALSE, lag.max = 36)$acf[-1]
-which(abs(ac) <= qnorm(0.975) / sqrt(nobs(m)))[1]
+  q14 = '# Q14: First residual ACF lag inside 95% band
+ac = acf(resid(m), plot = FALSE, lag.max = 36)$acf[-1]
+band = qnorm(0.975) / sqrt(nobs(m))
+which(abs(ac) <= band)[1]
 ',
-  q15 = '(b - 1) / sqrt(sandwich::vcovHAC(m)["x", "x"])   # no prewhite: NeweyWest(m, prewhite = FALSE)
+  q15 = '# Q15: HAC t-statistic
+library(sandwich)
+se_hac = sqrt(vcovHAC(m)["x", "x"])
+(b - 1) / se_hac
 ',
-  q16 = 'library(quantmod); library(dplyr)
-prices = getSymbols("TICKER", from = as.Date("START_DATE"), to = as.Date("END_DATE"), auto.assign = FALSE)
-returns = 100 * as.vector(dailyReturn(Ad(prices))); n = length(returns)
-dat = data.frame(date = as.Date(index(prices))[3:n], r = returns[3:n], lr = dplyr::lag(returns)[3:n]); mean(dat$r)
+  q16 = '# Q16: ARCH(1) data setup and mean return
+library(quantmod)
+library(dplyr)
+prices = getSymbols("TICKER",
+  from = as.Date("START_DATE"),
+  to = as.Date("END_DATE"),
+  auto.assign = FALSE)
+returns = 100 * as.vector(dailyReturn(Ad(prices)))
+n = length(returns)
+dat = data.frame(
+  date = as.Date(index(prices))[3:n],
+  r = returns[3:n],
+  lr = dplyr::lag(returns)[3:n]
+)
+mean(dat$r)
 ',
-  q17 = 'llfun = function(p) -sum(dnorm(dat$r, p[1], sqrt(exp(p[2]) + plogis(p[3]) * (dat$lr - p[1])^2), log = TRUE))
-res = optim(c(mean(dat$r), log(var(dat$r)), 0), llfun, control = list(maxit = 1e4, reltol = 1e-14))
-res = optim(res$par, llfun, method = "BFGS", control = list(maxit = 1e4, reltol = 1e-15))
-mle_mu = res$par[1]; mle_omega = exp(res$par[2]); (mle_alpha = plogis(res$par[3]))
+  q17 = '# Q17: ARCH(1) MLE alpha
+llfun = function(par) {
+  m = par[1]
+  om = exp(par[2])
+  alph = plogis(par[3])
+  lag_e = dat$lr - m
+  sig2 = om + alph * lag_e^2
+  -sum(dnorm(dat$r, mean = m, sd = sqrt(sig2), log = TRUE))
+}
+start_par = c(mean(dat$r), log(var(dat$r)), 0)
+mle_res = optim(start_par, llfun, control = list(maxit = 10000, reltol = 1e-14))
+mle_res = optim(mle_res$par, llfun, method = "BFGS", control = list(maxit = 10000, reltol = 1e-15))
+mle_mu = mle_res$par[1]
+mle_omega = exp(mle_res$par[2])
+mle_alpha = plogis(mle_res$par[3])
+mle_alpha
 ',
-  q18 = 'mle_omega / (1 - mle_alpha)
+  q18 = '# Q18: ARCH(1) unconditional variance
+mle_omega / (1 - mle_alpha)
 ',
-  q19 = 'format(dat$date[which.max(sqrt(mle_omega + mle_alpha * (dat$lr - mle_mu)^2))], "%B %d, %Y")
+  q19 = '# Q19: ARCH(1) peak conditional volatility date
+cond_sd = sqrt(mle_omega + mle_alpha * (dat$lr - mle_mu)^2)
+format(dat$date[which.max(cond_sd)], "%B %d, %Y")
 ',
-  q20 = 'sqrt(mle_omega + mle_alpha * (tail(dat$r, 1) - mle_mu)^2)
+  q20 = '# Q20: ARCH(1) next-day conditional sd forecast
+e_T = tail(dat$r, 1) - mle_mu
+sqrt(mle_omega + mle_alpha * e_T^2)
 ',
-  q21 = 'x = c(OBS); grid = c(GRID)
-ll = function(theta) sum(0.5 * log(2) - log(theta) - 0.5 * log(pi) - x^2 / (2 * theta^2))   # edit pdf if changed
-setNames(sapply(grid, ll), grid)
+  q21 = '# Q21: Custom density best grid theta
+x = c(OBS)
+ll = function(theta) {
+  sum(0.5 * log(2) - log(theta) - 0.5 * log(pi) - x^2 / (2 * theta^2))
+}
+grid = c(GRID)
+ll_vals = sapply(grid, ll)
+grid[which.max(ll_vals)]
 ',
-  q22 = 'll(THETA0)
+  q22 = '# Q22: Custom density log-likelihood at theta0
+ll(THETA0)
 ',
-  q23 = 'numDeriv::grad(ll, THETA0)   # half-normal analytic: -length(x)/THETA0 + sum(x^2)/THETA0^3
+  q23 = '# Q23: Custom density derivative at theta0
+numDeriv::grad(ll, THETA0)
 ',
-  q24 = 'optimize(ll, c(1e-4, 100), maximum = TRUE)$maximum   # half-normal analytic: sqrt(mean(x^2))
+  q24 = '# Q24: Custom density MLE
+optimize(ll, c(1e-4, 100), maximum = TRUE)$maximum
 ',
-  q25 = 'X = c(OBS); nobs = length(X)
+  q25 = '# Q25: Exponential log-likelihood at lambda0
+X = c(OBS)
+nobs = length(X)
 sum(dexp(X, rate = LAM0, log = TRUE))
 ',
-  q26 = '(lambda_hat = nobs / sum(X))
+  q26 = '# Q26: Exponential MLE of lambda
+lambda_hat = nobs / sum(X)
+lambda_hat
 ',
-  q27 = '(se = lambda_hat / sqrt(nobs))
+  q27 = '# Q27: Exponential standard error
+se = lambda_hat / sqrt(nobs)
+se
 ',
-  q28 = '(z = (lambda_hat - LAM_NULL) / se)
+  q28 = '# Q28: Exponential z-statistic
+z = (lambda_hat - LAM_NULL) / se
+z
 ',
-  q29 = '2 * pnorm(-abs(z))
+  q29 = '# Q29: Exponential two-sided p-value
+2 * pnorm(-abs(z))
 ',
-  q30 = 'library(quantmod)
-prices = getSymbols("TICKER", from = as.Date("START_DATE"), to = as.Date("END_DATE"), auto.assign = FALSE)
-returns = (100 * as.vector(dailyReturn(Ad(prices))))[-1]; mu1 = MU1; sigma1 = SIGMA1; mean(returns)
+  q30 = '# Q30: Normal mixture setup and mean return
+library(quantmod)
+prices = getSymbols("TICKER",
+  from = as.Date("START_DATE"),
+  to = as.Date("END_DATE"),
+  auto.assign = FALSE)
+returns = 100 * as.vector(dailyReturn(Ad(prices)))
+returns = returns[2:length(returns)]
+mu1 = MU1
+sigma1 = SIGMA1
+mean(returns)
 ',
-  q31 = 'sum(dnorm(returns, mean = mu1, sd = sigma1, log = TRUE))
+  q31 = '# Q31: Mixture component-1 log-likelihood
+sum(dnorm(returns, mean = mu1, sd = sigma1, log = TRUE))
 ',
-  q32 = 'nll_u = function(p) -sum(log(plogis(p[1]) * dnorm(returns, mu1, sigma1) + (1 - plogis(p[1])) * dnorm(returns, p[2], exp(p[3]))))
+  q32 = '# Q32: Unrestricted mixture MLE pi1
+nll_u = function(p) {
+  pi1 = plogis(p[1])
+  mu2 = p[2]
+  sigma2 = exp(p[3])
+  mix = pi1 * dnorm(returns, mu1, sigma1) + (1 - pi1) * dnorm(returns, mu2, sigma2)
+  -sum(log(mix))
+}
 best_u = NULL
-for (p0 in c(.03,.1,.25,.5,.75,.9,.97)) for (m0 in c(-3,-1,0,.5,1.5,3)) for (s0 in c(.4,1,2,3.5,6)) {
-  f = try(optim(c(qlogis(p0), m0, log(s0)), nll_u, method = "BFGS", control = list(maxit = 5000, reltol = 1e-13)), silent = TRUE)
-  if (!inherits(f, "try-error") && is.finite(f$value) && plogis(f$par[1]) > 1e-3 && plogis(f$par[1]) < 1 - 1e-3 && exp(f$par[3]) > .01 && exp(f$par[3]) < 100 && (is.null(best_u) || f$value < best_u$value)) best_u = f
+for (p0 in c(0.03, 0.1, 0.25, 0.5, 0.75, 0.9, 0.97)) {
+  for (m0 in c(-3, -1, 0, 0.5, 1.5, 3)) {
+    for (s0 in c(0.4, 1, 2, 3.5, 6)) {
+      fit = try(optim(c(qlogis(p0), m0, log(s0)), nll_u, method = "BFGS",
+        control = list(maxit = 5000, reltol = 1e-13)), silent = TRUE)
+      if (inherits(fit, "try-error") || !is.finite(fit$value)) next
+      pi_fit = plogis(fit$par[1])
+      s_fit = exp(fit$par[3])
+      ok = pi_fit > 1e-3 && pi_fit < 1 - 1e-3 && s_fit > 0.01 && s_fit < 100
+      if (ok && (is.null(best_u) || fit$value < best_u$value)) best_u = fit
+    }
+  }
 }
-stopifnot(!is.null(best_u)); best_u = optim(best_u$par, nll_u, method = "BFGS", control = list(maxit = 5000, reltol = 1e-15))
-LL_u = -best_u$value; c(pi1 = plogis(best_u$par[1]), pi2 = 1 - plogis(best_u$par[1]), mu2 = best_u$par[2], s2 = exp(best_u$par[3]), LL_u = LL_u)
+stopifnot(!is.null(best_u))
+best_u = optim(best_u$par, nll_u, method = "BFGS", control = list(maxit = 5000, reltol = 1e-15))
+pi1_hat = plogis(best_u$par[1])
+mu2_hat = best_u$par[2]
+sigma2_hat = exp(best_u$par[3])
+LL_u = -best_u$value
+pi1_hat
 ',
-  q33 = 'nll_r = function(p) -sum(log(plogis(p[1]) * dnorm(returns, mu1, sigma1) + (1 - plogis(p[1])) * dnorm(returns, mu1, exp(p[2]))))
+  q33 = '# Q33: Restricted mixture log-likelihood
+nll_r = function(p) {
+  pi1 = plogis(p[1])
+  sigma2 = exp(p[2])
+  mix = pi1 * dnorm(returns, mu1, sigma1) + (1 - pi1) * dnorm(returns, mu1, sigma2)
+  -sum(log(mix))
+}
 best_r = NULL
-for (p0 in c(.02,.1,.3,.5,.7,.9,.98)) for (s0 in c(.3,.7,1.2,2,3,5,8)) {
-  f = try(optim(c(qlogis(p0), log(s0)), nll_r, method = "BFGS", control = list(maxit = 5000, reltol = 1e-13)), silent = TRUE)
-  if (!inherits(f, "try-error") && is.finite(f$value) && plogis(f$par[1]) > 1e-3 && plogis(f$par[1]) < 1 - 1e-3 && exp(f$par[2]) > .01 && exp(f$par[2]) < 100 && (is.null(best_r) || f$value < best_r$value)) best_r = f
+for (p0 in c(0.02, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98)) {
+  for (s0 in c(0.3, 0.7, 1.2, 2, 3, 5, 8)) {
+    fit = try(optim(c(qlogis(p0), log(s0)), nll_r, method = "BFGS",
+      control = list(maxit = 5000, reltol = 1e-13)), silent = TRUE)
+    if (inherits(fit, "try-error") || !is.finite(fit$value)) next
+    pi_fit = plogis(fit$par[1])
+    s_fit = exp(fit$par[2])
+    ok = pi_fit > 1e-3 && pi_fit < 1 - 1e-3 && s_fit > 0.01 && s_fit < 100
+    if (ok && (is.null(best_r) || fit$value < best_r$value)) best_r = fit
+  }
 }
-stopifnot(!is.null(best_r)); best_r = optim(best_r$par, nll_r, method = "BFGS", control = list(maxit = 5000, reltol = 1e-15))
-LL_r = -best_r$value; c(pi1_r = plogis(best_r$par[1]), s2_r = exp(best_r$par[2]), LL_r = LL_r)
+stopifnot(!is.null(best_r))
+best_r = optim(best_r$par, nll_r, method = "BFGS", control = list(maxit = 5000, reltol = 1e-15))
+LL_r = -best_r$value
+LL_r
 ',
-  q34 = '(LR = 2 * (LL_u - LL_r))
+  q34 = '# Q34: Mixture LR test statistic
+LR = 2 * (LL_u - LL_r)
+LR
 ',
-  q35 = 'pchisq(LR, df = 1, lower.tail = FALSE)   # <=.001 e | .01 d | .05 c | .10 b | > a
+  q35 = '# Q35: Mixture LR test p-value
+p_LR = pchisq(LR, df = 1, lower.tail = FALSE)
+p_LR
 '
 )
 
