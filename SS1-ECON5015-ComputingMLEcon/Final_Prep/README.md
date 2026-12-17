@@ -33,6 +33,7 @@ so the format, room and allowed materials remain unconfirmed. See
 
 | Path | Contents |
 | --- | --- |
+| [Cram_Guide/ECON5015_Final_3Page_Study_Guide.pdf](Cram_Guide/ECON5015_Final_3Page_Study_Guide.pdf) | Dense 3-page guide: Northwind SQL (table map, clause order, tested query recipes), model selection and which model to use, Python/optimization/JSON/XML |
 | [Study_Guide.md](Study_Guide.md) / [Study_Guide.pdf](Study_Guide.pdf) | Topic-by-topic guide with formulas, worked patterns, pitfalls and review files |
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems modeled on the practice final and homework |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made problems |

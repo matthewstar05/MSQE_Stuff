@@ -1,0 +1,384 @@
+% ECON 5015 final: dense 3-page study guide. Page 1 SQL (Northwind), page 2 model selection / which model, page 3 Python, optimization, JSON/XML.
+\documentclass[8pt]{extarticle}
+\usepackage[letterpaper,margin=0.32in,top=0.3in,bottom=0.32in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{tabularx,array,booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{1.2pt}
+\setlength\columnsep{9pt}
+\setlength\columnseprule{0.3pt}
+\setlist{nosep,leftmargin=1.0em,labelsep=0.3em}
+\definecolor{hd}{HTML}{154FA3}
+\definecolor{wn}{HTML}{B3261E}
+\newcommand{\hd}[1]{\par\vspace{2.5pt}{\color{hd}\bfseries\small #1}\par\vspace{0.8pt}}
+\newcommand{\wn}[1]{{\color{wn}\bfseries #1}}
+\newcommand{\tl}[1]{{\color{hd}\bfseries #1}}
+\newcommand{\cc}[1]{\texttt{#1}}
+\sloppy
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,upquote=true,showstringspaces=false,aboveskip=1pt,belowskip=1pt,xleftmargin=0.3em}
+\lstdefinestyle{sql}{language=SQL,morekeywords={USING,LIMIT,HAVING,DISTINCT,LEFT},keywordstyle=\bfseries}
+\lstdefinestyle{py}{language=Python,keywordstyle=\bfseries}
+\renewcommand{\arraystretch}{1.08}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+
+%======================================================================= PAGE 1
+\begin{center}{\Large\bfseries ECON 5015 Final: Dense Study Guide}\quad {\small Page 1: SQL on Northwind \;$\cdot$\; Page 2: model selection and which model \;$\cdot$\; Page 3: Python, optimization, JSON/XML}\end{center}
+\vspace{-3pt}
+\begin{multicols}{2}
+\hd{1. Northwind tables (same diagram as the practice final) and how they link}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l Y@{}}
+Orders & \cc{OrderID}, \cc{CustomerID}$\to$Customers, \cc{EmployeeID}$\to$Employees, \cc{ShipVia}$\to$\cc{Shippers.ShipperID}, OrderDate, RequiredDate, ShippedDate, Freight, ShipName, ShipAddress, ShipCity, ShipRegion, ShipPostalCode, ShipCountry\\
+OrderDetails & \cc{OrderID}$\to$Orders, \cc{ProductID}$\to$Products, UnitPrice, Quantity, Discount. \emph{One row per product per order (a line item).} Write ``Order Details'' as \cc{OrderDetails}.\\
+Products & \cc{ProductID}, ProductName, \cc{SupplierID}$\to$Suppliers, \cc{CategoryID}$\to$Categories, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued (0/1)\\
+Suppliers & \cc{SupplierID}, CompanyName, ContactName, ContactTitle, Address, City, Region, PostalCode, Country, Phone, Fax, HomePage\\
+Customers & \cc{CustomerID} (5 letters, e.g.\ \cc{'ALFKI'}), CompanyName, ContactName, ContactTitle, Address, City, Region, PostalCode, Country, Phone, Fax\\
+Employees & \cc{EmployeeID}, LastName, FirstName, Title, TitleOfCourtesy, BirthDate, HireDate, Address, City, Region, PostalCode, Country, HomePhone, Extension, Photo, Notes, \cc{ReportsTo}$\to$\cc{Employees.EmployeeID}, PhotoPath\\
+Categories & \cc{CategoryID}, CategoryName, Description, Picture\\
+Shippers & \cc{ShipperID}, CompanyName, Phone\\
+Territory side & EmployeeTerritories(\cc{EmployeeID}, \cc{TerritoryID}) $\to$ Territories(\cc{TerritoryID}, TerritoryDescription, \cc{RegionID}) $\to$ Region(\cc{RegionID}, RegionDescription)\\
+Customer types & CustomerCustomerDemo(\cc{CustomerID}, \cc{CustomerTypeID}) $\to$ CustomerDemographics(\cc{CustomerTypeID}, CustomerDesc)
+\end{tabularx}
+\textbf{Main chain:} Customers $\leftrightarrow$ Orders $\leftrightarrow$ OrderDetails $\leftrightarrow$ Products $\leftrightarrow$ Suppliers / Categories. \ Employees and Shippers hang off Orders.\\
+\wn{Same column name in two tables, so prefix it (\cc{Table.Col}):} \cc{UnitPrice} (Products = list price; OrderDetails = price actually charged, use it for revenue), \cc{CompanyName} (Suppliers, Customers, Shippers), \cc{Country}, \cc{City}, \cc{Address}, \cc{Region}, \cc{Phone}, \cc{PostalCode} (Suppliers, Customers, Employees). \cc{Region} is a table \emph{and} a column.\\
+\wn{Different key names:} \cc{Orders.ShipVia = Shippers.ShipperID} and \cc{Employees.ReportsTo = Employees.EmployeeID} need \cc{ON}, not \cc{USING}.
+
+\hd{2. Clause order (always this order) and what each does}
+\begin{lstlisting}[style=sql]
+SELECT [DISTINCT] cols / aggregates [AS name]   -- what to show
+FROM T1 JOIN T2 USING (Key) JOIN T3 ON T2.a = T3.b
+WHERE row condition           -- filters rows BEFORE grouping
+GROUP BY col                  -- one output row per group
+HAVING aggregate condition    -- filters groups AFTER grouping
+ORDER BY col [DESC]           -- default ascending
+LIMIT n;                      -- first n rows
+\end{lstlisting}
+\begin{itemize}
+\item Aggregates: \cc{count(*)}, \cc{count(DISTINCT x)}, \cc{sum(x)}, \cc{avg(x)}, \cc{min(x)}, \cc{max(x)}. Arithmetic is allowed inside: \cc{sum(UnitPrice *Quantity* (1-Discount))}.
+\item \cc{WHERE} operators: \cc{= <> < <= > >=}, \cc{AND}, \cc{OR}, \cc{NOT}, \cc{IN ('Germany','France')}, \cc{BETWEEN 10 AND 20}, \cc{LIKE 'C\%'} (\cc{\%} = any text, \cc{\_} = one character), \cc{IS NULL}. Text goes in \textbf{single quotes}. Dates are text: \cc{OrderDate LIKE '2014\%'}, \cc{OrderDate >= '2014-01-01'}.
+\item \wn{You cannot put an aggregate in WHERE} (\cc{WHERE sum(x)>5} is wrong): use \cc{HAVING sum(x) > 5}. You can name it, \cc{sum(x) AS tot ... HAVING tot > 5}.
+\item With \cc{GROUP BY}, select only the group columns and aggregates. Group by the \emph{key} (\cc{ProductID}), not the name, in case two names are the same.
+\item Join types: \cc{JOIN} = \cc{INNER JOIN} (only matches). \cc{NATURAL JOIN} links on all common column names (risky in Northwind, because many tables share Country/City/Region). \cc{LEFT JOIN} keeps every row of the left table, with NULLs where there is no match.
+\item Table aliases: \cc{FROM Employees AS E}. Required for self-joins and for joining the same table twice.
+\end{itemize}
+
+\hd{3. Recipes (every query below was run on Northwind)}
+\tl{(a) Filter one table.} All supplier info for Japan (practice final 6a):
+\begin{lstlisting}[style=sql]
+SELECT * FROM Suppliers WHERE Country = 'Japan';
+SELECT ProductName, UnitPrice FROM Products
+WHERE UnitPrice > 50 AND Discontinued = 0 ORDER BY UnitPrice DESC;
+\end{lstlisting}
+\tl{(b) Total per group across a join.} Quantity sold per product (6b):
+\begin{lstlisting}[style=sql]
+SELECT ProductName, sum(Quantity) AS quantity
+FROM OrderDetails JOIN Products USING (ProductID) GROUP BY ProductID;
+\end{lstlisting}
+Revenue per category: \cc{SELECT CategoryName, sum(OrderDetails.UnitPrice * Quantity * (1 - Discount)) AS rev FROM OrderDetails JOIN Products USING (ProductID) JOIN Categories USING (CategoryID) GROUP BY CategoryID;}\\
+Revenue per order: \cc{SELECT OrderID, sum(UnitPrice * Quantity * (1 - Discount)) FROM OrderDetails GROUP BY OrderID;}
+\tl{(c) ``The one with the most / least'' (top-1).} Supplier of the best-selling product (6c):
+\begin{lstlisting}[style=sql]
+SELECT Suppliers.*, sum(Quantity) AS qty
+FROM OrderDetails JOIN Products USING (ProductID)
+     JOIN Suppliers USING (SupplierID)
+GROUP BY ProductID ORDER BY qty DESC LIMIT 1;
+-- instructor's style: nested query + max() (SQLite returns that row's other columns)
+SELECT *, max(qty) FROM (SELECT Suppliers.*, sum(Quantity) AS qty
+  FROM OrderDetails JOIN Products USING (ProductID)
+  JOIN Suppliers USING (SupplierID) GROUP BY ProductID);
+\end{lstlisting}
+Same shape: the employee with the most orders is \cc{SELECT Employees.*, count(*) AS n FROM Orders JOIN Employees USING (EmployeeID) GROUP BY EmployeeID ORDER BY n DESC LIMIT 1;}. The customer who bought the most units joins \cc{Customers JOIN Orders USING (CustomerID) JOIN OrderDetails USING (OrderID)}, then \cc{GROUP BY CustomerID}. For the least, use \cc{ORDER BY ... ASC} or \cc{min()}.
+\tl{(d) Count per group, then keep only some groups.}
+\begin{lstlisting}[style=sql]
+SELECT Country, count(*) AS n FROM Suppliers
+GROUP BY Country HAVING count(*) > 2 ORDER BY n DESC;
+\end{lstlisting}
+\tl{(e) Join on keys with different names (\cc{ON}).}
+\begin{lstlisting}[style=sql]
+SELECT CompanyName, count(*) AS norders, sum(Freight)
+FROM Orders JOIN Shippers ON Orders.ShipVia = Shippers.ShipperID
+GROUP BY ShipperID;
+\end{lstlisting}
+\tl{(f) Self-join.} Each employee with their manager's name:
+\begin{lstlisting}[style=sql]
+SELECT E.FirstName, E.LastName, M.LastName AS Manager
+FROM Employees AS E JOIN Employees AS M ON E.ReportsTo = M.EmployeeID;
+\end{lstlisting}
+\tl{(g) Filter on a far table, then list distinct values.} Products ordered by customers in France:
+\begin{lstlisting}[style=sql]
+SELECT DISTINCT ProductName FROM Customers
+  JOIN Orders USING (CustomerID) JOIN OrderDetails USING (OrderID)
+  JOIN Products USING (ProductID)
+WHERE Customers.Country = 'France';
+\end{lstlisting}
+\cc{DISTINCT} is needed because a join repeats a product once per order line.\\
+Seafood products and their suppliers: \cc{SELECT Suppliers.CompanyName, ProductName FROM Products JOIN Suppliers USING (SupplierID) JOIN Categories USING (CategoryID) WHERE CategoryName = 'Seafood';}
+\tl{(h) Compare against a computed value (subquery in WHERE).}
+\begin{lstlisting}[style=sql]
+SELECT ProductName, UnitPrice FROM Products
+WHERE UnitPrice > (SELECT avg(UnitPrice) FROM Products);
+\end{lstlisting}
+\tl{(i) ``Never / none'' (anti-join).} Customers with no orders:
+\begin{lstlisting}[style=sql]
+SELECT CompanyName FROM Customers
+WHERE CustomerID NOT IN (SELECT CustomerID FROM Orders);
+-- or: FROM Customers LEFT JOIN Orders USING (CustomerID) WHERE OrderID IS NULL
+\end{lstlisting}
+\tl{(j) ``Both A and B'' across different rows.} A single \cc{WHERE ProductName='Chai' AND ProductName='Chang'} matches nothing, because one row can't have both names. Use two \cc{IN} subqueries (or join the tables twice with aliases, as in lecture):
+\begin{lstlisting}[style=sql]
+SELECT CompanyName FROM Customers
+WHERE CustomerID IN (SELECT CustomerID FROM Orders JOIN OrderDetails USING (OrderID)
+        JOIN Products USING (ProductID) WHERE ProductName = 'Chai')
+  AND CustomerID IN (SELECT CustomerID FROM Orders JOIN OrderDetails USING (OrderID)
+        JOIN Products USING (ProductID) WHERE ProductName = 'Chang');
+\end{lstlisting}
+``A \emph{or} B'' needs no second join: \cc{WHERE ProductName IN ('Chai','Chang')}.
+\tl{(k) Other one-liners.}
+Employees and how many territories each covers: \cc{SELECT FirstName, LastName, count(*) FROM Employees JOIN EmployeeTerritories USING (EmployeeID) GROUP BY EmployeeID;}
+Territories per region: \cc{SELECT RegionDescription, count(*) FROM Region JOIN Territories USING (RegionID) GROUP BY RegionID;}
+Products to reorder: \cc{SELECT ProductName FROM Products WHERE UnitsInStock < ReorderLevel AND Discontinued = 0;}
+Distinct customers per employee: \cc{count(DISTINCT CustomerID)}.
+Customers per country: \cc{SELECT Country, count(*) FROM Customers GROUP BY Country;}
+
+\hd{4. How to write any query in 4 steps}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{What is one output row?} One per product means \cc{GROUP BY ProductID}; one row in total means \cc{LIMIT 1} or no grouping.
+\item \textbf{Which tables hold the columns I need?} Join along the chain, with no gaps: Customers to Products must go through Orders and OrderDetails.
+\item \textbf{Which filters apply?} Filters on rows go in \cc{WHERE}; filters on totals go in \cc{HAVING}.
+\item \textbf{Is it the top one?} Use \cc{ORDER BY ... DESC LIMIT 1}, or a subquery with \cc{max()}. Check: ambiguous columns prefixed? quotes on text? \cc{DISTINCT} needed?
+\end{enumerate}
+\end{multicols}
+
+\newpage
+%======================================================================= PAGE 2
+\begin{multicols}{2}
+\hd{5. Which model? Three questions first}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Do we observe $y$ (a label) in the data?} No: \tl{unsupervised} (k-means clustering, mixture models). Yes: \tl{supervised}.
+\item \textbf{Is $y$ continuous or discrete?} Continuous (price, wage, GDP): \tl{regression} (linear, ridge, lasso, regression tree, random forest \emph{regressor}). Discrete categories (yes/no, job/no job, default, disease type): \tl{classification} (logit/probit, classification tree, random forest \emph{classifier}).
+\item \textbf{What is the goal?} Interpretation, a causal effect or explaining to a non-technical audience favors linear/logit or a single small tree. Best out-of-sample prediction usually favors a random forest, or ridge/lasso when $p$ is large. The final choice is always the \textbf{lowest cross-validated test MSE} (regression) or \textbf{highest CV accuracy} (classification).
+\end{enumerate}
+\wn{Trap answers:} a ``Regression'' model for a yes/no $y$; a ``Classifier'' for a continuous $y$; k-means when $y$ \emph{is} observed; choosing by \emph{training} MSE or $R^2$.
+
+\hd{6. Model cheat table}
+{\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{1.45cm} Y Y@{}}
+\toprule
+Model & Use when & Watch out / tuning\\\midrule
+Linear regression (OLS) & Continuous $y$, roughly linear, few predictors relative to $n$, want interpretable coefficients. Minimizes RSS. & Rigid: high bias if the truth is nonlinear (add squares, interactions, logs). High variance with many predictors or multicollinearity.\\
+Log-linear & $y$ positive and right-skewed (prices, wages), effects in \% terms: regress $\log y$. & Compare MSE on the same scale as other models (transform predictions back to levels).\\
+Subset selection & Choose which predictors to keep (interpretability, less overfitting). & Best subset: all $2^p$ models, infeasible for large $p$. Forward stepwise: start from the null model and add the best one at a time. Backward: start from the full model and drop one at a time (needs $n>p$). Within a size, pick by training MSE/$R^2$; across sizes, by CV/AIC/BIC.\\
+Ridge & Continuous $y$, \textbf{many predictors relative to $n$} and/or \textbf{multicollinearity}, so OLS variance is high. You believe most predictors matter a little. & Min RSS$+\alpha\sum\beta_j^2$. Shrinks but \emph{never to exactly 0} (keeps all). Standardize $X$. $\alpha$ by CV (GridSearchCV; Pipeline with StandardScaler).\\
+Lasso & Same as ridge, but you believe \textbf{many predictors are irrelevant} and want a \textbf{simpler, interpretable} model. & Min RSS$+\alpha\sum|\beta_j|$. Sets some $\beta_j=0$ exactly, so it also does subset selection. Standardize. $\alpha$ by CV. Ridge vs lasso: neither always wins, so use CV.\\
+Regression tree & Continuous $y$, nonlinear relationships and interactions, want a \textbf{picture you can explain}. & Prediction is the \emph{mean} $y$ in the leaf. Splits minimize MSE. \textbf{Overfits}: limit max depth or min leaf size, or use cost-complexity pruning ($\alpha N_t$; $\alpha=0$ means no pruning), all chosen by CV.\\
+Classification tree & Discrete, \emph{unordered} classes; want an interpretable rule. & Prediction is the \emph{mode} (most common class). Splits minimize \textbf{Gini}. Ordered classes (high/med/low) lose their ordering, so use ordered logit/probit for those.\\
+Bagging & Any model with high variance (especially trees). & $B$ bootstrap samples ($n$ draws \emph{with replacement}), fit each, then average (regression) or take a majority vote (classification). \cc{BaggingRegressor}/\cc{Classifier} works with any base model.\\
+Random forest & \textbf{Best prediction} from trees, with many predictors and complex interactions. Usually wins the Boston CV comparison. & Bagging plus a random subset of $m<M$ predictors at each split, which decorrelates the trees. $m=M/3$ (regression), $\sqrt M$ (classification); $m=M$ is bagging. Lost interpretability (black box); feature importance partly restores it. Tree size matters less.\\
+Logit / probit & Binary $y$, want interpretable effects (econometrics). Multinomial logit: $>$2 unordered classes. Ordered logit: ordered classes. & Estimated by maximum likelihood. Also listed in lecture: linear discriminant analysis (LDA) for classification.\\
+k-means & \textbf{No $y$}: group observations into $K$ clusters (customer segments). & \textbf{Must choose $K$ in advance}. Euclidean distance is not always appropriate, and it is sensitive to scale (standardize). Different random starts give different clusters, and outliers can distort them.\\
+Mixture models & No $y$; latent classes with probabilistic membership. & Unsupervised, like clustering.\\\bottomrule
+\end{tabularx}}
+
+\hd{7. Quick-pick scenarios (the likely exam format)}
+{\scriptsize
+\begin{tabularx}{\linewidth}{@{}Y >{\raggedright\arraybackslash}p{3.3cm}@{}}
+Graduate has a job or not, from GPA, major, internship (practice final) & Classification tree (discrete $y$)\\
+Loan default yes/no, want the best accuracy & Random forest classifier\\
+House price from 13 neighborhood variables, best prediction & Random forest regressor (check CV)\\
+House price, 200 correlated predictors, $n=300$ & Lasso (or ridge); not OLS\\
+Same, but you need every predictor kept & Ridge\\
+Explain to a manager \emph{how} a decision is made & Single (pruned) decision tree\\
+Causal effect of a policy on wages & Linear regression / econometrics, not black-box ML\\
+Segment customers, no labels & k-means clustering\\
+Disease type among 4 unordered types & Classification tree / forest / multinomial logit\\
+Credit rating low/med/high (ordered) & Ordered logit/probit (a tree ignores the order)\\
+Wage is right-skewed & Log-linear (predict $\log y$)\\
+Tree with training MSE 0 but high CV MSE & Overfit: prune, limit depth, or use a forest\\
+\bottomrule
+\end{tabularx}}
+
+\hd{8. Training vs test error: why not training MSE}
+$\text{MSE}=\frac1n\sum(y_i-\hat f(x_i))^2$. \textbf{Training} MSE uses the data the model was fit on; \textbf{test} MSE uses new data.
+\begin{itemize}
+\item \wn{Adding a parameter can never raise training MSE} (OLS could set its coefficient to 0), nor lower $R^2$ or log-likelihood. So training MSE always picks the most complex model, which \textbf{overfits}: it fits the noise and predicts new data badly.
+\item \textbf{Flexibility up:} training MSE falls steadily, while \textbf{test MSE is U-shaped}. The best model is at the bottom of the U.
+\item \textbf{Bias-variance:} $E(y_0-\hat f(x_0))^2=\text{Var}(\hat f(x_0))+[\text{Bias}(\hat f(x_0))]^2+\text{Var}(\varepsilon)$. Variance is how much $\hat f$ changes with another training set (high for flexible models). Bias is the error from a wrong functional form (high for rigid models, e.g.\ a linear fit to curved data). $\text{Var}(\varepsilon)$ is irreducible, a floor even for the true model.
+\item Shrinkage (ridge/lasso), pruning and forests all trade a little more bias for much less variance.
+\end{itemize}
+
+\hd{9. Fixes 1: penalize parameters (AIC, BIC, LR test)}
+$\textbf{AIC}=-2LL+2k \;=\; n\log(\text{MSE})+2k$ (linear model, normal errors). \quad $\textbf{BIC}=-2LL+k\log n \;=\; n\log(\text{MSE})+k\log n$. \wn{Smaller is better} for both. $k$ = number of parameters. Since $\log n>2$ for $n\ge8$, \textbf{BIC penalizes more, so it picks smaller models}. The two forms differ by a constant, which doesn't matter for comparisons.\\
+Worked example: $n=100$. M1: $k=3$, MSE 4.0, AIC 144.6, BIC 152.4. M2: $k=10$, MSE 3.4, AIC 142.4, BIC 168.4. So AIC picks M2 and BIC picks M1.\\
+\textbf{LR test} (nested models only, a statistical test): $2(LL_{gen}-LL_{simple}) = n\log\text{MSE}_s-n\log\text{MSE}_g \sim\chi^2_{df}$, where $df$ = the difference in the number of parameters.
+
+\hd{10. Fixes 2: cross validation (estimate test MSE directly)}
+\begin{itemize}
+\item \textbf{Validation set:} split once into a training and a validation set, fit on training, MSE on validation. + Easy. $-$ Very variable (depends on the split), and it \emph{overstates} test MSE because it trains on less data.
+\item \textbf{LOOCV:} train on $n-1$ observations, predict the one left out, repeat $n$ times, average. + Uses almost all the data and is not random. $-$ Fits the model $n$ times (slow).
+\item \textbf{k-fold} (usually 5 or 10): split into $k$ folds; for each fold, train on the other $k-1$, compute MSE on the held-out fold; average the $k$ MSEs. $k=n$ is LOOCV, and $k=2$ is close to the validation set. It sits between them in cost and variability.
+\item \textbf{Classification:} use CV \textbf{accuracy} (\% correctly classified), not MSE.
+\item \textbf{Panel data:} keep all of an individual's observations in the same fold.
+\item \textbf{Tuning:} hyperparameters ($\alpha$, depth, leaf size, $m$, $K$) are chosen by CV over a grid (GridSearchCV). Standardization must use only the training fold (Pipeline).
+\item \textbf{Boston project workflow:} candidate models (linear, log-linear, with squares/interactions, trees, forests), then the k-fold CV MSE of each, then pick the lowest, then refit it on all the data.
+\end{itemize}
+
+\hd{11. Trees: building and Gini}
+\textbf{Recursive binary splitting:} at each node, try every predictor and every threshold, and pick the split with the lowest MSE (regression) or Gini (classification) across the two regions. Repeat on each side until a stopping rule (max depth, min leaf size). It is greedy and deterministic (set \cc{random\_state} for ties).\\
+$\textbf{Gini}=\sum_m\theta_m\sum_k p_{mk}(1-p_{mk})$, where $\theta_m$ = the share of observations in region $m$. With 2 classes, $=\sum_m\theta_m\,2p_{m0}p_{m1}$. \textbf{Lower is purer.} The maximum is $1-1/K$ (0.5 with 2 classes); 0 is a perfect split.\\
+Example (equal halves): a 50/50 split in both nodes gives 0.5; 75/25 and 25/75 gives 0.375; 90/10 and 20/80 gives $0.5(2)(.9)(.1)+0.5(2)(.2)(.8)=0.25$; 100/0 gives 0.\\
+Unequal sizes: 40 obs (30/10) and 60 obs (10/50) give $0.4(0.375)+0.6(2\cdot\frac16\cdot\frac56)=0.317$.
+
+\hd{12. Machine learning vs econometrics}
+Econometrics asks \emph{why}: the causal effect of each $x$ on $y$, its sign, size and significance. ML asks for the best \emph{prediction} of $y$, treating $f$ as a black box. \wn{Correlation is not causation}: a hotel model learns that ``high price means full hotel'', but raising prices won't fill the hotel. Prediction models are fine for forecasting under unchanged conditions, not for evaluating a policy that changes them. Hospital example: an economist asks what \emph{causes} readmission; a data scientist asks whether to discharge this patient now.
+\end{multicols}
+
+\newpage
+%======================================================================= PAGE 3
+\begin{multicols}{2}
+\hd{13. Writing functions without built-ins (only \cc{range}, \cc{len})}
+\begin{lstlisting}[style=py]
+def f(x):                  # sum of squares  O(n)
+    s = 0
+    for v in x:
+        s = s + v**2
+    return s
+def absolutev(x):          # O(1)
+    if x < 0:
+        return -x
+    return x
+def swap(x, i, j):         # in place, returns nothing  O(1)
+    temp = x[i]; x[i] = x[j]; x[j] = temp
+def maxlist(x):            # O(n)  (min: flip >)
+    m = x[0]
+    for v in x:
+        if v > m:
+            m = v
+    return m
+def find(x, t):            # index of t or -1  O(n)
+    for i in range(len(x)):
+        if x[i] == t:
+            return i
+    return -1
+def reverse(x):            # in place  O(n)
+    n = len(x)
+    for i in range(n // 2):
+        swap(x, i, n - 1 - i)
+def count_pairs(x):        # nested loop  O(n^2)
+    c = 0
+    for i in range(len(x)):
+        for j in range(i + 1, len(x)):
+            if x[i] == x[j]:
+                c = c + 1
+    return c
+def cumsum(x):             # new list  O(n)
+    r = [x[0]]
+    for i in range(1, len(x)):
+        r.append(r[i - 1] + x[i])
+    return r
+\end{lstlisting}
+\textbf{``Modify the list, return nothing''}: assign to \cc{x[i]}, with no \cc{return} value. \textbf{``Return a new list''}: build \cc{r = []} and \cc{append}.
+
+\hd{14. Big-O rules (in terms of $n$ = input length)}
+O(1): indexing \cc{x[i]}, assignment, \cc{append}, dict lookup/insert, \cc{k in dict}, \cc{len}, swapping. \ O($n$): one loop over the list, \cc{v in list}, \cc{list.index}, copying \cc{x[:]}, \cc{x + y}, \cc{sum}/\cc{max}. \ O($n^2$): a loop inside a loop over the same data. \ O($\log n$): halving each step (binary search on sorted data). \ O($n\log n$): sorting. \ Drop constants and lower-order terms: $3n+5$ is O($n$); $n^2/2+n$ is O($n^2$). Grid search with $n$ points in each of $k$ dimensions is O($n^k$) evaluations.
+
+\hd{15. Dictionaries}
+\begin{lstlisting}[style=py]
+d = {}                              # from parallel lists names, ages
+for i in range(len(names)):
+    d[names[i]] = ages[i]
+d["Cooper"]                         # lookup O(1); KeyError if missing
+d.get("Cooper", 0)                  # default if missing
+counts = {}                         # counting
+for w in words:
+    if w in counts:
+        counts[w] = counts[w] + 1
+    else:
+        counts[w] = 1
+for k, v in d.items(): ...          # also d.keys(), d.values()
+g[("USA", 2020)] = 21.1             # tuple key: OK
+\end{lstlisting}
+\textbf{Why a dict instead of two lists:} lookup by key is O(1) vs O($n$) to search the list. Keys must be \textbf{immutable} (str, int, float, tuple), so a list key gives \cc{TypeError: unhashable}. Assigning to an existing key overwrites it. Since Python 3.7, dicts keep insertion order.
+
+\hd{16. Tracing rules (scope and mutability)}
+\begin{itemize}
+\item \textbf{Parameters are new local names.} \cc{def f(y, z)} called as \cc{f(1, y)} binds the local \cc{y=1} and local \cc{z=}global \cc{y}. Assigning to a local never changes a global with the same name (unless you declare \cc{global}).
+\item Reading a global inside a function is fine if the function never assigns to it.
+\item \cc{return} ends the function immediately; code after it is never run.
+\item \wn{Mutation vs rebinding:} \cc{x.append(..)}, \cc{x[i]=..}, \cc{d[k]=..} change the \emph{shared} object, so the caller sees it. \cc{x = [..]} and \cc{x = x + [..]} make a \emph{new} object; the caller's list is unchanged after that.
+\item \cc{b = a} is an alias (same list). \cc{c = a[:]} or \cc{list(a)} is a copy. In the practice final, \cc{r = x} inside \cc{f} is an alias, so the global \cc{z} became \cc{[1,3,6,10]}, the same as \cc{y}.
+\item ints, floats, strings and tuples are immutable, so a function can never change the caller's int.
+\item \cc{range(a,b)} gives $a..b-1$; \cc{range(n,0,-1)} gives $n..1$. \cc{continue} skips to the next iteration; \cc{break} exits the loop. \cc{//} is integer division and \cc{\%} the remainder.
+\item Practice final 4a: \cc{f(1,4)}: $1>4$ is false, so the locals become \cc{y=5}, \cc{z=8}, and it returns 40. Then \cc{y=40+2=42}, and the global \cc{z} stays 2.
+\end{itemize}
+
+\hd{17. Numerical optimization}
+\textbf{Newton-Raphson} (max or min, finds $f'(x)=0$): repeat $x\leftarrow x-f'(x)/f''(x)$ until $|f'(x)|<p$. In $k$ dimensions, $x\leftarrow x-H^{-1}\nabla f$ (\cc{np.linalg.solve(f2(x), f1(x))}).
+\begin{lstlisting}[style=py]
+def newton(x, p):
+    while absolutev(f1(x)) >= p:    # NOT "< p" (typo in 2024 key)
+        x = x - f1(x) / f2(x)
+    return x
+def gridsearch(xmin, xmax, n):      # n points incl. endpoints
+    step = (xmax - xmin) / (n - 1)
+    best_x = xmin; best_f = f(xmin)
+    for i in range(1, n):
+        x = xmin + i * step
+        if f(x) > best_f:
+            best_f = f(x); best_x = x
+    return best_x
+\end{lstlisting}
+\textbf{Newton:} fast (few iterations) and precise, but it needs $f'$ and $f''$, finds whichever stationary point is nearest the start (could be a min, max or local optimum), and can diverge. Check $f''<0$ for a max and $f''>0$ for a min. \textbf{Grid search:} needs only $f$ and finds the global optimum \emph{on the grid}, but its accuracy is limited by the spacing and it costs $n^k$ evaluations. \textbf{Combine them:} a coarse grid to pick the start, then Newton.
+
+\hd{18. JSON (\cc{import json, requests})}
+JSON object becomes a \cc{dict}; array becomes a \cc{list}; \cc{true/false} become \cc{True/False}; \cc{null} becomes \cc{None}. Keys are always strings.
+\begin{lstlisting}[style=py]
+x = json.loads(s)                    # string -> Python
+x["Actors"][0]["age"]                # chain keys and indexes
+out = requests.get(url).json()       # web API -> Python
+# World Bank: out[0] = metadata dict {"page","pages","per_page","total"}
+#             out[1] = list of records
+npages = out[0]["pages"]
+d = {}
+for rec in out[1]:
+    if rec["value"] is not None:
+        d[rec["countryiso3code"]] = rec["value"]   # rec["country"]["value"] = name
+# all pages: loop page = 1..npages, adding "&page=" + str(page) to the url
+\end{lstlisting}
+
+\hd{19. XML / HTML with BeautifulSoup (\cc{from bs4 import BeautifulSoup})}
+\cc{soup = BeautifulSoup(file, "xml")} (or \cc{"html.parser"} for web pages). \cc{soup.contents[0]} is the root tag (\cc{CATALOG}). Each tag has \cc{.name}, \cc{.contents} (its children), \cc{.parent}, \cc{.attrs} (a dict of XML attributes, e.g.\ \cc{tag.attrs["id"]}) and \cc{.string} (its text, always a \textbf{string}, so convert with \cc{int()}/\cc{float()}). Search with \cc{soup.find("PRICE")} (the first match) and \cc{soup.find\_all("CD")} (a list).
+\begin{lstlisting}[style=py]
+rows = []
+for cd in soup.contents[0].contents:          # each <CD id="1">
+    row = {"id": int(cd.attrs["id"])}
+    for cell in cd.contents:                  # TITLE, ARTIST, PRICE, YEAR
+        row[cell.name] = cell.string
+    rows.append(row)
+df = pd.DataFrame(rows)        # or pd.concat one-row frames, as in class
+\end{lstlisting}
+
+\hd{20. pandas and data wrangling (HW8)}
+\cc{pd.concat([df1, df2], ignore\_index=True)} stacks frames. \cc{df.merge(df2, on="key", how="inner")} (or \cc{"left"}) is SQL's \cc{JOIN ... USING}. \cc{df.groupby("State") ["crime"].sum()} is \cc{GROUP BY}, and \cc{df[df.x > 5]} is \cc{WHERE}. \cc{df.sort\_values("x", ascending=False).head(1)} is \cc{ORDER BY ... DESC LIMIT 1}. Also \cc{df.loc[rows, cols]} (labels), \cc{df.iloc[i, j]} (positions), \cc{df["new"] = ...}.
+
+\hd{21. Graphs (HW6--7, in case)}
+Adjacency dict: \cc{\{node: \{neighbor: weight\}\}}. \textbf{Dijkstra} (shortest path): set every distance to $\infty$ and the source to 0; repeatedly take the unvisited node with the smallest distance and relax its edges, \cc{dist[v] = min(dist[v], dist[u] + w)}. It needs non-negative weights.
+
+\hd{22. Last-minute checklist}
+\begin{itemize}
+\item SQL: \cc{OrderDetails} is the only table with Quantity and Discount. Revenue uses \cc{OrderDetails.UnitPrice}. Group by the ID. Use \cc{HAVING} for aggregate filters and \cc{ON} when the key names differ (\cc{ShipVia}).
+\item ``Which model'': first decide whether $y$ is observed, then continuous vs discrete, then interpret vs predict. Justify with the type of $y$ plus bias/variance or interpretability.
+\item ``Why not training MSE'': it always falls with more parameters, so overfitting. Use test MSE from CV, or AIC/BIC.
+\item Ridge vs lasso: both shrink; lasso zeroes some coefficients (selection). Use them over OLS when OLS variance is high (many $p$, collinearity). Standardize; $\alpha$ by CV; $\alpha=0$ is OLS.
+\item k-means drawback: you must choose $K$ in advance (also: Euclidean distance, scale, random starts).
+\item O(): count the nested loops; dict lookup is O(1).
+\end{itemize}
+\end{multicols}
+\end{document}
