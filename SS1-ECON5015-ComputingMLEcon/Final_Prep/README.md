@@ -37,6 +37,7 @@ so the format, room and allowed materials remain unconfirmed. See
 | [Practice/Practice_Problems.md](Practice/Practice_Problems.md) | Self-made practice problems modeled on the practice final and homework |
 | [Practice/Practice_Solutions.md](Practice/Practice_Solutions.md) | Solutions to the self-made problems |
 | [Announcements/announcements.md](Announcements/announcements.md) | Canvas check (no announcements), syllabus quotes, local final notes, practice final outline |
+| [Practice_Exams/practice_final_3x/](Practice_Exams/practice_final_3x/) | Self-made Practice Final 2 (3x the 2024 practice final, every problem type tripled, plus JSON/BeautifulSoup): [questions](Practice_Exams/practice_final_3x/ECON5015_Practice_Final_3x.pdf) and [solution key](Practice_Exams/practice_final_3x/ECON5015_Practice_Final_3x_Solutions.pdf). SQL uses the Northwind diagram from the practice final |
 | [Practice_Exams/](Practice_Exams/) | 2024 practice final and solutions, 2025 midterm solutions, midterm practice, midterm cram guide |
 | [Lectures/](Lectures/) | ISL intro, model selection, penalized regression, classification trees, random forests, databases, data transformation |
 | [Notebooks_and_Scripts/](Notebooks_and_Scripts/) | Decision trees notebook, JSON/XML import, pandas, dictionaries, functions, mutability, ML scripts |

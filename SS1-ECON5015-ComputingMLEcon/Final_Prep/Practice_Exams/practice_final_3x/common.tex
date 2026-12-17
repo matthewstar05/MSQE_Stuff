@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{comment}
+\usepackage[hidelinks]{hyperref}
+\definecolor{solblue}{HTML}{154FA3}
+\setlength\parindent{0pt}
+\setlength\parskip{3pt}
+\setlist{itemsep=6pt}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,showstringspaces=false,aboveskip=3pt,belowskip=3pt,xleftmargin=1em}
+\lstdefinestyle{sql}{language=SQL,basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,showstringspaces=false,aboveskip=3pt,belowskip=3pt,xleftmargin=1em,morekeywords={USING,LIMIT,HAVING,DISTINCT}}
+\newif\ifanswers
+\ifdefined\ANSWERS \answerstrue \fi
+\ifanswers
+  \specialcomment{solution}{\par\begingroup\color{solblue}\textbf{Solution.}\ }{\endgroup\par}
+\else
+  \excludecomment{solution}
+\fi
