@@ -1,0 +1,300 @@
+% ECON 5015 final: 2-page study guide. Page 1 Northwind SQL, page 2 which model + model selection.
+\documentclass[9pt]{extarticle}
+\usepackage[letterpaper,margin=0.42in,top=0.38in,bottom=0.4in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{tabularx,array,booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{2pt}
+\setlength\columnsep{14pt}
+\sloppy
+\setlist{nosep,leftmargin=1.1em,labelsep=0.35em,topsep=1pt}
+\definecolor{hd}{HTML}{154FA3}
+\definecolor{wn}{HTML}{B3261E}
+\definecolor{bx}{HTML}{EEF3FB}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\color{hd}\bfseries\large #1}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\bfseries #1}\par}
+\newcommand{\wn}[1]{{\color{wn}\bfseries #1}}
+\newcommand{\cc}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\lstset{language=SQL,basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,
+  morekeywords={USING,LIMIT,HAVING,DISTINCT},keywordstyle=\bfseries\color{hd},
+  aboveskip=1pt,belowskip=2pt,xleftmargin=0.4em}
+\newtcolorbox{tip}{colback=bx,colframe=hd!50,boxrule=0.4pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{document}
+
+%======================================================================= PAGE 1
+{\LARGE\bfseries ECON 5015 Final Study Guide}\hfill{\color{hd}\large\bfseries Page 1: SQL on Northwind}
+\vspace{-2pt}
+\begin{multicols}{2}
+
+\hd{The tables you will use}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l Y@{}}
+\toprule
+Customers & \cc{CustomerID}, CompanyName, City, Country, \dots\\
+Orders & \cc{OrderID}, \cc{CustomerID}, \cc{EmployeeID}, \cc{ShipVia}, OrderDate, Freight, ShipCountry, \dots\\
+OrderDetails & \cc{OrderID}, \cc{ProductID}, UnitPrice, \textbf{Quantity}, \textbf{Discount}\\
+Products & \cc{ProductID}, ProductName, \cc{SupplierID}, \cc{CategoryID}, UnitPrice, UnitsInStock, Discontinued\\
+Suppliers & \cc{SupplierID}, CompanyName, City, Country, \dots\\
+Categories & \cc{CategoryID}, CategoryName\\
+Employees & \cc{EmployeeID}, FirstName, LastName, Title, \cc{ReportsTo}\\
+Shippers & \cc{ShipperID}, CompanyName, Phone\\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{tip}
+\textbf{The chain that links them:}\\[2pt]
+{\centering\textbf{Customers $\to$ Orders $\to$ OrderDetails $\to$}\\ \textbf{Products $\to$ Suppliers}\par}
+\vspace{1pt}
+Employees and Shippers link to \textbf{Orders}. Categories link to \textbf{Products}.\\
+To get from one table to another, join every table in between.\\
+\textbf{Write ``Order Details'' as} \cc{OrderDetails}.
+\end{tip}
+
+\hd{Every query has this shape}
+\begin{lstlisting}
+SELECT   columns or totals
+FROM     A JOIN B USING (SharedID)
+WHERE    filter rows
+GROUP BY one row per ...
+HAVING   filter totals
+ORDER BY column DESC
+LIMIT    n;
+\end{lstlisting}
+Keep this order. Leave out the lines you don't need.
+\begin{itemize}
+\item \textbf{Totals:} \cc{count(*)}, \cc{sum(x)}, \cc{avg(x)}, \cc{max(x)}, \cc{min(x)}.
+\item \textbf{Text} in single quotes: \cc{WHERE Country = 'Japan'}.
+\item \textbf{More filters:} \cc{AND}, \cc{OR}, \cc{IN ('USA','UK')}, \cc{LIKE 'C\%'}.
+\end{itemize}
+
+\hd{Four rules that prevent most mistakes}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Filter totals with \cc{HAVING}, not \cc{WHERE}.}\\ \cc{HAVING count(*) > 2} \quad \wn{not} \cc{WHERE count(*) > 2}
+\item \textbf{Group by the ID} (\cc{GROUP BY ProductID}).
+\item \textbf{Different key names need \cc{ON}:}\\ \cc{JOIN Shippers ON Orders.ShipVia = Shippers.ShipperID}
+\item \textbf{Shared column names need the table name:}\\ \cc{OrderDetails.UnitPrice}, \cc{Suppliers.CompanyName},\\ \cc{Customers.Country}
+\end{enumerate}
+
+\columnbreak
+\hd{The 6 query patterns}
+
+\sub{1. Filter one table}
+\begin{lstlisting}
+SELECT * FROM Suppliers WHERE Country = 'Japan';
+\end{lstlisting}
+
+\sub{2. Total for each group} \quad (quantity sold per product)
+\begin{lstlisting}
+SELECT ProductName, sum(Quantity) AS quantity
+FROM OrderDetails JOIN Products USING (ProductID)
+GROUP BY ProductID;
+\end{lstlisting}
+For revenue, total this instead:
+\begin{lstlisting}
+sum(OrderDetails.UnitPrice * Quantity * (1 - Discount))
+\end{lstlisting}
+
+\sub{3. The one with the most} \quad (supplier of the best-selling product)
+\begin{lstlisting}
+SELECT Suppliers.*, sum(Quantity) AS qty
+FROM OrderDetails
+  JOIN Products  USING (ProductID)
+  JOIN Suppliers USING (SupplierID)
+GROUP BY ProductID
+ORDER BY qty DESC
+LIMIT 1;
+\end{lstlisting}
+Pattern 2, then \cc{ORDER BY \dots\ DESC LIMIT 1}. For the least, drop \cc{DESC}.
+
+\sub{4. Count, then keep some groups}
+\begin{lstlisting}
+SELECT Country, count(*) AS n
+FROM Suppliers
+GROUP BY Country
+HAVING count(*) > 2
+ORDER BY n DESC;
+\end{lstlisting}
+
+\sub{5. Filter on a faraway table} \quad (products bought by French customers)
+\begin{lstlisting}
+SELECT DISTINCT ProductName
+FROM Customers
+  JOIN Orders       USING (CustomerID)
+  JOIN OrderDetails USING (OrderID)
+  JOIN Products     USING (ProductID)
+WHERE Customers.Country = 'France';
+\end{lstlisting}
+\cc{DISTINCT} removes repeats (a product appears once per order).
+
+\sub{6. Compare to an average} \quad (subquery)
+\begin{lstlisting}
+SELECT ProductName, UnitPrice FROM Products
+WHERE UnitPrice > (SELECT avg(UnitPrice) FROM Products);
+\end{lstlisting}
+
+\begin{tip}
+\textbf{How to write any query}
+\begin{enumerate}[label=\arabic*.]
+\item What is \textbf{one row} of the answer? That gives your \cc{GROUP BY}.
+\item Which tables hold what I need? \textbf{Join along the chain.}
+\item Filter rows in \cc{WHERE}, filter totals in \cc{HAVING}.
+\item ``The most''? \cc{ORDER BY \dots\ DESC LIMIT 1}.
+\end{enumerate}
+\end{tip}
+\end{multicols}
+
+\vspace{-4pt}
+{\color{hd}\rule{\linewidth}{0.6pt}}
+{\color{hd}\bfseries\large Dictionaries}\quad A dictionary is a \textbf{lookup table}: each \textbf{key} maps to a \textbf{value}.
+\vspace{-6pt}
+\begin{multicols}{2}
+\lstset{language=Python,keywordstyle=\bfseries\color{hd}}
+\begin{lstlisting}
+ages = {"Cooper": 25, "Ana": 31}   # make one
+ages["Cooper"]           # look up -> 25 (KeyError if missing)
+ages.get("Bob", 0)       # look up, 0 if missing
+"Ana" in ages            # is the key there? -> True
+ages["Ben"] = 40         # add (or overwrite if it exists)
+for name, age in ages.items():   # loop over pairs
+    print(name, age)
+\end{lstlisting}
+\textbf{Build one from two lists} (practice final Q2):
+\begin{lstlisting}
+d = {}
+for i in range(len(names)):
+    d[names[i]] = ages[i]
+\end{lstlisting}
+\columnbreak
+\textbf{Count how often each item appears:}
+\begin{lstlisting}
+counts = {}
+for w in words:
+    if w in counts:
+        counts[w] = counts[w] + 1
+    else:
+        counts[w] = 1
+\end{lstlisting}
+\begin{itemize}
+\item \textbf{Why use a dict instead of two lists?} Looking up a key is \textbf{O(1)}. Searching a list is \textbf{O(n)}.
+\item \textbf{Keys must not be changeable:} a string, number or tuple, \wn{never a list}. For a two-part key, use a tuple: \cc{gdp[("USA", 2020)]}.
+\item JSON objects load as dicts: \cc{x["Actors"][0]["name"]}.
+\end{itemize}
+\end{multicols}
+
+\newpage
+%======================================================================= PAGE 2
+{\LARGE\bfseries ECON 5015 Final Study Guide}\hfill{\color{hd}\large\bfseries Page 2: Which model? Model selection}
+\vspace{-2pt}
+\begin{multicols}{2}
+
+\hd{Pick the model in 3 questions}
+\begin{tip}
+\textbf{1. Is there a $y$ to predict?}\\
+\quad No $\Rightarrow$ \textbf{k-means clustering} (unsupervised: group the data)\\
+\quad Yes $\Rightarrow$ supervised, so go to 2.\\[3pt]
+\textbf{2. What kind of $y$?}\\
+\quad Number (price, wage) $\Rightarrow$ \textbf{regression} model\\
+\quad Category (yes/no, type) $\Rightarrow$ \textbf{classification} model\\[3pt]
+\textbf{3. What matters more?}\\
+\quad Explaining it $\Rightarrow$ linear regression or a single tree\\
+\quad Best prediction $\Rightarrow$ random forest, or lasso/ridge
+\end{tip}
+\wn{Common wrong answers:} ``Random Forest \emph{Regression}'' for a yes/no $y$; a \emph{classifier} for a number; k-means when $y$ is known.
+
+\hd{When to use each model}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{1.75cm} Y@{}}
+\toprule
+Linear regression & Number $y$, few predictors, want to interpret the coefficients.\\
+Ridge & Number $y$, \textbf{many predictors or correlated predictors}. Shrinks all coefficients and keeps every predictor.\\
+Lasso & Same as ridge, but sets some coefficients to \textbf{exactly 0}, which \textbf{selects variables} and gives a simpler model.\\
+Decision tree & Need a \textbf{simple picture to explain}. Nonlinear patterns. \wn{Overfits}, so limit depth or prune.\\
+Classification tree & Category $y$. Each leaf predicts the most common class.\\
+Random forest & \textbf{Best prediction} from trees. Many trees on bootstrap samples, each split using a random subset of predictors. \wn{Hard to interpret.}\\
+Logit / probit & Yes/no $y$ when you want to interpret the effects.\\
+k-means & No $y$; group the data into clusters. \wn{You must choose $K$ in advance.}\\
+\bottomrule
+\end{tabularx}
+
+\hd{Practice scenarios}
+\begin{tabularx}{\linewidth}{@{}Y >{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Will a student get a job? (yes/no) & Classification tree\\
+Will a loan default? Best accuracy & Random forest classifier\\
+House price, best prediction & Random forest (regressor)\\
+House price, 200 correlated predictors & Lasso or ridge\\
+Want a rule a manager can follow & Single decision tree\\
+Effect of a policy (causal) & Linear regression\\
+Group customers, no labels & k-means\\
+\bottomrule
+\end{tabularx}
+
+\hd{Reading a results table}
+\begin{tip}
+Given each model's \textbf{training MSE} and \textbf{CV (test) MSE}:
+\begin{itemize}
+\item \textbf{Pick the lowest CV MSE.} Ignore training MSE when choosing.
+\item \textbf{Training MSE near 0 but a high CV MSE = overfitting} (often a tree with no depth limit).
+\item A big gap between training and CV MSE means high variance.
+\end{itemize}
+\end{tip}
+
+\columnbreak
+\hd{Why not choose by training MSE?}
+\begin{tip}
+Adding variables \textbf{always} lowers training MSE, so it would always pick the biggest model. That model \textbf{overfits}: it fits the noise and predicts new data badly.\\[2pt]
+\textbf{Choose the model with the lowest test MSE} (from cross validation).
+\end{tip}
+\begin{itemize}
+\item \textbf{Training MSE:} error on the data used to fit the model.
+\item \textbf{Test MSE:} error on new data. This is what we care about.
+\item As the model gets more flexible, training MSE keeps falling, but \textbf{test MSE falls and then rises (U-shape)}. The best model sits at the bottom.
+\end{itemize}
+
+\hd{Bias--variance tradeoff}
+\begin{itemize}
+\item \textbf{Bias:} error from a model that is too simple (a straight line through a curve).
+\item \textbf{Variance:} how much the model changes with a different training sample (too flexible).
+\item More flexible models have \textbf{less bias but more variance}. Ridge, lasso, pruning and forests accept a bit more bias in exchange for much less variance.
+\end{itemize}
+
+\hd{Cross validation (estimates test MSE)}
+\begin{itemize}
+\item \textbf{Validation set:} split once into a training and a test set. Easy, but the result depends on the split.
+\item \textbf{k-fold} (usually $k=5$ or 10): split into $k$ groups; train on $k-1$, test on the one left out; repeat $k$ times and \textbf{average}. The standard choice.
+\item \textbf{LOOCV:} k-fold with $k=n$ (leave one out). Accurate but slow.
+\item For a category $y$, compare \textbf{accuracy} (\% correct), not MSE.
+\end{itemize}
+
+\hd{AIC and BIC (training fit with a penalty)}
+\cc{AIC = n log(MSE) + 2k} \qquad \cc{BIC = n log(MSE) + k log(n)}\\
+$k$ = number of parameters. \textbf{Smaller is better.} BIC has the bigger penalty, so it picks \textbf{smaller models}.
+
+\hd{Ridge vs lasso in one look}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+ & \textbf{Ridge} & \textbf{Lasso}\\\midrule
+Penalty & $\alpha\sum\beta^2$ & $\alpha\sum|\beta|$\\
+Zeros? & Never exactly 0 & Some exactly 0\\
+Best when & All predictors matter a bit & Many are useless\\
+\bottomrule
+\end{tabularx}
+\textbf{Why not plain OLS?} With many or correlated predictors, OLS estimates jump around (high variance). Shrinking them predicts better.\\
+$\alpha=0$ gives OLS; a bigger $\alpha$ shrinks more. Choose $\alpha$ by CV, and standardize the predictors first.
+
+\hd{Trees and forests}
+\begin{itemize}
+\item A tree splits on whichever variable and cutoff makes the groups purest. For classification, purity is measured by \textbf{Gini}; \textbf{lower is better} (0 = perfect, 0.5 = a coin flip).
+\item \textbf{Bagging:} many trees on bootstrap samples, then average them. A \textbf{random forest} also uses a random subset of predictors at each split, so the trees differ more and the average is better.
+\end{itemize}
+\end{multicols}
+\end{document}
