@@ -8,6 +8,7 @@
 \usepackage{enumitem}
 \usepackage{listings}
 \usepackage{comment}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 \definecolor{solblue}{HTML}{154FA3}
 \setlength\parindent{0pt}
@@ -21,4 +22,12 @@
   \specialcomment{solution}{\par\begingroup\color{solblue}\textbf{Solution.}\ }{\endgroup\par}
 \else
   \excludecomment{solution}
+\fi
+% Write-on version: blank space after each question, sized to its answer.
+\ifdefined\WORKSPACE
+  \newcommand{\wsneed}[1]{\Needspace*{\dimexpr #1+1.3in\relax}}
+  \newcommand{\wsgap}[1]{\par\vspace{#1}}
+\else
+  \newcommand{\wsneed}[1]{}
+  \newcommand{\wsgap}[1]{}
 \fi

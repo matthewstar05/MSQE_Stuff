@@ -8,10 +8,13 @@
 {\small This is a self-made practice final, not from the instructor. It follows the 2024 practice final question by question, with three times as many of each problem type: 9 function-writing parts, 3 dictionary problems, 3 numerical optimization problems, 6 code-tracing problems, 9 machine learning questions and 9 SQL queries. Part 7 adds JSON and BeautifulSoup questions, because the class notes say the final has one on that topic. As on the real exam, do not use built-in functions unless a question allows them (\texttt{range} and \texttt{len} are always OK).\ifanswers\ Every code answer and SQL query was run to check it. The SQL was run on the course \texttt{northwind.db}, with tables renamed to match the diagram.\fi\par}
 
 %======================================================================
+\wsneed{2.5in}
 \section*{1. Writing functions and O() notation}
 
+\wsneed{1.9in}
 \textbf{Set A}
 \begin{enumerate}[label=\textbf{1.\arabic*}]
+\wsneed{1.5in}
 \item Write a function \texttt{mean} that takes a list \texttt{x} of floats and returns the average of its elements. Do not use any built-in functions (\texttt{range} and \texttt{len} are OK). Express \texttt{mean} in O() notation in terms of $n$, the length of \texttt{x}.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -24,6 +27,8 @@ def mean(x):
 O($n$): the loop visits each element once.
 \end{solution}
 
+\wsgap{1.5in}
+\wsneed{1.1in}
 \item Write a function \texttt{maxv} that takes two numbers (float or int) and returns the larger one. Do not use any built-in functions.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -34,6 +39,8 @@ def maxv(a, b):
 \end{lstlisting}
 \end{solution}
 
+\wsgap{1.1in}
+\wsneed{1.3in}
 \item Write a function \texttt{swap\_ends} that takes a list and swaps its first and last elements. It should modify the list and return nothing. Assume the list is not empty. Express \texttt{swap\_ends} in O() notation in terms of $n$.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -44,10 +51,13 @@ def swap_ends(x):
 \end{lstlisting}
 O(1): it does a fixed number of steps, whatever the length of the list.
 \end{solution}
+\wsgap{1.3in}
 \end{enumerate}
 
+\wsneed{1.8in}
 \textbf{Set B}
 \begin{enumerate}[label=\textbf{1.\arabic*},resume]
+\wsneed{1.4in}
 \item Write a function \texttt{dot} that takes two lists \texttt{x} and \texttt{y} of the same length and returns their dot product $\sum_i x_i y_i$. Do not use built-in functions (\texttt{range} and \texttt{len} are OK). Express \texttt{dot} in O() notation.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -60,6 +70,8 @@ def dot(x, y):
 O($n$).
 \end{solution}
 
+\wsgap{1.4in}
+\wsneed{1.3in}
 \item Write a function \texttt{sign} that takes one number and returns \texttt{1} if it is positive, \texttt{-1} if it is negative and \texttt{0} if it is zero. Do not use built-in functions.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -72,6 +84,8 @@ def sign(v):
 \end{lstlisting}
 \end{solution}
 
+\wsgap{1.3in}
+\wsneed{1.8in}
 \item Write a function \texttt{move\_to\_front} that takes a list \texttt{x} and a valid index \texttt{i}. It moves the element at index \texttt{i} to the front and shifts the elements before it one place to the right. For example, \texttt{[10,20,30,40]} with \texttt{i=2} becomes \texttt{[30,10,20,40]}. Modify the list and return nothing. Express it in O() notation.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -83,10 +97,13 @@ def move_to_front(x, i):
 \end{lstlisting}
 O($n$): in the worst case ($i = n-1$) it shifts every element once.
 \end{solution}
+\wsgap{1.8in}
 \end{enumerate}
 
+\wsneed{2.3in}
 \textbf{Set C}
 \begin{enumerate}[label=\textbf{1.\arabic*},resume]
+\wsneed{1.9in}
 \item Write a function \texttt{count\_pairs} that takes a list \texttt{x} and returns the number of pairs of positions $i<j$ with \texttt{x[i] == x[j]}. For example, \texttt{[1,2,1,1,3]} gives 3. Express it in O() notation.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -101,6 +118,8 @@ def count_pairs(x):
 O($n^2$): there is a loop inside a loop, which makes about $n^2/2$ comparisons.
 \end{solution}
 
+\wsgap{1.9in}
+\wsneed{1.3in}
 \item Write a function \texttt{clip} that takes three numbers \texttt{v}, \texttt{lo} and \texttt{hi} (with \texttt{lo <= hi}). It returns \texttt{lo} if \texttt{v < lo}, \texttt{hi} if \texttt{v > hi}, and \texttt{v} otherwise. Do not use built-in functions.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -113,6 +132,8 @@ def clip(v, lo, hi):
 \end{lstlisting}
 \end{solution}
 
+\wsgap{1.3in}
+\wsneed{1.6in}
 \item Write a function \texttt{reverse} that reverses a list in place and returns nothing. Do not use built-in functions or slicing (\texttt{range} and \texttt{len} are OK). Express it in O() notation.
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -125,11 +146,14 @@ def reverse(x):
 \end{lstlisting}
 O($n$): it makes $n/2$ swaps, each O(1).
 \end{solution}
+\wsgap{1.6in}
 \end{enumerate}
 
 %======================================================================
+\wsneed{3.0in}
 \section*{2. Dictionaries}
 \begin{enumerate}[label=\textbf{2.\arabic*}]
+\wsneed{2.0in}
 \item You have a list \texttt{ids} of student ID numbers (ints) and a list \texttt{gpas} of the same length. The $i$-th elements belong to the same student. You often need to look up a GPA from an ID.
 \begin{enumerate}[label=(\alph*)]
 \item Explain the advantage of storing this in a dictionary instead of the two lists.
@@ -146,6 +170,8 @@ for i in range(len(ids)):
 (c) \texttt{d[1042]}
 \end{solution}
 
+\wsgap{2.0in}
+\wsneed{2.3in}
 \item You have a list \texttt{words} of strings, with repeats.
 \begin{enumerate}[label=(\alph*)]
 \item Write a code fragment that builds a dictionary \texttt{counts} mapping each distinct word to the number of times it appears.
@@ -165,6 +191,8 @@ for w in words:
 (c) The dictionary is built once in O($n$), and then each count is an O(1) lookup. Counting with the list costs O($n$) for every count you need.
 \end{solution}
 
+\wsgap{2.3in}
+\wsneed{2.3in}
 \item You have three lists of the same length: \texttt{countries} (strings), \texttt{years} (ints) and \texttt{gdp} (floats). Each position is one country-year.
 \begin{enumerate}[label=(\alph*)]
 \item Write a code fragment that creates a dictionary for looking up GDP from a country and a year.
@@ -180,13 +208,16 @@ for i in range(len(countries)):
 (b) \texttt{g[("USA", 2020)]}\\
 (c) Dictionary keys must be immutable (hashable). Tuples are immutable and lists are mutable, so a list key raises \texttt{TypeError: unhashable type: 'list'}.
 \end{solution}
+\wsgap{2.3in}
 \end{enumerate}
 
 %======================================================================
+\wsneed{3.6in}
 \section*{3. Numerical optimization}
 For all three problems, assume these Python functions are already defined. \texttt{f(x)} computes a twice continuously differentiable $f:\mathbb R\to\mathbb R$. \texttt{f1(x)} computes $f'(x)$, and \texttt{f2(x)} computes $f''(x)$. You may use \texttt{absolutev} from the 2024 practice final. Do not use other built-in functions (\texttt{len} and \texttt{range} are OK).
 
 \begin{enumerate}[label=\textbf{3.\arabic*}]
+\wsneed{2.6in}
 \item Newton-Raphson finds a point where $f'(x)=0$. Starting from a guess $x$, repeat until $|f'(x)|<p$: set $x = x - f'(x)/f''(x)$.
 \begin{enumerate}[label=(\alph*)]
 \item Write a function \texttt{newton\_min(x, p)} that returns the $x$ that \emph{minimizes} $f$, using Newton-Raphson.
@@ -203,6 +234,8 @@ def newton_min(x, p):
 Note: the posted 2024 key has \texttt{while absolutev(f1(x)) < p}. That is a typo: the loop must keep going \emph{while} $|f'(x)| \ge p$.
 \end{solution}
 
+\wsgap{2.6in}
+\wsneed{2.9in}
 \item Grid search: write a function \texttt{gridsearch(xmin, xmax, n)} that returns the $x$ maximizing $f$ on $[x_{\min},x_{\max}]$. Evaluate $f$ at $n$ evenly spaced points that include both endpoints ($n\ge2$). How many times does it call \texttt{f}, in O() notation? What is the tradeoff in choosing $n$?
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -220,6 +253,8 @@ def gridsearch(xmin, xmax, n):
 O($n$) evaluations. Its accuracy is only as fine as the grid spacing $(x_{\max}-x_{\min})/(n-1)$. A larger $n$ is more accurate but slower. With $k$ variables the grid has $n^k$ points, so grid search gets very slow in many dimensions. Unlike Newton, it does find the global maximum on the grid.
 \end{solution}
 
+\wsgap{2.9in}
+\wsneed{3.3in}
 \item Write a function \texttt{newton(x, p, maxiter)} that maximizes $f$ with Newton-Raphson, but returns \texttt{None} if $|f'(x)|<p$ has not been reached after \texttt{maxiter} updates. Then answer: with $f(x)=\sin x$, starting at $x=3.5$, Newton returns $x\approx-1.5708$. Is that a maximum? Why did it happen, and how would you protect against it?
 \begin{solution}
 \begin{lstlisting}[style=py]
@@ -234,13 +269,16 @@ def newton(x, p, maxiter):
 \end{lstlisting}
 No. $f''(-1.5708) = -\sin(-\pi/2) = 1 > 0$, so it is a \emph{minimum} ($\sin = -1$). Newton converges to the nearest point where $f'=0$, which depends on the starting guess. To guard against it, check that $f''(x)<0$ at the answer, try several starting values, or use a coarse grid search to pick the starting value. This is how HW5 compared the two methods.
 \end{solution}
+\wsgap{3.3in}
 \end{enumerate}
 
 %======================================================================
+\wsneed{1.8in}
 \section*{4. Tracing code}
 For each fragment, give the values asked for.
 
 \begin{enumerate}[label=\textbf{4.\arabic*}]
+\wsneed{0.8in}
 \item \begin{minipage}[t]{0.42\linewidth}
 \begin{lstlisting}[style=py]
 a = 5
@@ -261,6 +299,8 @@ The call \texttt{g(5, 3)} binds the \emph{parameter} \texttt{b=5} and \texttt{a=
 \end{solution}
 \end{minipage}
 
+\wsgap{0.8in}
+\wsneed{0.8in}
 \item \begin{minipage}[t]{0.42\linewidth}
 \begin{lstlisting}[style=py]
 def h(x):
@@ -279,6 +319,8 @@ The first \texttt{append} mutates the caller's list. After \texttt{x = [0, 0]}, 
 \end{solution}
 \end{minipage}
 
+\wsgap{0.8in}
+\wsneed{0.6in}
 \item \begin{minipage}[t]{0.42\linewidth}
 \begin{lstlisting}[style=py]
 def r(n):
@@ -295,6 +337,8 @@ What are \texttt{y} and \texttt{x}?
 \end{solution}
 \end{minipage}
 
+\wsgap{0.6in}
+\wsneed{0.9in}
 \item \begin{minipage}[t]{0.42\linewidth}
 \begin{lstlisting}[style=py]
 a = [1, 2, 3]
@@ -312,6 +356,8 @@ What are \texttt{a}, \texttt{b} and \texttt{c}?
 \end{solution}
 \end{minipage}
 
+\wsgap{0.9in}
+\wsneed{0.8in}
 \item \begin{minipage}[t]{0.42\linewidth}
 \begin{lstlisting}[style=py]
 total = 0
@@ -332,6 +378,8 @@ It adds $1+2+4+5+7$, skipping 3 and 6. At $i=8$ it breaks before adding.
 \end{solution}
 \end{minipage}
 
+\wsgap{0.8in}
+\wsneed{0.9in}
 \item \begin{minipage}[t]{0.42\linewidth}
 \begin{lstlisting}[style=py]
 def add(d, k):
@@ -352,23 +400,30 @@ What are \texttt{counts} and \texttt{n}?
 Dictionaries are mutable, so \texttt{add} changes \texttt{counts} itself. \texttt{n} is the number of distinct keys after the last call.
 \end{solution}
 \end{minipage}
+\wsgap{0.9in}
 \end{enumerate}
 
 %======================================================================
+\wsneed{2.0in}
 \section*{5. Machine learning and model selection}
 \begin{enumerate}[label=\textbf{5.\arabic*}]
+\wsneed{1.0in}
 \item A bank has data on past borrowers: whether they defaulted (yes/no), income, credit score, loan size, employment history and demographics. It wants to predict whether new applicants will default. Which technique is most appropriate, and why?\\
 \hspace*{1em}Random Forest Regression \quad Linear Regression \quad Random Forest Classifier \quad k-Means Clustering
 \begin{solution}
 \textbf{Random Forest Classifier.} The $y$ variable (default or not) is discrete, so we need a classification model, not a regression model. It is supervised (we observe $y$), so k-means does not fit. A forest usually predicts better out of sample than a single tree.
 \end{solution}
 
+\wsgap{1.0in}
+\wsneed{1.3in}
 \item You want to predict the sale price of houses using 200 predictors (including squares and interactions of the original variables, many highly correlated) but only 300 sales. Which technique is most appropriate, and why?\\
 \hspace*{1em}Decision Tree Classifier \quad Lasso Regression \quad k-Means Clustering \quad OLS with all 200 predictors
 \begin{solution}
 \textbf{Lasso Regression.} Price is continuous, so it is a regression problem. With many predictors relative to $n$ and strong multicollinearity, OLS estimates have high variance and overfit. Lasso shrinks the coefficients, trading a little bias for a large drop in variance. It also sets some coefficients exactly to 0, which selects predictors and makes the model easier to interpret.
 \end{solution}
 
+\wsgap{1.3in}
+\wsneed{1.3in}
 \item A retailer has purchase histories for its customers but no labels, and wants to group customers into segments for marketing.
 \begin{enumerate}[label=(\alph*)]
 \item Which kind of method is this, and which method from class fits?
@@ -384,6 +439,8 @@ Dictionaries are mutable, so \texttt{add} changes \texttt{counts} itself. \textt
 \end{itemize}
 \end{solution}
 
+\wsgap{1.3in}
+\wsneed{2.4in}
 \item Describe the steps of $k$-fold cross validation for computing a model's test MSE. Compare it with the validation-set approach and with leave-one-out cross validation (LOOCV).
 \begin{solution}
 Steps:
@@ -395,6 +452,8 @@ Steps:
 Typical $k$ is 5 or 10. The validation-set approach (like $k=2$) is easy, but its test MSE is highly variable and overstated, because it trains on less data. LOOCV is $k=n$: it trains on almost all the data, but it is computationally costly because it estimates the model $n$ times. $k$-fold sits between the two on both cost and variability.
 \end{solution}
 
+\wsgap{2.4in}
+\wsneed{1.9in}
 \item In the Boston housing model selection project you get these results:
 \begin{center}\small
 \begin{tabular}{lcc}
@@ -413,6 +472,8 @@ Random forest (500 trees) & 1.9 & 11.2
 (c) Adding flexibility or parameters can never raise training MSE. Training MSE would always pick the most complex model (here the unlimited tree), which overfits and predicts new data poorly. We care about test MSE.
 \end{solution}
 
+\wsgap{1.9in}
+\wsneed{3.4in}
 \item Ridge and lasso.
 \begin{enumerate}[label=(\alph*)]
 \item Write down what each one minimizes.
@@ -429,6 +490,8 @@ Random forest (500 trees) & 1.9 & 11.2
 (e) The penalty depends on the size of the coefficients, so results change with units (dollars versus thousands of dollars). Standardize each predictor to mean 0 and SD 1, using the same training set (a Pipeline).
 \end{solution}
 
+\wsgap{3.4in}
+\wsneed{3.0in}
 \item Bagging and random forests.
 \begin{enumerate}[label=(\alph*)]
 \item Describe bagging for regression trees.
@@ -443,6 +506,8 @@ Random forest (500 trees) & 1.9 & 11.2
 (d) You lose the interpretability and picture of a single tree; the forest is a black box. Feature importance (the total reduction in MSE or Gini from splits on each feature) partly restores it.
 \end{solution}
 
+\wsgap{3.0in}
+\wsneed{2.0in}
 \item A classification tree has 100 observations (40 \texttt{yes}, 60 \texttt{no}) and is choosing between two splits:
 \begin{itemize}[nosep]
 \item Split A: left node has 30 yes and 10 no; right node has 10 yes and 50 no.
@@ -455,6 +520,8 @@ Split B: $0.5\cdot2(0.5)(0.5)+0.5\cdot2(0.3)(0.7)=0.25+0.21=0.46$.\\
 The tree chooses \textbf{Split A}, the lower Gini (purer nodes).
 \end{solution}
 
+\wsgap{2.0in}
+\wsneed{2.6in}
 \item Two linear models are fit to $n=100$ observations. Model 1 has $k=3$ parameters and training MSE 4.0. Model 2 has $k=10$ parameters and training MSE 3.4. Using $\text{AIC}=n\log(\text{MSE})+2k$ and $\text{BIC}=n\log(\text{MSE})+k\log n$ (natural logs), which model does each criterion choose? Why can they disagree? How does test MSE change as model flexibility rises?
 \begin{solution}
 AIC: Model 1 $=100\ln4+6=144.6$; Model 2 $=100\ln3.4+20=142.4$. AIC chooses \textbf{Model 2}.\\
@@ -462,14 +529,21 @@ BIC: Model 1 $=138.6+3\ln100=152.4$; Model 2 $=122.4+10\ln100=168.4$. BIC choose
 Smaller is better. BIC's penalty per parameter, $\log n = 4.6$, is larger than AIC's 2 (for $n\ge8$), so BIC favors smaller models.\\
 As flexibility rises, training MSE keeps falling. Test MSE is U-shaped: bias falls and variance rises, and the best model sits at the bottom of the U.
 \end{solution}
+\wsgap{2.6in}
 \end{enumerate}
 
 %======================================================================
-\section*{6. SQL (Northwind database, diagram below)}
+\wsneed{5.4in}
+\section*{6. SQL (Northwind database)}
+\begin{center}
+\includegraphics[width=\linewidth]{northwind_schema.png}
+\end{center}
 Write each query for the Northwind database in the diagram, the same database as the SQL assignment. Write the \texttt{Order Details} table as \texttt{OrderDetails}, as in the 2024 practice final key.
 
+\wsneed{1.2in}
 \textbf{Set A}
 \begin{enumerate}[label=\textbf{6.\arabic*}]
+\wsneed{0.8in}
 \item Write a query that yields a table with all Customer information for customers based in Germany.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -477,6 +551,8 @@ SELECT * FROM Customers WHERE Country = 'Germany';
 \end{lstlisting}
 \end{solution}
 
+\wsgap{0.8in}
+\wsneed{1.6in}
 \item Find the total revenue of each product category. The query should yield two columns: the category name and the revenue, where revenue is the sum of \texttt{UnitPrice*Quantity*(1-Discount)} over all order lines.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -490,6 +566,8 @@ GROUP BY CategoryID;
 Use \texttt{OrderDetails.UnitPrice} (the price actually charged), because \texttt{Products} also has a \texttt{UnitPrice} column.
 \end{solution}
 
+\wsgap{1.6in}
+\wsneed{1.9in}
 \item Write a query that yields one row with all Employee information for the employee who handled the most orders.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -507,10 +585,13 @@ SELECT *, max(numorders) FROM
    GROUP BY EmployeeID);
 \end{lstlisting}
 \end{solution}
+\wsgap{1.9in}
 \end{enumerate}
 
+\wsneed{1.5in}
 \textbf{Set B}
 \begin{enumerate}[label=\textbf{6.\arabic*},resume]
+\wsneed{1.1in}
 \item List the name and unit price of every product that costs more than 50 and is not discontinued, from most to least expensive.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -521,6 +602,8 @@ ORDER BY UnitPrice DESC;
 \end{lstlisting}
 \end{solution}
 
+\wsgap{1.1in}
+\wsneed{1.3in}
 \item For each shipper, give the shipper's company name and the number of orders it shipped. (\texttt{Orders.ShipVia} holds the \texttt{ShipperID}.)
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -531,6 +614,8 @@ GROUP BY ShipperID;
 \texttt{USING} does not work here because the two column names differ.
 \end{solution}
 
+\wsgap{1.3in}
+\wsneed{1.8in}
 \item Write a query that yields one row with all Customer information for the customer who bought the largest total quantity of products across all their orders.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -543,10 +628,13 @@ ORDER BY totalqty DESC
 LIMIT 1;
 \end{lstlisting}
 \end{solution}
+\wsgap{1.8in}
 \end{enumerate}
 
+\wsneed{1.8in}
 \textbf{Set C}
 \begin{enumerate}[label=\textbf{6.\arabic*},resume]
+\wsneed{1.4in}
 \item For each country with more than 2 suppliers, give the country and its number of suppliers, with the largest counts first.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -559,6 +647,8 @@ ORDER BY numsuppliers DESC;
 Use \texttt{HAVING} (not \texttt{WHERE}) to filter on an aggregate after grouping.
 \end{solution}
 
+\wsgap{1.4in}
+\wsneed{1.3in}
 \item For each employee, give the first name, last name and the number of territories the employee covers.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -568,6 +658,8 @@ GROUP BY EmployeeID;
 \end{lstlisting}
 \end{solution}
 
+\wsgap{1.3in}
+\wsneed{1.6in}
 \item List the names of all distinct products that were ordered by customers based in France.
 \begin{solution}
 \begin{lstlisting}[style=sql]
@@ -580,15 +672,15 @@ WHERE Customers.Country = 'France';
 \end{lstlisting}
 Use \texttt{Customers.Country}, the customer's country, not \texttt{Orders.ShipCountry}. \texttt{DISTINCT} removes products ordered more than once.
 \end{solution}
+\wsgap{1.6in}
 \end{enumerate}
 
-\begin{center}
-\includegraphics[width=\linewidth]{northwind_schema.png}
-\end{center}
 
 %======================================================================
+\wsneed{3.0in}
 \section*{7. JSON and BeautifulSoup}
 \begin{enumerate}[label=\textbf{7.\arabic*}]
+\wsneed{2.0in}
 \item The string \texttt{s} holds this JSON:
 \begin{lstlisting}[style=py]
 {"Actors": [{"name": "Ana Lima", "age": 56, "married": false},
@@ -608,6 +700,8 @@ for a in x["Actors"]:
 \end{lstlisting}
 \end{solution}
 
+\wsgap{2.0in}
+\wsneed{2.2in}
 \item A World Bank API call \texttt{output = requests.get(url).json()} returns a list of two elements. Records look like \texttt{\{"countryiso3code": "USA", "date": "2020", "value": 64317.4, ...\}}.
 (a) What is in each element of \texttt{output}, and how do you get the number of pages?
 (b) Write code that builds a dictionary mapping each \texttt{countryiso3code} to \texttt{value} for the first page, skipping missing values (\texttt{None}).
@@ -621,6 +715,8 @@ for rec in output[1]:
 \end{lstlisting}
 \end{solution}
 
+\wsgap{2.2in}
+\wsneed{2.8in}
 \item A file is parsed with \texttt{soup = BeautifulSoup(file, "xml")}. It looks like:
 \begin{lstlisting}[style=py]
 <CATALOG><CD id="1"><TITLE>Empire Burlesque</TITLE><ARTIST>Bob Dylan</ARTIST>
@@ -643,4 +739,5 @@ for cd in catalog.contents:
 \end{lstlisting}
 \texttt{.string} gives the text inside a tag, and \texttt{.attrs} is a dictionary of the tag's XML attributes. \texttt{cd.find("PRICE").string} is an equivalent alternative.
 \end{solution}
+\wsgap{2.8in}
 \end{enumerate}
