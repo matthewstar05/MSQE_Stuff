@@ -1,0 +1,5 @@
+On 10/01 we Zoomed with Iryna Lendel and the regional team from the W.E. Upjohn Institute. What surprised me was how hands-on their work is. I figured a policy research institute mostly writes papers for people in D.C., but a lot of what they do is for specific places in Michigan: housing plans for individual townships, an economic development strategy for the Upper Peninsula, a quarterly regional outlook. Someone in local government is actually going to make a decision off of it.
+
+That lines up with what I want to do. I'm into building tools that help people make better calls with data, and their Economic Vitality Index for all 83 Michigan counties is basically that, just pointed at policy instead of markets. I'd like to get better at turning messy local data into something a non-economist can actually use.
+
+Question I wish I'd asked: with small counties and noisy data, how do they decide when a number is solid enough to put in front of a city council?
